@@ -94,7 +94,12 @@ namespace RGame.RoguelikeKit
             if (mCurLevel >= mMaxLevel) return;
 
             int cost = PermanentBalance.Cost(mAttributeName, mCurLevel);
-            if (mAttributeSo.GoldCount < cost) return;
+            if (mAttributeSo.GoldCount < cost)
+            {
+                GetComponentInParent<PowerUpPanel>()?.GetComponentInChildren<PowerUpDescription>()
+                    ?.ShowInsufficientGold(cost, mAttributeSo.GoldCount);
+                return;
+            }
             
             mLevelInfos[mCurLevel].ShowChildren();
             

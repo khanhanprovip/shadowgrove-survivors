@@ -13,9 +13,12 @@ namespace RGame.RoguelikeKit
         private UnityAction mUpgradeAction;
         private string currentTitle, currentDescription, language;
         private int currentCost;
+        private GameObject insufficientGoldNotice;
+        private float noticeExpiresAt;
         
         public void SelectPowerUp(string _title, string _description, int _requireGold, UnityAction _upgrade)
         {
+            HideGoldNotice();
             mUpgradeAction = null;
             mUpgradeAction += _upgrade;
 
@@ -28,6 +31,29 @@ namespace RGame.RoguelikeKit
         private void Update()
         {
             if (currentTitle != null && language != DATN.Localization.LanguageManager.GetCurrentCode()) RefreshText();
+            if (insufficientGoldNotice != null && insufficientGoldNotice.activeSelf && Time.unscaledTime >= noticeExpiresAt)
+                HideGoldNotice();
+        }
+
+        public void ShowInsufficientGold(int required, int available)
+        {
+            var panel = GetComponentInParent<PowerUpPanel>();
+            if (panel == null) return;
+            var notice = DATN.UI.ForestUI.Picture(panel.transform, "Eclipse_InsufficientGold", "Panel", .25f, .035f, .73f, .14f);
+            insufficientGoldNotice = notice.gameObject;
+            notice.transform.SetAsLastSibling();
+            int missing = Mathf.Max(0, required - available);
+            DATN.UI.ForestUI.Label(notice.transform, "Message",
+                $"Không đủ vàng để nâng cấp.\nCần thêm {missing} vàng.",
+                $"Not enough gold to upgrade.\nYou need {missing} more gold.",
+                23, .04f, .10f, .96f, .90f, TextAlignmentOptions.Center, new Color(1f, .78f, .45f));
+            noticeExpiresAt = Time.unscaledTime + 4f;
+            insufficientGoldNotice.SetActive(true);
+        }
+
+        private void HideGoldNotice()
+        {
+            if (insufficientGoldNotice != null) insufficientGoldNotice.SetActive(false);
         }
 
         private void RefreshText()
