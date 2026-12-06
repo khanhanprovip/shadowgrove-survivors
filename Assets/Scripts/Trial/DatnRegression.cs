@@ -104,6 +104,7 @@ namespace DATN.Trial
 
             switch (suite)
             {
+                case "panel-layout":yield return CheckPanelLayout();break;
                 case "readability":yield return CheckReadability();break;
                 case "eclipse-ui":yield return CheckEclipseUi();break;
                 case "campaign-bosses":yield return CheckCampaignBosses();break;

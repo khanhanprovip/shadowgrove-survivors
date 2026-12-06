@@ -36,6 +36,8 @@ namespace RGame.RoguelikeKit
         private Color mOriginColor;
         private List<ChildObjectController> mLevelInfos = new List<ChildObjectController>();
         private int mCurLevel;
+        public int CurrentLevel => mCurLevel;
+        public int MaximumLevel => mMaxLevel;
 
         public UnityAction<string,string,int,UnityAction> SelectAction;
 

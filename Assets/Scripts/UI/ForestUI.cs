@@ -114,12 +114,12 @@ namespace DATN.UI
         public static void Refresh()
         {
             foreach(var p in UnityEngine.Object.FindObjectsByType<UIMainMenu>(FindObjectsSortMode.None))if(First(p))Menu(p);
-            foreach(var p in UnityEngine.Object.FindObjectsByType<CharacterSelectPanel>(FindObjectsSortMode.None))if(First(p))Characters(p);
+            foreach(var p in UnityEngine.Object.FindObjectsByType<CharacterSelectPanel>(FindObjectsSortMode.None))if(p.GetComponentsInChildren<CharacterItem>().Length>0&&First(p))Characters(p);
             foreach(var i in UnityEngine.Object.FindObjectsByType<CharacterItem>(FindObjectsSortMode.None))if(First(i))CharacterCard(i);
-            foreach(var p in UnityEngine.Object.FindObjectsByType<LevelSelectPanel>(FindObjectsSortMode.None))if(First(p))Levels(p);
+            foreach(var p in UnityEngine.Object.FindObjectsByType<LevelSelectPanel>(FindObjectsSortMode.None))if(p.GetComponentsInChildren<LevelItem>().Length>0&&First(p))Levels(p);
             foreach(var i in UnityEngine.Object.FindObjectsByType<LevelItem>(FindObjectsSortMode.None))if(First(i))LevelCard(i);
             foreach(var p in UnityEngine.Object.FindObjectsByType<SettingPanel>(FindObjectsSortMode.None))if(First(p))Settings(p);
-            foreach(var p in UnityEngine.Object.FindObjectsByType<PowerUpPanel>(FindObjectsSortMode.None))if(First(p))Powers(p);
+            foreach(var p in UnityEngine.Object.FindObjectsByType<PowerUpPanel>(FindObjectsSortMode.None))if(p.GetComponentsInChildren<PowerUpAttributeUpgrade>().Length>0&&First(p))Powers(p);
             foreach(var p in UnityEngine.Object.FindObjectsByType<MainPanel>(FindObjectsSortMode.None))if(First(p))Hud(p);
             foreach(var p in UnityEngine.Object.FindObjectsByType<UpgradeSkillPanel>(FindObjectsSortMode.None))if(First(p))Upgrade(p);
             foreach(var p in UnityEngine.Object.FindObjectsByType<TreasurePanel>(FindObjectsSortMode.None))if(First(p)){var bg=p.GetComponent<Image>();if(bg!=null){bg.sprite=Art("Panel");bg.color=Color.white;bg.type=Image.Type.Sliced;}var buttons=p.GetComponentsInChildren<Button>(true);for(int n=0;n<buttons.Length;n++)ButtonStyle(buttons[n],n==0);}
@@ -151,6 +151,7 @@ namespace DATN.UI
             Background(p.transform);Header(p.transform,"Chọn người đồng hành","Choose your companion","Ba kẻ lữ hành. Một khu rừng chưa có lối về.","Three wanderers. One forest without a way home.");Footer(p);
             var list=p.transform.Find("CharacterList");if(list==null)return;StopLayout(list);Place(list,.515f,.205f,.96f,.745f);
             var grid=list.GetComponent<GridLayoutGroup>()??list.gameObject.AddComponent<GridLayoutGroup>();grid.enabled=true;grid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;grid.constraintCount=1;grid.cellSize=new Vector2(850,142);grid.spacing=new Vector2(0,14);grid.padding=new RectOffset();grid.childAlignment=TextAnchor.UpperCenter;
+            var fit=list.GetComponent<EclipseAdaptiveGrid>()??list.gameObject.AddComponent<EclipseAdaptiveGrid>();fit.Columns=1;fit.RowHeight=142;
             var d=Picture(p.transform,"Forest_HeroDetail","Panel",.04f,.205f,.485f,.745f);
             Picture(d.transform,"Forest_HeroPreviewPortrait",null,.025f,.38f,.975f,.97f,true);
             Label(d.transform,"Forest_HeroPreviewName","","",39,.06f,.265f,.94f,.38f,title:true);
@@ -180,15 +181,20 @@ namespace DATN.UI
         {
             Background(p.transform);Header(p.transform,"Chọn vùng đất","Choose a land","Mỗi vùng đất là một thử thách khác nhau.","Every land holds a different challenge.");Footer(p);
             var s=p.GetComponentInChildren<ScrollRect>(true);if(s==null)return;Place(s.transform,.045f,.155f,.665f,.755f);
-            var viewport=s.viewport;if(viewport!=null){var mask=viewport.GetComponent<Image>();if(mask!=null){mask.color=Color.white;mask.raycastTarget=false;}var stencil=viewport.GetComponent<Mask>();if(stencil!=null)stencil.showMaskGraphic=false;}
+            s.horizontal=false;s.vertical=true;
+            if(s.horizontalScrollbar!=null){s.horizontalScrollbar.gameObject.SetActive(false);s.horizontalScrollbar=null;}
+            s.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.Permanent;
+            var viewport=s.viewport;if(viewport!=null){Place(viewport,0,0,1,1);viewport.offsetMax=new Vector2(-28,0);var mask=viewport.GetComponent<Image>();if(mask!=null){mask.color=Color.white;mask.raycastTarget=true;}var stencil=viewport.GetComponent<Mask>();if(stencil!=null)stencil.showMaskGraphic=false;}
             StopLayout(s.content);
             var oldVertical=s.content.GetComponent<VerticalLayoutGroup>()??s.content.gameObject.AddComponent<VerticalLayoutGroup>();oldVertical.enabled=true;oldVertical.padding=new RectOffset();oldVertical.spacing=0;oldVertical.childControlHeight=oldVertical.childControlWidth=true;oldVertical.childForceExpandHeight=false;oldVertical.childForceExpandWidth=true;
             var gridObject=new GameObject("Eclipse_LevelGrid",typeof(RectTransform),typeof(GridLayoutGroup));gridObject.transform.SetParent(s.content,false);
             foreach(var item in p.GetComponentsInChildren<LevelItem>(true))item.transform.SetParent(gridObject.transform,false);
             var l=gridObject.GetComponent<GridLayoutGroup>();l.cellSize=new Vector2(360,180);l.spacing=new Vector2(14,12);l.padding=new RectOffset(0,14,4,4);l.constraint=GridLayoutGroup.Constraint.FixedColumnCount;l.constraintCount=3;l.startAxis=GridLayoutGroup.Axis.Horizontal;l.childAlignment=TextAnchor.UpperLeft;
+            var fit=gridObject.AddComponent<EclipseAdaptiveGrid>();fit.Columns=3;fit.RowHeight=180;fit.Scroll=s;
             var contentRect=s.content;contentRect.anchorMin=new Vector2(0,1);contentRect.anchorMax=new Vector2(1,1);contentRect.pivot=new Vector2(.5f,1);contentRect.offsetMin=contentRect.offsetMax=Vector2.zero;
             var f=s.content.GetComponent<ContentSizeFitter>()??s.content.gameObject.AddComponent<ContentSizeFitter>();f.enabled=true;f.horizontalFit=ContentSizeFitter.FitMode.Unconstrained;f.verticalFit=ContentSizeFitter.FitMode.PreferredSize;s.scrollSensitivity=45;s.movementType=ScrollRect.MovementType.Clamped;
             foreach(var bar in s.GetComponentsInChildren<Scrollbar>(true))foreach(var image in bar.GetComponentsInChildren<Image>(true)){image.sprite=White;image.type=Image.Type.Sliced;image.color=image.name=="Handle"?Gold:Dark;}
+            if(s.verticalScrollbar!=null){var bar=(RectTransform)s.verticalScrollbar.transform;bar.anchorMin=new Vector2(1,0);bar.anchorMax=Vector2.one;bar.pivot=new Vector2(1,.5f);bar.offsetMin=new Vector2(-10,0);bar.offsetMax=Vector2.zero;s.verticalScrollbar.gameObject.SetActive(true);}
             var d=Picture(p.transform,"Forest_LevelDetail","Panel",.69f,.155f,.955f,.755f);Picture(d.transform,"Forest_Preview","Level0",.045f,.71f,.955f,.95f);
             Label(d.transform,"Forest_LevelMode","","",18,.05f,.65f,.95f,.71f,color:Gold);
             Label(d.transform,"Forest_LevelName","","",35,.05f,.54f,.95f,.65f,color:Ink,title:true);
@@ -256,6 +262,7 @@ namespace DATN.UI
             Background(p.transform);Header(p.transform,"Chuẩn bị cho hành trình","Prepare for the journey","Nâng cấp lâu dài bên đống lửa trại.","Permanent upgrades by the campfire.");Close(p);
             var list=p.transform.Find("CharacterList");if(list==null)return;StopLayout(list);Place(list,.055f,.17f,.67f,.755f);var all=p.GetComponentsInChildren<PowerUpAttributeUpgrade>(true);foreach(var a in all)a.transform.SetParent(list,false);
             var g=list.GetComponent<GridLayoutGroup>()??list.gameObject.AddComponent<GridLayoutGroup>();g.enabled=true;g.constraint=GridLayoutGroup.Constraint.FixedColumnCount;g.constraintCount=3;g.cellSize=new Vector2(360,104);g.spacing=new Vector2(14,12);g.padding=new RectOffset(0,10,0,0);g.childAlignment=TextAnchor.UpperLeft;
+            var fit=list.GetComponent<EclipseAdaptiveGrid>()??list.gameObject.AddComponent<EclipseAdaptiveGrid>();fit.Columns=3;fit.RowHeight=104;
             foreach(var a in all){foreach(var i in a.GetComponentsInChildren<Image>(true)){if(i.transform==a.transform){i.sprite=Art("Button");i.color=Color.white;i.type=Image.Type.Sliced;}else if(i.name=="BG"||(i.name=="Image"&&i.transform.parent==a.transform))i.enabled=false;}
                 // The tile's full rectangle is its hit target; decorative child
                 // graphics must not be the only (small) clickable area.
@@ -264,6 +271,9 @@ namespace DATN.UI
                 a.SetHitSurface(surface);
                 var tile=a.GetComponent<EclipsePermanentTile>()??a.gameObject.AddComponent<EclipsePermanentTile>();tile.Initialize(a,surface);
                 var item=a.transform.Find("Item");if(item==null)continue;Place(item,0,0,1,1);Place(item.Find("Icon"),.06f,.23f,.26f,.82f);Place(item.Find("Text (TMP)"),.32f,.44f,.84f,.91f);Place(item.Find("Level"),.32f,.10f,.84f,.32f);
+                var oldRanks=item.Find("Level");if(oldRanks!=null)oldRanks.gameObject.SetActive(false);
+                var ranks=item.GetComponent<EclipseRankView>()??item.gameObject.AddComponent<EclipseRankView>();ranks.Initialize(a);
+                var icon=item.Find("Icon")?.GetComponent<Image>();if(icon!=null)icon.preserveAspect=true;
                 var t=item.GetComponentInChildren<TMP_Text>();if(t!=null){t.text=AttributeName(a.name);EclipseTypography.Apply(t);t.fontSize=25;t.enableAutoSizing=true;t.fontSizeMin=18;t.fontSizeMax=25;t.color=Ink;t.raycastTarget=false;t.enableWordWrapping=true;var bind=t.gameObject.GetComponent<ForestAttributeText>()??t.gameObject.AddComponent<ForestAttributeText>();bind.Key=a.name.Trim();}}
             var selection=p.GetComponent<EclipsePermanentLayout>()??p.gameObject.AddComponent<EclipsePermanentLayout>();selection.Initialize(all);
             var d=p.transform.Find("Description");if(d!=null){Place(d,.70f,.20f,.95f,.81f);var bg=d.Find("BG")?.GetComponent<Image>();if(bg!=null){bg.sprite=Art("Panel");bg.color=Color.white;bg.type=Image.Type.Sliced;}
@@ -271,7 +281,7 @@ namespace DATN.UI
                 Place(d.Find("Title"),.1f,.70f,.9f,.9f);Place(d.Find("Description"),.1f,.35f,.9f,.68f);Place(d.Find("GlodCount"),.3f,.20f,.9f,.30f);Place(d.Find("GlodIcon"),.1f,.20f,.28f,.30f);foreach(var text in d.GetComponentsInChildren<TMP_Text>()){text.enableAutoSizing=true;text.fontSizeMin=20;text.fontSizeMax=32;text.color=Ink;if(text.text=="New Text")text.text=text.name=="Title"?Tr("Chọn nâng cấp","Choose an upgrade"):text.name=="Description"?Tr("Chọn thuộc tính để xem hiệu ứng và giá.","Select an attribute to view its effect and cost."):"";}
                 var b=d.GetComponentInChildren<Button>(true);if(b!=null)Existing(b,"NÂNG CẤP","UPGRADE",.1f,.05f,.9f,.17f,true);}
             var gold=p.transform.Find("Gold");if(gold!=null){Place(gold,.74f,.79f,.94f,.85f);foreach(var image in gold.GetComponentsInChildren<Image>(true))if(image.name=="BG"||image.name=="Image")image.enabled=false;var root=gold.GetComponent<Image>();if(root!=null)root.enabled=false;Place(gold.Find("GoldIcon"),0,0,.2f,1);var coin=gold.Find("GoldIcon")?.GetComponent<Image>();if(coin!=null)coin.preserveAspect=true;Place(gold.Find("GoldCount"),.25f,0,.95f,1);foreach(var text in gold.GetComponentsInChildren<TMP_Text>()){text.color=Gold;text.fontSize=28;}}
-            Picture(p.transform,"Forest_Camp","camp",.055f,.03f,.19f,.21f,true);Label(p.transform,"Forest_CampNote","Từ tàn lửa, sức mạnh lại nảy mầm.","From the embers, strength grows again.",24,.20f,.15f,.69f,.21f,color:Muted);
+            Picture(p.transform,"Forest_Camp","camp",.055f,.03f,.19f,.21f,true);Label(p.transform,"Forest_CampNote","Ô sáng: bậc đã mua · Ô tối: chưa mua.","Jade: purchased ranks · Dark: not purchased.",21,.20f,.15f,.69f,.21f,color:Muted);
         }
         private static void Hud(MainPanel p)
         {
@@ -368,9 +378,10 @@ namespace DATN.UI
         {
             if(owner==parent&&strip!=null&&check!=null)return;owner=parent;
             strip=ForestUI.Picture(parent,"Eclipse_SelectedStrip",null,0,0,stripRight,1);strip.color=ForestUI.Gold;strip.raycastTarget=false;
-            var tick=new GameObject("Eclipse_SelectedCheck",typeof(RectTransform));tick.transform.SetParent(parent,false);check=(RectTransform)tick.transform;ForestUI.Place(check,checkLeft,checkBottom,checkRight,checkTop);
-            var shortStroke=ForestUI.Picture(check,"TickShort",null,.24f,.29f,.39f,.53f);shortStroke.color=ForestUI.Gold;shortStroke.rectTransform.localEulerAngles=new Vector3(0,0,35);
-            var longStroke=ForestUI.Picture(check,"TickLong",null,.47f,.34f,.62f,.76f);longStroke.color=ForestUI.Gold;longStroke.rectTransform.localEulerAngles=new Vector3(0,0,-35);
+            var tick=new GameObject("Eclipse_SelectedCheck",typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));tick.transform.SetParent(parent,false);check=(RectTransform)tick.transform;
+            check.anchorMin=check.anchorMax=new Vector2((checkLeft+checkRight)*.5f,(checkBottom+checkTop)*.5f);check.sizeDelta=new Vector2(18,18);check.localRotation=Quaternion.Euler(0,0,45);
+            var border=tick.GetComponent<Image>();border.color=ForestUI.Gold;border.raycastTarget=false;
+            ForestUI.Picture(check,"DiamondCore",null,.22f,.22f,.78f,.78f).color=ForestUI.Dark;
         }
         public void Set(bool selected){if(strip!=null)strip.gameObject.SetActive(selected);if(check!=null)check.gameObject.SetActive(selected);}
     }
