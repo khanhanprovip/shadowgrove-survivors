@@ -44,8 +44,14 @@ namespace DATN.Trial
             foreach (string hero in Heroes)
             {
                 var card = cards.Single(item => item.GetComponentsInChildren<TMP_Text>().Any(label => label.text == hero));
-                Require(HasText(card, "Nội tại") && HasText(card, "Tự động"),
-                    hero + " selection card shows fixed passive and automatic signature in Vietnamese");
+                yield return Wait(()=>CanClick(card.GetComponent<Button>()),hero+" roster row receives clicks");
+                Click(card.GetComponent<Button>());
+                var detail=characterPanel.transform.Find("Forest_HeroDetail");
+                yield return Wait(()=>detail!=null&&HasText(detail,HeroLocalization.SelectionPassiveCopy(hero,true))&&
+                    HasText(detail,HeroLocalization.SelectionSignatureCopy(hero,true)),hero+" selected preview updates in Vietnamese");
+                Require(HasText(detail,hero)&&HasText(detail,"Nội tại")&&HasText(detail,"Tự động"),
+                    hero + " selected preview shows its fixed passive and automatic signature in Vietnamese");
+                yield return CaptureFrame("hero-selected-"+hero+"-vi");
             }
             yield return CaptureFrame("hero-selection-vi");
 
@@ -54,8 +60,13 @@ namespace DATN.Trial
             foreach (string hero in Heroes)
             {
                 var card = cards.Single(item => item.GetComponentsInChildren<TMP_Text>().Any(label => label.text == hero));
-                Require(HasText(card, "Passive") && HasText(card, "Auto"),
-                    hero + " selection card shows fixed passive and automatic signature in English");
+                Click(card.GetComponent<Button>());
+                var detail=characterPanel.transform.Find("Forest_HeroDetail");
+                yield return Wait(()=>detail!=null&&HasText(detail,HeroLocalization.SelectionPassiveCopy(hero,false))&&
+                    HasText(detail,HeroLocalization.SelectionSignatureCopy(hero,false)),hero+" selected preview updates in English");
+                Require(HasText(detail,hero)&&HasText(detail,"Passive")&&HasText(detail,"Auto"),
+                    hero + " selected preview shows its fixed passive and automatic signature in English");
+                yield return CaptureFrame("hero-selected-"+hero+"-en");
             }
             yield return CaptureFrame("hero-selection-en");
 

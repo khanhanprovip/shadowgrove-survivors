@@ -1,5 +1,7 @@
 # Shadowgrove Unity harness
 
+Giao diện Ấn Nhật Thực: xem [thiết kế và tên màn](../Art/ECLIPSE_THEME.md). Suite `eclipse-ui` kiểm tra font tiếng Việt, 10 tên màn VI/EN, logo và banner của năm boss; `readability` đo tỷ lệ render của ba nhân vật, camera boss, giới hạn đạn nảy và khôi phục camera từ checkpoint mới/cũ. Chạy thêm `ui`, `skills`, `pause-skills`, `ui-interactions` và các suite `run-save-*` để kiểm tra tương tác và lưu trận.
+
 Chạy tại thư mục gốc dự án. Yêu cầu Windows, Python 3.10+, Git và đúng Editor trong `ProjectVersion.txt`. Không cần tài khoản AI/API mới.
 
 ```powershell

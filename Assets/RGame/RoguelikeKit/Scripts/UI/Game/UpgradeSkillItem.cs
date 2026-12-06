@@ -89,10 +89,13 @@ namespace RGame.RoguelikeKit
             string key = skillData.Key;
             foreach (var button in GetComponentsInChildren<Button>(true))
             {
+                var surface=button.GetComponent<Image>();
+                Color labelColor=surface!=null&&surface.sprite==DATN.UI.ForestUI.Art("Primary")
+                    ? DATN.UI.ForestUI.Dark : DATN.UI.ForestUI.Ink;
                 foreach (var label in button.GetComponentsInChildren<Text>(true))
                 {
                     label.text = _language == "vi" ? "CHỌN" : "SELECT";
-                    label.color = new Color(0.95f, 0.94f, 0.86f);
+                    label.color = labelColor;
                     label.resizeTextForBestFit = true;
                     label.resizeTextMinSize = 20;
                     label.resizeTextMaxSize = 30;
@@ -100,7 +103,7 @@ namespace RGame.RoguelikeKit
                 foreach (var label in button.GetComponentsInChildren<TextMeshProUGUI>(true))
                 {
                     label.text = _language == "vi" ? "CHỌN" : "SELECT";
-                    label.color = new Color(0.95f, 0.94f, 0.86f);
+                    label.color = labelColor;
                     label.enableAutoSizing = true;
                     label.fontSizeMin = 20f;
                     label.fontSizeMax = 30f;

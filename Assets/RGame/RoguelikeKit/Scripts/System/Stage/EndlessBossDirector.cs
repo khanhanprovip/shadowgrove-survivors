@@ -200,7 +200,7 @@ namespace RGame.RoguelikeKit
             }
             RestoreCamera();
         }
-        void RestoreCamera(){if(cam!=null&&baseCameraSize>0)cam.orthographicSize=baseCameraSize;baseCameraSize=0;}
+        void RestoreCamera(){if(cam!=null&&baseCameraSize>0){cam.orthographicSize=baseCameraSize;CameraFollow.SetLogicalSize(cam,CameraFollow.ToLogicalOrthographicSize(baseCameraSize,cam));}baseCameraSize=0;}
         void LateUpdate()
         {
             if(ActiveBoss==null||cam==null||global.GlobalPlayer==null||Time.deltaTime<=0)return;
@@ -208,11 +208,27 @@ namespace RGame.RoguelikeKit
                 activeVisual!=null?activeVisual.StableWorldBounds:ActiveBoss.MySpriteRenderer.bounds;
             bounds.Encapsulate(global.GlobalPlayer.transform.position+Vector3.up*2);
             bounds.Encapsulate(global.GlobalPlayer.transform.position-Vector3.up);
+            var subjects=bounds;
             bounds.Expand(new Vector3(5,5,0));
-            float size=Mathf.Max(baseCameraSize*1.2f,bounds.size.y*.55f,bounds.size.x*.55f/cam.aspect);
+            float zoom=CameraFollow.LogicalZoomMultiplier(cam);
+            float logicalBaseSize=CameraFollow.ToLogicalOrthographicSize(baseCameraSize,cam);
+            float logicalCurrentSize=CameraFollow.LogicalSize(cam);
+            float logicalTargetSize=Mathf.Max(logicalBaseSize*1.2f,bounds.size.y*.55f,bounds.size.x*.55f/cam.aspect);
+            logicalTargetSize=Mathf.Min(logicalBaseSize*2.2f,logicalTargetSize);
+
             float blend=1-Mathf.Exp(-Time.deltaTime*3);
-            cam.orthographicSize=Mathf.Lerp(cam.orthographicSize,Mathf.Min(baseCameraSize*2.2f,size),blend);
-            cameraCenter=Vector3.Lerp(cameraCenter,new Vector3(bounds.center.x,bounds.center.y+cam.orthographicSize*.18f,cam.transform.position.z),blend);
+            float logicalNextSize=Mathf.Lerp(logicalCurrentSize,logicalTargetSize,blend);
+            CameraFollow.SetLogicalSize(cam,logicalNextSize);
+
+            // Keep the original world-space framing offset. Only relax the 30% zoom
+            // when the actual boss/player bounds would otherwise cross the screen edge.
+            float minimumDisplaySize=Mathf.Max(
+                subjects.extents.y+.25f+logicalNextSize*.18f,
+                (subjects.extents.x+.25f)/cam.aspect);
+            float displaySize=Mathf.Min(logicalNextSize,
+                Mathf.Max(CameraFollow.ToDisplayOrthographicSize(logicalNextSize,cam),minimumDisplaySize));
+            cam.orthographicSize=displaySize;
+            cameraCenter=Vector3.Lerp(cameraCenter,new Vector3(bounds.center.x,bounds.center.y+logicalNextSize*.18f,cam.transform.position.z),blend);
             cam.transform.position=cameraCenter;
         }
         void OnDisable(){CancelEncounter();}

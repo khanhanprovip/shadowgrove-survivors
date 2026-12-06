@@ -32,8 +32,8 @@ namespace RGame.RoguelikeKit
     [Serializable] public sealed class RunSystemState {public string type;public List<RunField> fields;}
     [Serializable] public sealed class RunCheckpoint
     {
-        public int version=1;public int worldRevision;public string id,hero,stage,savedUtc,random;
-        public float clock,cameraSize;public Vector3 cameraPosition;
+        public int version=1;public int worldRevision;public int presentationRevision;public string id,hero,stage,savedUtc,random;
+        public float clock,cameraSize,logicalCameraSize;public Vector3 cameraPosition;
         public List<RunStat> stats=new();public List<RunSkill> skills=new();public List<RunEntity> entities=new();
         public List<RunSystemState> systems=new();public List<RunField> mode;
         public BossDeckState deck;public List<float> spawnBudgets=new();public List<int> burstSets=new();public List<Vector3> burstOffsets=new();

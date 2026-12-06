@@ -8,6 +8,9 @@ namespace RGame.RoguelikeKit
 {
     public class CameraFollow : MonoBehaviour
     {
+        public const float ReadabilityScale = 1.3f;
+        public const int PresentationRevision = 1;
+
         [SerializeField] private PlayerSpawnChannelSO mPlayerSpawn;
         [SerializeField] private LevelAndCharacterSO mConfig;
         public float SmoothSpeed = 1f;
@@ -16,13 +19,46 @@ namespace RGame.RoguelikeKit
         private float mHalfHeight;
         private float mHalfWidth;
         private Transform mPlayer;
+        private float logicalSize;
+
+        public static float LogicalSize(Camera camera)
+        {
+            var follow = camera != null ? camera.GetComponent<CameraFollow>() : null;
+            return follow != null && follow.logicalSize > 0 ? follow.logicalSize :
+                camera != null ? ToLogicalOrthographicSize(camera.orthographicSize, camera) : 0;
+        }
+
+        public static void SetLogicalSize(Camera camera, float value)
+        {
+            if (camera != null && camera.TryGetComponent<CameraFollow>(out var follow))
+                follow.logicalSize = value;
+        }
 
         private void Start()
         {
             _mMapConfigSo = mConfig.SelectLevelSO.MapConfig;
             var mainCamera = Camera.main;
-            mHalfHeight = mainCamera.orthographicSize;
+            logicalSize = mainCamera.orthographicSize;
+            mainCamera.orthographicSize = ToDisplayOrthographicSize(mainCamera.orthographicSize, mainCamera);
+            mHalfHeight = logicalSize;
             mHalfWidth = mainCamera.aspect * mHalfHeight;
+        }
+
+        public static float LogicalZoomMultiplier(Camera camera)
+        {
+            return camera != null && camera.GetComponent<CameraFollow>() != null
+                ? ReadabilityScale
+                : 1f;
+        }
+
+        public static float ToLogicalOrthographicSize(float displaySize, Camera camera)
+        {
+            return displaySize * LogicalZoomMultiplier(camera);
+        }
+
+        public static float ToDisplayOrthographicSize(float logicalSize, Camera camera)
+        {
+            return logicalSize / LogicalZoomMultiplier(camera);
         }
 
         private void FixedUpdate()

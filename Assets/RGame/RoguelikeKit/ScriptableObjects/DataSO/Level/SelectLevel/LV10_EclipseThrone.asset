@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: LV10_EclipseThrone
   m_EditorClassIdentifier: 
   Description: "Ngai Nh\u1EADt Th\u1EF1c | Eclipse Throne \u2014 Ha 30 quai"
-  LevelDescription: "Ngai Nh\u1EADt Th\u1EF1c | Eclipse Throne \u2014 Ha 30 quai"
+  LevelDescription: "\u0110i\u1EC7n Nh\u1EADt Th\u1EF1c \u2014 Li\xEAn chi\u1EBFn
+    boss; ch\u1EC9 \u0111\xE1nh boss"
   PreviewImage: {fileID: 0}
   MapConfig: {fileID: 11400000, guid: f39e076b3d455154792c3d56dc397057, type: 2}
   StageConfig: {fileID: 11400000, guid: d545bc68714582d45bae37a87c71c046, type: 2}

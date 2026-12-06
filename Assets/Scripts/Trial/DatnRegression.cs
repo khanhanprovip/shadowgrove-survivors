@@ -104,6 +104,8 @@ namespace DATN.Trial
 
             switch (suite)
             {
+                case "readability":yield return CheckReadability();break;
+                case "eclipse-ui":yield return CheckEclipseUi();break;
                 case "campaign-bosses":yield return CheckCampaignBosses();break;
                 case "boss-rush":yield return CheckBossRush();break;
                 case "level-heal":yield return CheckLevelHeal();break;
@@ -229,19 +231,20 @@ namespace DATN.Trial
             if (checkMenu)
             {
                 yield return SelectLanguage("vi");
-                yield return Wait(() => HasText(confirm, "XÁC NHẬN") && HasText(levels[0], "Rừng Thử Thách"),
+                yield return Wait(() => HasText(confirm, "XÁC NHẬN") && HasText(levels[0], "Lối Rễ Cổ"),
                     "Vietnamese confirmation and stage description");
                 Record("PASS", "Vietnamese confirmation and stage description");
                 yield return CaptureFrame("level-select-vi");
                 yield return null;
                 yield return SelectLanguage("en");
-                yield return Wait(() => HasText(confirm, "CONFIRM") && HasText(levels[0], "Trial Forest"),
+                yield return Wait(() => HasText(confirm, "CONFIRM") && HasText(levels[0], "Elderroot Path"),
                     "English confirmation and stage description");
                 Record("PASS", "English confirmation and stage description");
                 yield return CaptureFrame("level-select-en");
                 yield return null;
 
                 Canvas.ForceUpdateCanvases();
+                Require(scroll.content.rect.height>scroll.viewport.rect.height+1f,"Stage content has genuine scrollable height");
                 var pointer = PointerAt(levels[0].GetComponent<Button>());
                 float original = scroll.verticalNormalizedPosition;
                 var hits = Raycast(pointer);
@@ -711,6 +714,13 @@ namespace DATN.Trial
                         $"{language}: all 14 permanent upgrades remain accessible");
                     Require(!panel.GetComponentsInChildren<TMP_Text>().Any(text => text.text == "New Text"),
                         "Upgrade description initialized, including a fully upgraded attribute");
+                    var subtitleCorners=new Vector3[4];
+                    ((RectTransform)panel.transform.Find("Forest_Subtitle")).GetWorldCorners(subtitleCorners);
+                    foreach(var tile in panel.GetComponentsInChildren<PowerUpAttributeUpgrade>())
+                    {
+                        var corners=new Vector3[4];((RectTransform)tile.transform).GetWorldCorners(corners);
+                        Require(corners[1].y<subtitleCorners[0].y,"Permanent-upgrade tiles stay below the explanatory subtitle");
+                    }
                     var coin = panel.transform.Find("Gold/GoldIcon").GetComponent<Image>();
                     Require(coin.preserveAspect && coin.rectTransform.rect.width / coin.rectTransform.rect.height < 1.5f,
                         "Power-up gold icon keeps its proportions");
@@ -874,10 +884,19 @@ namespace DATN.Trial
                             Require(descriptionCorners[0].y > buttonCorners[2].y,
                                 $"{language} {data.Key} description stays above the selection button");
                             string expectedLabel = language == "vi" ? "CHỌN" : "SELECT";
+                            var buttonImage=button.GetComponent<Image>();
+                            Color background=buttonImage!=null&&buttonImage.sprite==DATN.UI.ForestUI.Art("Primary")
+                                ? DATN.UI.ForestUI.Gold : DATN.UI.ForestUI.Surface;
+                            float bgL=.2126f*background.linear.r+.7152f*background.linear.g+.0722f*background.linear.b;
+                            bool Readable(Color color)
+                            {
+                                var c=color.linear;float l=.2126f*c.r+.7152f*c.g+.0722f*c.b;
+                                return (Mathf.Max(l,bgL)+.05f)/(Mathf.Min(l,bgL)+.05f)>=4.5f;
+                            }
                             Require(button.GetComponentsInChildren<TMP_Text>().Any(label =>
-                                label.text == expectedLabel && label.color.r > 0.9f) ||
+                                label.text == expectedLabel && Readable(label.color)) ||
                                 button.GetComponentsInChildren<Text>().Any(label =>
-                                label.text == expectedLabel && label.color.r > 0.9f),
+                                label.text == expectedLabel && Readable(label.color)),
                                 $"{language} selection button has a readable localized label");
                         }
 

@@ -101,7 +101,7 @@ namespace RGame.RoguelikeKit
         public RunCheckpoint Capture()
         {
             if(!round.IsPaused||round.IsEnded||round.PlayerStat.GetValue("HP")<=0)throw new InvalidOperationException("Only a paused active round can be saved");
-            var state=new RunCheckpoint{worldRevision=DATN.World.StageLayout.Current!=null?DATN.World.StageLayout.CurrentRevision:0,id=Guid.NewGuid().ToString(),savedUtc=DateTime.UtcNow.ToString("O"),hero=round.RunSelection.SelectCharacterSo.CharacterName,stage=round.RunSelection.SelectLevelSO.name,
+            var state=new RunCheckpoint{presentationRevision=RunPresentationMigration.CurrentRevision,worldRevision=DATN.World.StageLayout.Current!=null?DATN.World.StageLayout.CurrentRevision:0,id=Guid.NewGuid().ToString(),savedUtc=DateTime.UtcNow.ToString("O"),hero=round.RunSelection.SelectCharacterSo.CharacterName,stage=round.RunSelection.SelectLevelSO.name,
                 clock=round.MatchSeconds,random=JsonUtility.ToJson(UnityEngine.Random.state),stats=Stats(round.PlayerStat)};
             entities.Add("hero",round.GlobalConfig.GlobalPlayer.gameObject);
             int index=0;
@@ -116,7 +116,7 @@ namespace RGame.RoguelikeKit
             state.deck=Object.FindFirstObjectByType<EndlessBossDirector>().CaptureDeck();stage.CaptureRunSchedule(state);
             state.buffs=Object.FindFirstObjectByType<BuffManager>().CaptureRunBuffs(fields);
             state.timers=Object.FindFirstObjectByType<TimeStepManager>().CaptureRunTimers(fields);
-            if(Camera.main!=null){state.cameraPosition=Camera.main.transform.position;state.cameraSize=Camera.main.orthographicSize;}
+            if(Camera.main!=null){state.cameraPosition=Camera.main.transform.position;state.cameraSize=Camera.main.orthographicSize;state.logicalCameraSize=CameraFollow.LogicalSize(Camera.main);}
             return state;
         }
         RunEntity CaptureEntity(string id,GameObject go)
@@ -153,6 +153,7 @@ namespace RGame.RoguelikeKit
         }
         public IEnumerator Restore(RunCheckpoint state)
         {
+            state=RunPresentationMigration.Upgrade(state);
             Time.timeScale=0;Object.FindFirstObjectByType<BuffManager>().ClearAllBuffs();stage.PrepareRunRestore();
             if(state.worldRevision<1&&!skills.ConfigureLegacyStarter())throw new ArgumentException("Legacy starter configuration is unavailable");
             skills.PrepareRunSkills(state.skills);entities.Add("hero",round.GlobalConfig.GlobalPlayer.gameObject);
@@ -205,7 +206,7 @@ namespace RGame.RoguelikeKit
                 if(go.TryGetComponent<BossHazard>(out var hazard))hazard.RestoreVisual();
                 go.GetComponent<BossEntrance>()?.RestoreFrozenVisual();go.GetComponent<BossCastingVfx>()?.RestoreFrozenVisual();
             }
-            if(Camera.main!=null){Camera.main.transform.position=state.cameraPosition;Camera.main.orthographicSize=state.cameraSize;}
+            if(Camera.main!=null){Camera.main.transform.position=state.cameraPosition;Camera.main.orthographicSize=state.cameraSize;CameraFollow.SetLogicalSize(Camera.main,state.logicalCameraSize>0?state.logicalCameraSize:CameraFollow.ToLogicalOrthographicSize(state.cameraSize,Camera.main));}
             UnityEngine.Random.state=JsonUtility.FromJson<UnityEngine.Random.State>(state.random);Physics2D.SyncTransforms();round.RestorePauseView();
         }
         void RestoreEntity(RunEntity entity)

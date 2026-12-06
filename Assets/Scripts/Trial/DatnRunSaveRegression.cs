@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using DATN.Localization;
 using DATN.UI;
+using TMPro;
 using RGame.RoguelikeKit;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,6 +11,44 @@ namespace DATN.Trial
 {
     public sealed partial class DatnRegression
     {
+        IEnumerator WaitForSceneReveal()
+        {
+            var fade=FindFirstObjectByType<FadeController>();
+            var image=fade!=null?(Image)typeof(FadeController).GetField("mImageComponent",Private).GetValue(fade):null;
+            var loading=FindFirstObjectByType<LoadingInterfaceController>();
+            var loadingCamera=loading!=null?(GameObject)typeof(LoadingInterfaceController).GetField("mCamera",Private).GetValue(loading):null;
+            Require(image!=null,"Scene fade image is present for rendered restoration checks");
+            Require(loadingCamera!=null,"Loading camera is present for restoration checks");
+            yield return Wait(()=>image.color.a<.02f&&!loadingCamera.activeInHierarchy,"Scene reveal completes even while gameplay is paused");
+            Require(image.color.a<.02f,"Scene transition no longer obscures the restored view");
+            Require(!loadingCamera.activeInHierarchy,"Loading camera releases the world view while gameplay remains paused");
+            foreach(var label in FindObjectsByType<TMP_Text>(FindObjectsSortMode.None).Where(t=>t.name=="Boss name"||t.name=="HP"))
+            {
+                label.ForceMeshUpdate();
+                Require(label.font!=null&&label.fontSharedMaterial.mainTexture==label.font.atlasTexture,"Boss header uses the correct font atlas: "+label.name);
+                var renderer=label.GetComponent<CanvasRenderer>();
+                var material=renderer!=null?renderer.GetMaterial(0):null;
+                Require(material!=null&&material.mainTexture==label.font.atlasTexture,"Boss header renderer binds the actual font atlas: "+label.name);
+            }
+        }
+        void CheckCapturedRunView(string label)
+        {
+            var image=new Texture2D(2,2);
+            try
+            {
+                Require(image.LoadImage(System.IO.File.ReadAllBytes(System.IO.Path.Combine(_output,label+".png"))),"Rendered checkpoint screenshot decodes");
+                var pixels=image.GetPixels32();int samples=0,visible=0;
+                // Exclude the always-visible language button and edge HUD. A
+                // black fade previously passed every state assertion here.
+                for(int y=image.height/5;y<image.height*4/5;y+=8)
+                    for(int x=image.width/5;x<image.width*4/5;x+=8)
+                    {var c=pixels[y*image.width+x];samples++;if(Mathf.Max(c.r,c.g,c.b)>24)visible++;}
+                float coverage=visible/(float)Mathf.Max(1,samples);
+                Record("INFO",$"Restored view {label}: {image.width}x{image.height}, non-black interior={coverage:P1}");
+                Require(coverage>.1f,"Restored view contains real rendered pixels beyond the language button");
+            }
+            finally{Destroy(image);}
+        }
         IEnumerator RoundTripCurrentRun(string label)
         {
             Require(RunCheckpointSession.SaveAndExit(_round),"Save round succeeds: "+RunCheckpointSession.LastError);
@@ -17,7 +56,9 @@ namespace DATN.Trial
             var button=GameObject.Find("ButtonContinueRun").GetComponent<Button>();yield return Wait(()=>CanClick(button),"Continue saved boss receives pointer input");Click(button);
             yield return Wait(()=>{_round=FindFirstObjectByType<TrialController>();return _round!=null&&_round.IsPaused&&!RunCheckpointSession.HasPending;},"Boss checkpoint restores into pause");
             Require(RunCheckpointSession.LastError==null,"Boss checkpoint has no restore error: "+RunCheckpointSession.LastError);
-            CheckRunState(expected,new RunCheckpointWorld(_round).Capture());yield return CaptureFrame(label);
+            CheckRunState(expected,new RunCheckpointWorld(_round).Capture());
+            yield return WaitForSceneReveal();Require(_round.IsPaused&&Time.timeScale==0,"Scene reveal does not resume the restored run");
+            yield return CaptureFrame(label);CheckCapturedRunView(label);
         }
         IEnumerator CheckRunSaveBosses()
         {
@@ -92,7 +133,7 @@ namespace DATN.Trial
                 CheckRunState(expected,new RunCheckpointWorld(_round).Capture());
                 Require(FindObjectsByType<DropBox>(FindObjectsSortMode.None).Length==propsBefore,"Collected chest remains absent after resume");
                 Require(Vector4.Distance(_round.GlobalConfig.GlobalPlayer.GetComponent<SpriteRenderer>().color,Color.white)<.001f,"Saving during hit feedback does not leave the survivor permanently tinted");
-                yield return CaptureFrame("saved-mode-"+Heroes[i]);
+                yield return WaitForSceneReveal();yield return CaptureFrame("saved-mode-"+Heroes[i]);CheckCapturedRunView("saved-mode-"+Heroes[i]);
                 _round.Resume();yield return new WaitForSeconds(.3f);Require(!_round.IsEnded,"Restored mode continues playing");
                 yield return LeaveFromPause();
             }
@@ -137,7 +178,7 @@ namespace DATN.Trial
             Require(state.entities.Any(e=>e.key=="ToNearestSkill"),"Checkpoint includes the existing player projectile");
             Require(state.entities.Any(e=>e.key=="BlueMagic")&&state.entities.Any(e=>e.key=="Exp80")&&state.entities.Any(e=>e.key=="Box"),"Checkpoint includes incoming enemy magic, XP and a pooled gold chest");
             Require(FileManager.WriteToFile("qa-run-expected.json",JsonUtility.ToJson(state)),"Expected state persists for a separate Player process");
-            yield return CaptureFrame("saved-run-menu");
+            yield return WaitForSceneReveal();yield return CaptureFrame("saved-run-menu");CheckCapturedRunView("saved-run-menu");
         }
         IEnumerator CheckRunSaveRead()
         {
@@ -151,9 +192,11 @@ namespace DATN.Trial
             Require(!RunCheckpointSession.HasSavedRun,"A successfully resumed checkpoint is consumed to prevent reward replay");
             var director=FindFirstObjectByType<EndlessBossDirector>();var brain=director.ActiveBoss.GetComponent<BossBrain>();
             int casts=brain.CastCount;float age=brain.CastAge;float clock=_round.MatchSeconds;
-            yield return CaptureFrame("restored-run-paused");_round.Resume();
+            yield return WaitForSceneReveal();Require(_round.IsPaused&&Time.timeScale==0,"Loaded pause stays frozen while its fade clears");
+            yield return CaptureFrame("restored-run-paused");CheckCapturedRunView("restored-run-paused");_round.Resume();
             yield return new WaitForSeconds(.25f);
             Require(_round.MatchSeconds>clock&&brain.CastCount==casts&&brain.CastAge>age,"Clock and existing boss cast continue rather than restarting");
+            yield return CaptureFrame("restored-run-running");CheckCapturedRunView("restored-run-running");
             _round.Pause();yield return null;
             Require(FindObjectsByType<SkillBase>(FindObjectsSortMode.None).All(s=>s.transform.localScale.sqrMagnitude>0),"Restored projectiles retain valid scale");
             yield return CaptureFrame("restored-run-continued");

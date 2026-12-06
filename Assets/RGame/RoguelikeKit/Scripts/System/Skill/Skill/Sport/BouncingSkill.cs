@@ -14,6 +14,18 @@ namespace RGame.RoguelikeKit
         private float _duration;
         
         private float _timer;
+
+        internal static Bounds GetLogicalBounceBounds(Camera camera)
+        {
+            if (camera == null) return default;
+
+            float logicalSize = CameraFollow.LogicalSize(camera);
+            float halfHeight = logicalSize * 0.9f;
+            float halfWidth = halfHeight * camera.aspect;
+            var center = camera.transform.position;
+            center.z = 0f;
+            return new Bounds(center, new Vector3(halfWidth * 2f, halfHeight * 2f, 0f));
+        }
         
         private void FixedUpdate()
         {
@@ -36,23 +48,19 @@ namespace RGame.RoguelikeKit
             }
             
             transform.position += _moveDir * (_velocity * Time.fixedDeltaTime);
-            
-            var viewPos = camera.WorldToViewportPoint(transform.position);
 
-            if (viewPos.x <= 0.05f || viewPos.x >= 0.95f)
+            Bounds bounceBounds = GetLogicalBounceBounds(camera);
+            Vector3 position = transform.position;
+            if (position.x < bounceBounds.min.x || position.x > bounceBounds.max.x)
             {
                 _moveDir.x = -_moveDir.x;
-                viewPos.x = Mathf.Clamp(viewPos.x, 0.05f, 0.95f);
-                transform.position = camera.ViewportToWorldPoint(viewPos);
-
             }
 
-            if (viewPos.y <= 0.05f || viewPos.y >= 0.95f)
+            if (position.y < bounceBounds.min.y || position.y > bounceBounds.max.y)
             {
                 _moveDir.y = -_moveDir.y;
-                viewPos.y = Mathf.Clamp(viewPos.y, 0.05f, 0.95f);
-                transform.position = camera.ViewportToWorldPoint(viewPos); 
             }
+            transform.position = position;
         }
 
         public void Init(float velocity, int damage, float duration)

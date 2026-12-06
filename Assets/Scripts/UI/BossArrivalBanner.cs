@@ -1,3 +1,4 @@
+using System;
 using DATN.Localization;
 using TMPro;
 using UnityEngine;
@@ -12,13 +13,21 @@ namespace DATN.UI
         public const float DisplayDuration = BossEntrance.TotalSeconds + .8f;
         private const float FadeInDuration = 0.22f;
         private const float FadeOutDuration = 0.38f;
+        private const float EntranceMotionDuration = 0.42f;
+
+        private static readonly Sprite[] PortraitCache = new Sprite[5];
+        private static readonly bool[] PortraitResolved = new bool[5];
 
         private CanvasGroup _canvasGroup;
         private RectTransform _bannerRect;
+        private RectTransform _plateRect;
+        private RectTransform _markRect;
+        private Image _plate;
+        private Image _accentRail;
+        private Image _portrait;
+        private Image _sigil;
         private TMP_Text _announcementLabel;
         private TMP_Text _bossNameLabel;
-        private Image _leftSeal;
-        private Image _rightSeal;
         private Vector2 _restPosition;
         private int _displayedKind = -1;
         private float _elapsed;
@@ -42,7 +51,7 @@ namespace DATN.UI
 
             RefreshLocale(false);
 
-            // Time.deltaTime is scaled, so pause and choice panels hold the banner's timer.
+            // Scaled time keeps the warning, its entrance motion, and hold frozen on pause.
             if (Time.timeScale <= 0f)
             {
                 _canvasGroup.alpha = 0f;
@@ -60,7 +69,7 @@ namespace DATN.UI
             float fadeOutStart = DisplayDuration - FadeOutDuration;
             float exit = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((_elapsed - fadeOutStart) / FadeOutDuration));
             _canvasGroup.alpha = enter * (1f - exit);
-            _bannerRect.anchoredPosition = _restPosition + Vector2.up * ((1f - enter) * 4f + exit * 4f);
+            UpdateEntranceMotion();
         }
 
         public void Show(int kind)
@@ -78,8 +87,8 @@ namespace DATN.UI
             _elapsed = 0f;
             _showing = true;
             RefreshLocale(true);
+            ResetEntranceMotion();
             _canvasGroup.alpha = 0f;
-            _bannerRect.anchoredPosition = _restPosition + Vector2.up * 4f;
         }
 
         public void Hide()
@@ -90,8 +99,7 @@ namespace DATN.UI
 
             if (_canvasGroup != null)
                 _canvasGroup.alpha = 0f;
-            if (_bannerRect != null)
-                _bannerRect.anchoredPosition = _restPosition;
+            ResetEntranceMotion();
         }
 
         private void BuildView()
@@ -134,11 +142,23 @@ namespace DATN.UI
             _bannerRect = contentRect;
             _restPosition = contentRect.anchoredPosition;
 
-            Image plate = ForestUI.Picture(contentRect, "BossArrivalPlate", "Panel", 0.25f, 0.785f, 0.75f, 0.855f);
-            plate.color = Color.white;
+            _plate = ForestUI.Picture(contentRect, "BossArrivalPlate", "Panel", 0.24f, 0.64f, 0.76f, 0.82f);
+            _plate.type = Image.Type.Sliced;
+            _plate.preserveAspect = false;
+            _plate.raycastTarget = false;
+            _plateRect = _plate.rectTransform;
 
-            _leftSeal = CreateSeal(contentRect, "BossArrivalSealLeft", 0.268f, 0.801f, 0.305f, 0.84f);
-            _rightSeal = CreateSeal(contentRect, "BossArrivalSealRight", 0.695f, 0.801f, 0.732f, 0.84f);
+            _accentRail = CreateImage(contentRect, "BossArrivalAccentRail", 0.24f, 0.647f, 0.244f, 0.813f);
+
+            _sigil = CreateImage(contentRect, "BossArrivalSigil", 0.257f, 0.681f, 0.315f, 0.779f);
+            _sigil.sprite = Resources.Load<Sprite>("SGJade/EclipseEmblem");
+            if (_sigil.sprite == null)
+                _sigil.sprite = ForestUI.Art("sigil");
+            _sigil.preserveAspect = true;
+            _markRect = _sigil.rectTransform;
+
+            _portrait = CreateImage(contentRect, "BossArrivalPortrait", 0.265f, 0.672f, 0.31f, 0.788f);
+            _portrait.preserveAspect = true;
 
             _announcementLabel = ForestUI.Label(
                 contentRect,
@@ -146,47 +166,48 @@ namespace DATN.UI
                 "BOSS ĐANG ĐẾN",
                 "BOSS INCOMING",
                 18f,
-                0.31f, 0.833f, 0.69f, 0.854f,
-                TextAlignmentOptions.Center,
-                ForestUI.Gold);
+                0.337f, 0.765f, 0.735f, 0.802f,
+                TextAlignmentOptions.MidlineLeft,
+                ForestUI.Muted);
             _bossNameLabel = ForestUI.Label(
                 contentRect,
                 "BossArrivalName",
                 string.Empty,
                 string.Empty,
-                44f,
-                0.31f, 0.792f, 0.69f, 0.832f,
-                TextAlignmentOptions.Center,
-                ForestUI.Ink);
+                42f,
+                0.337f, 0.682f, 0.735f, 0.758f,
+                TextAlignmentOptions.MidlineLeft,
+                ForestUI.Ink, true);
 
-            StyleLabel(_announcementLabel, 16f, 18f);
-            StyleLabel(_bossNameLabel, 32f, 44f);
+            StyleLabel(_announcementLabel, 16f, 18f, false);
+            StyleLabel(_bossNameLabel, 29f, 42f, true);
             DisableForestLocalizer(_announcementLabel);
             DisableForestLocalizer(_bossNameLabel);
+            EclipseTypography.Apply(_announcementLabel);
+            EclipseTypography.Apply(_bossNameLabel, true);
         }
 
-        private static Image CreateSeal(Transform parent, string name, float xMin, float yMin, float xMax, float yMax)
+        private static Image CreateImage(Transform parent, string name, float xMin, float yMin, float xMax, float yMax)
         {
-            var sealObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            sealObject.transform.SetParent(parent, false);
-            ForestUI.Place(sealObject.transform, xMin, yMin, xMax, yMax);
+            var imageObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            imageObject.transform.SetParent(parent, false);
+            ForestUI.Place(imageObject.transform, xMin, yMin, xMax, yMax);
 
-            var seal = sealObject.GetComponent<Image>();
-            seal.sprite = ForestUI.Art("sigil");
-            seal.preserveAspect = true;
-            seal.raycastTarget = false;
-            return seal;
+            var image = imageObject.GetComponent<Image>();
+            image.raycastTarget = false;
+            return image;
         }
 
-        private static void StyleLabel(TMP_Text label, float minimumSize, float maximumSize)
+        private static void StyleLabel(TMP_Text label, float minimumSize, float maximumSize, bool title)
         {
-            label.fontStyle = FontStyles.Bold;
+            label.fontStyle = title ? FontStyles.Bold : FontStyles.Normal;
             label.enableAutoSizing = true;
             label.fontSizeMin = minimumSize;
             label.fontSizeMax = maximumSize;
             label.enableWordWrapping = false;
+            label.overflowMode = TextOverflowModes.Truncate;
             label.raycastTarget = false;
-            label.outlineWidth = 0.2f;
+            label.outlineWidth = 0.12f;
             label.outlineColor = Color.black;
         }
 
@@ -195,6 +216,156 @@ namespace DATN.UI
             var localizer = label.GetComponent<ForestText>();
             if (localizer != null)
                 localizer.enabled = false;
+        }
+
+        private static Sprite LoadPortrait(int kind)
+        {
+            if (PortraitResolved[kind])
+                return PortraitCache[kind];
+
+            PortraitResolved[kind] = true;
+            Sprite[] frames = Resources.LoadAll<Sprite>("SGBosses/AnimationSheets/" + BossCatalog.Ids[kind]);
+            if (frames == null || frames.Length == 0)
+                return null;
+
+            int firstFrameIndex = int.MaxValue;
+            Sprite firstFrame = null;
+            foreach (Sprite frame in frames)
+            {
+                if (frame == null || !TryGetFrameIndex(frame.name, out int frameIndex) || frameIndex >= firstFrameIndex)
+                    continue;
+                if (!HasVisiblePixels(frame))
+                    continue;
+
+                firstFrameIndex = frameIndex;
+                firstFrame = frame;
+            }
+
+            PortraitCache[kind] = firstFrame;
+            return firstFrame;
+        }
+
+        private static bool TryGetFrameIndex(string spriteName, out int frameIndex)
+        {
+            frameIndex = int.MaxValue;
+            int separator = spriteName.LastIndexOf('_');
+            return separator >= 0 && int.TryParse(spriteName.Substring(separator + 1), out frameIndex);
+        }
+
+        private static bool HasVisiblePixels(Sprite sprite)
+        {
+            if (sprite == null || sprite.texture == null || sprite.rect.width < 1f || sprite.rect.height < 1f)
+                return false;
+            if (!sprite.texture.isReadable)
+                return false;
+
+            try
+            {
+                Rect rect = sprite.textureRect;
+                Color[] pixels = sprite.texture.GetPixels(
+                    Mathf.RoundToInt(rect.x),
+                    Mathf.RoundToInt(rect.y),
+                    Mathf.RoundToInt(rect.width),
+                    Mathf.RoundToInt(rect.height));
+                for (int i = 0; i < pixels.Length; i++)
+                    if (pixels[i].a > 0.02f)
+                        return true;
+            }
+            catch (UnityException)
+            {
+                return false;
+            }
+
+            return false;
+        }
+
+        private void ResetEntranceMotion()
+        {
+            if (_bannerRect != null)
+                _bannerRect.anchoredPosition = _restPosition;
+            if (_plateRect != null)
+                _plateRect.localScale = Vector3.one;
+            if (_markRect != null)
+                _markRect.localRotation = Quaternion.identity;
+
+            Sprite portrait = _displayedKind >= 0 ? LoadPortrait(_displayedKind) : null;
+            if (_portrait != null)
+            {
+                _portrait.type = Image.Type.Simple;
+                _portrait.fillAmount = 1f;
+                _portrait.sprite = portrait;
+                _portrait.enabled = portrait != null;
+            }
+
+            if (_sigil != null)
+            {
+                _sigil.enabled = _sigil.sprite != null &&
+                    (_displayedKind == 0 || _displayedKind == 4 || (_displayedKind >= 0 && portrait == null));
+                _sigil.type = Image.Type.Simple;
+                _sigil.fillAmount = 1f;
+                _sigil.color = _displayedKind >= 0 ? BossCatalog.Colors[_displayedKind] : Color.white;
+            }
+
+            if (_accentRail != null)
+                _accentRail.color = _displayedKind >= 0 ? BossCatalog.Colors[_displayedKind] : ForestUI.Gold;
+
+            if (_displayedKind == 1 && _portrait != null)
+            {
+                _portrait.type = Image.Type.Filled;
+                _portrait.fillMethod = Image.FillMethod.Horizontal;
+                _portrait.fillOrigin = (int)Image.OriginHorizontal.Left;
+                _portrait.fillAmount = 0f;
+            }
+            else if (_displayedKind == 0 && _sigil != null)
+            {
+                _sigil.type = Image.Type.Filled;
+                _sigil.fillMethod = Image.FillMethod.Radial360;
+                _sigil.fillOrigin = (int)Image.Origin360.Top;
+                _sigil.fillClockwise = false;
+                _sigil.fillAmount = 0f;
+            }
+            else if (_displayedKind == 4 && _markRect != null)
+                _markRect.localRotation = Quaternion.Euler(0f, 0f, -25f);
+
+            if (_displayedKind == 2 && _bannerRect != null)
+                _bannerRect.anchoredPosition = _restPosition + Vector2.up * 10f;
+            else if (_displayedKind == 3 && _bannerRect != null)
+                _bannerRect.anchoredPosition = _restPosition + Vector2.right * 24f;
+            else if (_displayedKind == 1 && _plateRect != null)
+                _plateRect.localScale = new Vector3(0.84f, 1f, 1f);
+        }
+
+        private void UpdateEntranceMotion()
+        {
+            if (_displayedKind < 0)
+                return;
+
+            float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_elapsed / EntranceMotionDuration));
+            switch (_displayedKind)
+            {
+                case 0:
+                    if (_sigil != null)
+                        _sigil.fillAmount = progress;
+                    break;
+                case 1:
+                    if (_plateRect != null)
+                        _plateRect.localScale = new Vector3(Mathf.Lerp(0.84f, 1f, progress), 1f, 1f);
+                    if (_portrait != null)
+                        _portrait.fillAmount = progress;
+                    break;
+                case 2:
+                    if (_bannerRect != null)
+                        _bannerRect.anchoredPosition = _restPosition + Vector2.up * (10f * (1f - progress));
+                    break;
+                case 3:
+                    if (_bannerRect != null)
+                        _bannerRect.anchoredPosition = _restPosition + Vector2.right * (24f * (1f - progress));
+                    break;
+                case 4:
+                    if (_markRect != null)
+                        _markRect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-25f, 0f, progress));
+                    break;
+            }
         }
 
         private void RefreshLocale(bool force)
@@ -212,12 +383,7 @@ namespace DATN.UI
             if (_bossNameLabel != null && _displayedKind >= 0)
             {
                 _bossNameLabel.text = BossCatalog.Name(_displayedKind, vietnamese);
-                Color bossColor = BossCatalog.Colors[_displayedKind];
-                _bossNameLabel.color = bossColor;
-                if (_leftSeal != null)
-                    _leftSeal.color = bossColor;
-                if (_rightSeal != null)
-                    _rightSeal.color = bossColor;
+                _bossNameLabel.color = BossCatalog.Colors[_displayedKind];
             }
         }
 

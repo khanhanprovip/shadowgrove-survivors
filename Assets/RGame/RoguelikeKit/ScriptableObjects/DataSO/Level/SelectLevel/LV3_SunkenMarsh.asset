@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LV3_SunkenMarsh
   m_EditorClassIdentifier: 
   Description: "\u0110\u1EA7m L\u1EA7y Ch\xECm | Sunken Marsh \u2014 Song sot 120s"
-  LevelDescription: "\u0110\u1EA7m L\u1EA7y Ch\xECm | Sunken Marsh \u2014 Song sot
-    120s"
+  LevelDescription: "\u0110\u1EA7m R\u1EC5 Ch\xECm \u2014 120 gi\xE2y, r\u1ED3i h\u1EA1
+    C\u1ED5 V\u01B0\u01A1ng Gai"
   PreviewImage: {fileID: 0}
   MapConfig: {fileID: 11400000, guid: dbd21ee903964c95b97961e9bdb3f013, type: 2}
   StageConfig: {fileID: 11400000, guid: d545bc68714582d45bae37a87c71c046, type: 2}

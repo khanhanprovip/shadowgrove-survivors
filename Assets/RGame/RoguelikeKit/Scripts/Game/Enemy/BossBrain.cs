@@ -149,6 +149,7 @@ namespace RGame.RoguelikeKit
             var go=new GameObject(name,typeof(RectTransform),typeof(TextMeshProUGUI));go.transform.SetParent(parent,false);
             var rt=go.GetComponent<RectTransform>();rt.sizeDelta=new Vector2(390,32);rt.anchoredPosition=pos;
             var t=go.GetComponent<TMP_Text>();t.fontSize=size;t.alignment=TextAlignmentOptions.Center;t.raycastTarget=false;
+            DATN.UI.EclipseTypography.Apply(t,name=="Boss name");
             t.enableAutoSizing=true;t.fontSizeMin=size*.8f;t.fontSizeMax=size;t.outlineWidth=.22f;t.outlineColor=Color.black;return t;
         }
         void LateUpdate()

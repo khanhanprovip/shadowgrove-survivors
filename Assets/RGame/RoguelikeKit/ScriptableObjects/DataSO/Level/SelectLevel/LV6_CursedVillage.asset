@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: LV6_CursedVillage
   m_EditorClassIdentifier: 
   Description: "Ng\xF4i L\xE0ng B\u1ECB Nguy\u1EC1n | Cursed Village \u2014 Vo tan"
-  LevelDescription: "Ng\xF4i L\xE0ng B\u1ECB Nguy\u1EC1n | Cursed Village \u2014
-    Vo tan"
+  LevelDescription: "L\xE0ng Gi\u1EBFng \u0110en \u2014 S\u1ED1ng s\xF3t 120 gi\xE2y"
   PreviewImage: {fileID: 0}
   MapConfig: {fileID: 11400000, guid: dbd21ee903964c95b97961e9bdb3f013, type: 2}
   StageConfig: {fileID: 11400000, guid: d545bc68714582d45bae37a87c71c046, type: 2}

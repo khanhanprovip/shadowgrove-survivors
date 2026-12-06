@@ -22,6 +22,7 @@ SUITES += ['campaign-bosses', 'boss-rush', 'level-heal', 'hero-kits', 'endless-b
 SUITES += ['killtarget-burst']
 SUITES += ['full-smoke-30']
 SUITES += ['audio-budget', 'ui-interactions', 'deep-modes', 'confirmations']
+SUITES += ['readability', 'eclipse-ui']
 LEGACY = {'Smoke45': 'playtest_smoke45.txt', 'Flow65': 'playtest_flow65.txt',
           'Full100': 'playtest_full100.txt', 'Lose60': 'playtest_lose60.txt',
           'KillTargetLevel': 'playtest_killtarget_lv2.txt'}

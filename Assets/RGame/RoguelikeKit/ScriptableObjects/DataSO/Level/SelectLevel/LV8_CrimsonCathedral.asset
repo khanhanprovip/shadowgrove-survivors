@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Description: "Th\xE1nh \u0110\u01B0\u1EDDng \u0110\u1ECF Th\u1EABm | Crimson Cathedral
     \u2014 Song sot 120s"
-  LevelDescription: "Th\xE1nh \u0110\u01B0\u1EDDng \u0110\u1ECF Th\u1EABm | Crimson
-    Cathedral \u2014 Song sot 120s"
+  LevelDescription: "Th\xE1nh \u0110\u01B0\u1EDDng Huy\u1EBFt Nguy\u1EC7t \u2014
+    120 gi\xE2y, r\u1ED3i h\u1EA1 Huy\u1EBFt Nguy\u1EC7t \u0110ao Ph\u1EE7"
   PreviewImage: {fileID: 0}
   MapConfig: {fileID: 11400000, guid: dbd21ee903964c95b97961e9bdb3f013, type: 2}
   StageConfig: {fileID: 11400000, guid: d545bc68714582d45bae37a87c71c046, type: 2}

@@ -1,0 +1,338 @@
+{
+  "passed": true,
+  "editor": "6000.3.21f1",
+  "build": "F:\\Do_An_KT\\Build\\ShadowgroveSurvivors_Eclipse_2026-12-05",
+  "assemblySha256": "3e3d870a28560ee636573622f53c76229cad4449cde14c953d423ad1c7bb4fd9",
+  "exeSha256": "49051bed215f12735e75bf1189db39d63e2da806256ba165de2ea1200d35f3d9",
+  "sourceManifestSha256": "fd50b59bdd598af56a98d6cc20931f8d6b7620ca4bc840c126181404c0455a0a",
+  "capturedSourceFiles": 3371,
+  "capturedSourcesUnchanged": true,
+  "deliveryFilesVerified": 193,
+  "windowsCases": 37,
+  "assertions": 7249,
+  "results": [
+    {
+      "resolution": "720p",
+      "suite": "run-save-write",
+      "passCount": 19,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\01-run-save-write-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "run-save-read",
+      "passCount": 136,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\02-run-save-read-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "menus",
+      "passCount": 70,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\03-menus-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "eclipse-ui",
+      "passCount": 157,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\04-eclipse-ui-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "run-save-modes",
+      "passCount": 370,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\05-run-save-modes-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "run-save-bosses",
+      "passCount": 998,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\06-run-save-bosses-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "ui-interactions",
+      "passCount": 120,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\07-ui-interactions-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "hero-kits",
+      "passCount": 79,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\08-hero-kits-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "skills",
+      "passCount": 1531,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\09-skills-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "ui",
+      "passCount": 408,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\10-ui-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "pause-skills",
+      "passCount": 98,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\11-pause-skills-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "confirmations",
+      "passCount": 36,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\12-confirmations-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "readability",
+      "passCount": 144,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\13-readability-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "animations",
+      "passCount": 78,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\14-animations-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "hit-feedback",
+      "passCount": 33,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\15-hit-feedback-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "settings-write",
+      "passCount": 4,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\16-settings-write-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "settings-read",
+      "passCount": 2,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\17-settings-read-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "skill-lifetime",
+      "passCount": 4,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-154324-verify-20144\\18-skill-lifetime-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "killtarget-burst",
+      "passCount": 15,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-155630-test-37212\\01-killtarget-burst-1280x720"
+    },
+    {
+      "resolution": "720p",
+      "suite": "endless",
+      "passCount": 13,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-155630-test-37212\\02-endless-1280x720"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "run-save-write",
+      "passCount": 19,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\01-run-save-write-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "run-save-read",
+      "passCount": 116,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\02-run-save-read-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "menus",
+      "passCount": 70,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\03-menus-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "eclipse-ui",
+      "passCount": 157,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\04-eclipse-ui-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "hero-kits",
+      "passCount": 79,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\05-hero-kits-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "skills",
+      "passCount": 1531,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\06-skills-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "ui",
+      "passCount": 408,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\07-ui-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "pause-skills",
+      "passCount": 98,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\08-pause-skills-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "confirmations",
+      "passCount": 36,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\09-confirmations-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "ui-interactions",
+      "passCount": 120,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\10-ui-interactions-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "readability",
+      "passCount": 144,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\11-readability-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "settings-write",
+      "passCount": 4,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\12-settings-write-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "settings-read",
+      "passCount": 2,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\13-settings-read-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "skill-lifetime",
+      "passCount": 4,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160014-test-34988\\14-skill-lifetime-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "killtarget-burst",
+      "passCount": 15,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261206-075037-outcomes-vi-19232\\01-killtarget-burst-1920x1080"
+    },
+    {
+      "resolution": "1080p",
+      "suite": "endless",
+      "passCount": 13,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261206-075037-outcomes-vi-19232\\02-endless-1920x1080"
+    },
+    {
+      "resolution": "720p",
+      "suite": "legacy-checkpoint-replay",
+      "passCount": 118,
+      "passed": true,
+      "artifacts": "Tools\\UnityHarness\\artifacts\\20261205-160926-eclipse-legacy-8956\\legacy-read"
+    }
+  ],
+  "legacyOriginalUntouched": true,
+  "legacyCheckpointId": "b6939011-3524-4b0d-8949-12dd735e9096",
+  "legacyEntities": 29,
+  "harnessUnitTestsPassed": 11,
+  "changedFiles": [
+    "Assets/RGame/RoguelikeKit/LocalizationFiles/AssetTables/Shadowgrove Shared Data.asset",
+    "Assets/RGame/RoguelikeKit/LocalizationFiles/AssetTables/Shadowgrove_en.asset",
+    "Assets/RGame/RoguelikeKit/LocalizationFiles/AssetTables/Shadowgrove_vi.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV10_EclipseThrone.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV2_MoonlitRuins.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV3_SunkenMarsh.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV4_AshenQuarry.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV5_FrostHollow.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV6_CursedVillage.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV7_ClockworkCitadel.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV8_CrimsonCathedral.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/LV9_EndlessAbyss.asset",
+    "Assets/RGame/RoguelikeKit/ScriptableObjects/DataSO/Level/SelectLevel/TrialLevel.asset",
+    "Assets/RGame/RoguelikeKit/Scripts/Game/Camera/CameraFollow.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/Game/Enemy/BossBrain.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/System/Save/RunCheckpointData.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/System/Save/RunCheckpointWorld.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/System/Save/RunPresentationMigration.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/System/Save/RunPresentationMigration.cs.meta",
+    "Assets/RGame/RoguelikeKit/Scripts/System/Skill/Skill/Sport/BouncingSkill.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/System/Stage/EndlessBossDirector.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/UI/FadeController.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/UI/Game/UpgradeSkillItem.cs",
+    "Assets/RGame/RoguelikeKit/Scripts/UI/LoadingInterfaceController.cs",
+    "Assets/Resources/SGEclipse.meta",
+    "Assets/Resources/SGEclipse/Fonts.meta",
+    "Assets/Resources/SGEclipse/Fonts/BeVietnamPro-Regular.ttf",
+    "Assets/Resources/SGEclipse/Fonts/BeVietnamPro-Regular.ttf.meta",
+    "Assets/Resources/SGEclipse/Fonts/BeVietnamPro-SemiBold.ttf",
+    "Assets/Resources/SGEclipse/Fonts/BeVietnamPro-SemiBold.ttf.meta",
+    "Assets/Resources/SGEclipse/Fonts/EclipseBody.asset",
+    "Assets/Resources/SGEclipse/Fonts/EclipseBody.asset.meta",
+    "Assets/Resources/SGEclipse/Fonts/EclipseTitle.asset",
+    "Assets/Resources/SGEclipse/Fonts/EclipseTitle.asset.meta",
+    "Assets/Resources/SGEclipse/Fonts/OFL.txt",
+    "Assets/Resources/SGEclipse/Fonts/OFL.txt.meta",
+    "Assets/Resources/SGJade/EclipseEmblem.png",
+    "Assets/Resources/SGJade/EclipseEmblem.png.meta",
+    "Assets/Scripts/Localization/LanguageManager.cs",
+    "Assets/Scripts/Trial/DatnEclipseRegression.cs",
+    "Assets/Scripts/Trial/DatnEclipseRegression.cs.meta",
+    "Assets/Scripts/Trial/DatnHeroRegression.cs",
+    "Assets/Scripts/Trial/DatnReadabilityRegression.cs",
+    "Assets/Scripts/Trial/DatnReadabilityRegression.cs.meta",
+    "Assets/Scripts/Trial/DatnRegression.cs",
+    "Assets/Scripts/Trial/DatnRunSaveRegression.cs",
+    "Assets/Scripts/UI/BossArrivalBanner.cs",
+    "Assets/Scripts/UI/EclipseTypography.cs",
+    "Assets/Scripts/UI/EclipseTypography.cs.meta",
+    "Assets/Scripts/UI/ForestUI.cs",
+    "Assets/Scripts/UI/ShadowgroveTheme.cs",
+    "ProjectSettings/ProjectSettings.asset",
+    "Tools/Art/ECLIPSE_THEME.md",
+    "Tools/Art/EclipseThemeAuthoring.cs",
+    "Tools/UnityHarness/EclipseVerification_2026-12-06.json",
+    "Tools/UnityHarness/QA_ECLIPSE_2026-12-06.md",
+    "Tools/UnityHarness/README.md",
+    "Tools/UnityHarness/harness.py"
+  ]
+}

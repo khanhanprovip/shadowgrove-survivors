@@ -75,11 +75,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 265981654029629
-    m_Localized: Trial Forest
+    m_Localized: Elderroot Path
     m_Metadata:
       m_Items: []
   - m_Id: 6958082104100
-    m_Localized: Survive 90 seconds against five waves.
+    m_Localized: Survive 90 seconds
     m_Metadata:
       m_Items: []
   - m_Id: 101712088627825
@@ -516,6 +516,86 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 611311668
     m_Localized: Maximum level reached. No evolution.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471409569792
+    m_Localized: Elderroot Path
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953344
+    m_Localized: Survive 90 seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953345
+    m_Localized: Moonshade Ruins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953346
+    m_Localized: Defeat 30 enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953347
+    m_Localized: Drownedroot Marsh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953348
+    m_Localized: 120s, then defeat Thorn Regent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953349
+    m_Localized: Cinderfall Quarry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953350
+    m_Localized: Defeat 30 enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953351
+    m_Localized: Nightfrost Hollow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953352
+    m_Localized: 120s, then defeat Frost Mourner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147648
+    m_Localized: Blackwell Hamlet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147649
+    m_Localized: Survive 120 seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147650
+    m_Localized: Brassheart Citadel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147651
+    m_Localized: Defeat 30 enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147652
+    m_Localized: Bloodmoon Cathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147653
+    m_Localized: 120s, then defeat Crimson Harvester
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147654
+    m_Localized: Starless Abyss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147655
+    m_Localized: Endless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147656
+    m_Localized: Eclipse Sanctum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147657
+    m_Localized: Boss Rush; bosses only
     m_Metadata:
       m_Items: []
   references:

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LV4_AshenQuarry
   m_EditorClassIdentifier: 
   Description: "M\u1ECF \u0110\xE1 Tro T\xE0n | Ashen Quarry \u2014 Ha 30 quai"
-  LevelDescription: "M\u1ECF \u0110\xE1 Tro T\xE0n | Ashen Quarry \u2014 Ha 30 quai"
+  LevelDescription: "M\u1ECF T\xE0n H\u1ECFa \u2014 H\u1EA1 30 qu\xE1i"
   PreviewImage: {fileID: 0}
   MapConfig: {fileID: 11400000, guid: dbd21ee903964c95b97961e9bdb3f013, type: 2}
   StageConfig: {fileID: 11400000, guid: d545bc68714582d45bae37a87c71c046, type: 2}

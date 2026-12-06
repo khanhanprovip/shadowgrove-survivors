@@ -503,6 +503,86 @@ MonoBehaviour:
     m_Key: HeroSkill_Max_Kael
     m_Metadata:
       m_Items: []
+  - m_Id: 2395471409569792
+    m_Key: StageName_TrialLevel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953344
+    m_Key: StageObjective_TrialLevel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953345
+    m_Key: StageName_LV2_MoonlitRuins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953346
+    m_Key: StageObjective_LV2_MoonlitRuins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953347
+    m_Key: StageName_LV3_SunkenMarsh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953348
+    m_Key: StageObjective_LV3_SunkenMarsh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953349
+    m_Key: StageName_LV4_AshenQuarry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953350
+    m_Key: StageObjective_LV4_AshenQuarry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953351
+    m_Key: StageName_LV5_FrostHollow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471568953352
+    m_Key: StageObjective_LV5_FrostHollow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147648
+    m_Key: StageName_LV6_CursedVillage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147649
+    m_Key: StageObjective_LV6_CursedVillage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147650
+    m_Key: StageName_LV7_ClockworkCitadel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147651
+    m_Key: StageObjective_LV7_ClockworkCitadel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147652
+    m_Key: StageName_LV8_CrimsonCathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147653
+    m_Key: StageObjective_LV8_CrimsonCathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147654
+    m_Key: StageName_LV9_EndlessAbyss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147655
+    m_Key: StageObjective_LV9_EndlessAbyss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147656
+    m_Key: StageName_LV10_EclipseThrone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2395471573147657
+    m_Key: StageObjective_LV10_EclipseThrone
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

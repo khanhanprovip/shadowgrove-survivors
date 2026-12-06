@@ -121,16 +121,16 @@ namespace DATN.Localization
 
         private static readonly Dictionary<string, string[]> LevelDescriptions = new()
         {
-            { "TrialLevel", new[] { "Trial Forest — Survive 90 seconds", "Rừng Thử Thách — Sống sót 90 giây" } },
-            { "LV2_MoonlitRuins", new[] { "Moonlit Ruins — Defeat 30 enemies", "Tàn Tích Ánh Trăng — Hạ 30 quái" } },
-            { "LV3_SunkenMarsh", new[] { "Sunken Marsh — 120s, then defeat Thorn Regent", "Đầm Lầy Chìm — 120 giây, rồi hạ Cổ Vương Gai" } },
-            { "LV4_AshenQuarry", new[] { "Ashen Quarry — Defeat 30 enemies", "Mỏ Đá Tro Tàn — Hạ 30 quái" } },
-            { "LV5_FrostHollow", new[] { "Frost Hollow — 120s, then defeat Frost Mourner", "Khe Băng Giá — 120 giây, rồi hạ Ai Nữ Băng Sương" } },
-            { "LV6_CursedVillage", new[] { "Cursed Village — Survive 120 seconds", "Ngôi Làng Bị Nguyền — Sống sót 120 giây" } },
-            { "LV7_ClockworkCitadel", new[] { "Clockwork Citadel — Defeat 30 enemies", "Thành Trì Cơ Giới — Hạ 30 quái" } },
-            { "LV8_CrimsonCathedral", new[] { "Crimson Cathedral — 120s, then defeat Crimson Harvester", "Thánh Đường Đỏ Thẫm — 120 giây, rồi hạ Huyết Nguyệt Đao Phủ" } },
-            { "LV9_EndlessAbyss", new[] { "Endless Abyss — Endless", "Vực Thẳm Vô Tận — Vô tận" } },
-            { "LV10_EclipseThrone", new[] { "Eclipse Throne — Boss Rush; bosses only", "Ngai Nhật Thực — Liên chiến boss; chỉ đánh boss" } },
+            { "TrialLevel", new[] { "Elderroot Path — Survive 90 seconds", "Lối Rễ Cổ — Sống sót 90 giây" } },
+            { "LV2_MoonlitRuins", new[] { "Moonshade Ruins — Defeat 30 enemies", "Phế Tích Nguyệt Ảnh — Hạ 30 quái" } },
+            { "LV3_SunkenMarsh", new[] { "Drownedroot Marsh — 120s, then defeat Thorn Regent", "Đầm Rễ Chìm — 120 giây, rồi hạ Cổ Vương Gai" } },
+            { "LV4_AshenQuarry", new[] { "Cinderfall Quarry — Defeat 30 enemies", "Mỏ Tàn Hỏa — Hạ 30 quái" } },
+            { "LV5_FrostHollow", new[] { "Nightfrost Hollow — 120s, then defeat Frost Mourner", "Khe Băng Vĩnh Dạ — 120 giây, rồi hạ Ai Nữ Băng Sương" } },
+            { "LV6_CursedVillage", new[] { "Blackwell Hamlet — Survive 120 seconds", "Làng Giếng Đen — Sống sót 120 giây" } },
+            { "LV7_ClockworkCitadel", new[] { "Brassheart Citadel — Defeat 30 enemies", "Thành Lõi Đồng — Hạ 30 quái" } },
+            { "LV8_CrimsonCathedral", new[] { "Bloodmoon Cathedral — 120s, then defeat Crimson Harvester", "Thánh Đường Huyết Nguyệt — 120 giây, rồi hạ Huyết Nguyệt Đao Phủ" } },
+            { "LV9_EndlessAbyss", new[] { "Starless Abyss — Endless", "Vực Sao Tắt — Vô tận" } },
+            { "LV10_EclipseThrone", new[] { "Eclipse Sanctum — Boss Rush; bosses only", "Điện Nhật Thực — Liên chiến boss; chỉ đánh boss" } },
         };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -292,6 +292,20 @@ namespace DATN.Localization
             if (!LevelDescriptions.TryGetValue(levelAssetName, out var pair)) return fallback;
             bool vi = GetCurrentCode() == "vi";
             return vi ? pair[1] : pair[0];
+        }
+
+        public static string GetLevelName(string levelAssetName, string fallback = "")
+        {
+            string text = GetLevelDescription(levelAssetName, fallback) ?? "";
+            int divider = text.IndexOf(" — ", StringComparison.Ordinal);
+            return divider >= 0 ? text.Substring(0, divider) : text;
+        }
+
+        public static string GetLevelObjective(string levelAssetName, string fallback = "")
+        {
+            string text = GetLevelDescription(levelAssetName, fallback) ?? "";
+            int divider = text.IndexOf(" — ", StringComparison.Ordinal);
+            return divider >= 0 ? text.Substring(divider + 3) : "";
         }
     }
 }
