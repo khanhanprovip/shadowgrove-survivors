@@ -33,6 +33,13 @@ namespace DATN.UI
             var t=Resources.Load<Texture2D>("SGForest/"+key); if(t==null)return null;
             s=Sprite.Create(t,new Rect(0,0,t.width,t.height),Vector2.one*.5f,100,0,SpriteMeshType.FullRect);s.name="SGForest_"+key;Cache.Add(key,s);return s;
         }
+        public static void Currency(Transform target)
+        {
+            var image=target!=null?target.GetComponent<Image>():null;
+            if(image==null)return;
+            var coin=Art("CurrencyCoin");if(coin!=null)image.sprite=coin;image.type=Image.Type.Simple;
+            image.color=Color.white;image.preserveAspect=true;
+        }
         public static Sprite LevelArt(string key)=>Art("Level"+Mathf.Max(0,Array.IndexOf(LevelKeys,key)));
         private static Sprite White
         {
@@ -259,10 +266,10 @@ namespace DATN.UI
         };
         private static void Powers(PowerUpPanel p)
         {
-            Background(p.transform);Header(p.transform,"Chuẩn bị cho hành trình","Prepare for the journey","Nâng cấp lâu dài bên đống lửa trại.","Permanent upgrades by the campfire.");Close(p);
-            var list=p.transform.Find("CharacterList");if(list==null)return;StopLayout(list);Place(list,.055f,.17f,.67f,.755f);var all=p.GetComponentsInChildren<PowerUpAttributeUpgrade>(true);foreach(var a in all)a.transform.SetParent(list,false);
-            var g=list.GetComponent<GridLayoutGroup>()??list.gameObject.AddComponent<GridLayoutGroup>();g.enabled=true;g.constraint=GridLayoutGroup.Constraint.FixedColumnCount;g.constraintCount=3;g.cellSize=new Vector2(360,104);g.spacing=new Vector2(14,12);g.padding=new RectOffset(0,10,0,0);g.childAlignment=TextAnchor.UpperLeft;
-            var fit=list.GetComponent<EclipseAdaptiveGrid>()??list.gameObject.AddComponent<EclipseAdaptiveGrid>();fit.Columns=3;fit.RowHeight=104;
+            Background(p.transform);Header(p.transform,"Nâng cấp vĩnh viễn","Permanent upgrades","Khắc sức mạnh mới cho những hành trình tiếp theo.","Grow stronger for every journey ahead.");Close(p);
+            var list=p.transform.Find("CharacterList");if(list==null)return;StopLayout(list);Place(list,.055f,.20f,.67f,.755f);var all=p.GetComponentsInChildren<PowerUpAttributeUpgrade>(true);foreach(var a in all)a.transform.SetParent(list,false);
+            var g=list.GetComponent<GridLayoutGroup>()??list.gameObject.AddComponent<GridLayoutGroup>();g.enabled=true;g.constraint=GridLayoutGroup.Constraint.FixedColumnCount;g.constraintCount=3;g.cellSize=new Vector2(360,100);g.spacing=new Vector2(14,12);g.padding=new RectOffset(0,10,0,0);g.childAlignment=TextAnchor.UpperLeft;
+            var fit=list.GetComponent<EclipseAdaptiveGrid>()??list.gameObject.AddComponent<EclipseAdaptiveGrid>();fit.Columns=3;fit.RowHeight=100;
             foreach(var a in all){foreach(var i in a.GetComponentsInChildren<Image>(true)){if(i.transform==a.transform){i.sprite=Art("Button");i.color=Color.white;i.type=Image.Type.Sliced;}else if(i.name=="BG"||(i.name=="Image"&&i.transform.parent==a.transform))i.enabled=false;}
                 // The tile's full rectangle is its hit target; decorative child
                 // graphics must not be the only (small) clickable area.
@@ -278,10 +285,19 @@ namespace DATN.UI
             var selection=p.GetComponent<EclipsePermanentLayout>()??p.gameObject.AddComponent<EclipsePermanentLayout>();selection.Initialize(all);
             var d=p.transform.Find("Description");if(d!=null){Place(d,.70f,.20f,.95f,.81f);var bg=d.Find("BG")?.GetComponent<Image>();if(bg!=null){bg.sprite=Art("Panel");bg.color=Color.white;bg.type=Image.Type.Sliced;}
                 var rootImage=d.GetComponent<Image>();if(rootImage!=null){rootImage.sprite=Art("Panel");rootImage.color=Color.white;rootImage.type=Image.Type.Sliced;}foreach(Transform c in d)if(c.name=="Image")c.gameObject.SetActive(false);
-                Place(d.Find("Title"),.1f,.70f,.9f,.9f);Place(d.Find("Description"),.1f,.35f,.9f,.68f);Place(d.Find("GlodCount"),.3f,.20f,.9f,.30f);Place(d.Find("GlodIcon"),.1f,.20f,.28f,.30f);foreach(var text in d.GetComponentsInChildren<TMP_Text>()){text.enableAutoSizing=true;text.fontSizeMin=20;text.fontSizeMax=32;text.color=Ink;if(text.text=="New Text")text.text=text.name=="Title"?Tr("Chọn nâng cấp","Choose an upgrade"):text.name=="Description"?Tr("Chọn thuộc tính để xem hiệu ứng và giá.","Select an attribute to view its effect and cost."):"";}
+                Place(d.Find("Title"),.10f,.76f,.90f,.89f);Place(d.Find("Description"),.10f,.49f,.90f,.73f);Place(d.Find("GlodCount"),.30f,.19f,.90f,.28f);Place(d.Find("GlodIcon"),.10f,.19f,.25f,.28f);Currency(d.Find("GlodIcon"));foreach(var text in d.GetComponentsInChildren<TMP_Text>()){text.enableAutoSizing=true;text.fontSizeMin=20;text.fontSizeMax=32;text.color=Ink;if(text.text=="New Text")text.text=text.name=="Title"?Tr("Chọn nâng cấp","Choose an upgrade"):text.name=="Description"?Tr("Chọn thuộc tính để xem hiệu ứng và giá.","Select an attribute to view its effect and cost."):"";}
                 var b=d.GetComponentInChildren<Button>(true);if(b!=null)Existing(b,"NÂNG CẤP","UPGRADE",.1f,.05f,.9f,.17f,true);}
-            var gold=p.transform.Find("Gold");if(gold!=null){Place(gold,.74f,.79f,.94f,.85f);foreach(var image in gold.GetComponentsInChildren<Image>(true))if(image.name=="BG"||image.name=="Image")image.enabled=false;var root=gold.GetComponent<Image>();if(root!=null)root.enabled=false;Place(gold.Find("GoldIcon"),0,0,.2f,1);var coin=gold.Find("GoldIcon")?.GetComponent<Image>();if(coin!=null)coin.preserveAspect=true;Place(gold.Find("GoldCount"),.25f,0,.95f,1);foreach(var text in gold.GetComponentsInChildren<TMP_Text>()){text.color=Gold;text.fontSize=28;}}
-            Picture(p.transform,"Forest_Camp","camp",.055f,.03f,.19f,.21f,true);Label(p.transform,"Forest_CampNote","Ô sáng: bậc đã mua · Ô tối: chưa mua.","Jade: purchased ranks · Dark: not purchased.",21,.20f,.15f,.69f,.21f,color:Muted);
+            var gold=p.transform.Find("Gold");if(gold!=null){Place(gold,.70f,.825f,.90f,.91f);
+                foreach(var image in gold.GetComponentsInChildren<Image>(true))if(image.name=="BG"||image.name=="Image")image.enabled=false;
+                var root=gold.GetComponent<Image>();if(root!=null)root.enabled=false;
+                Picture(gold,"Eclipse_WalletPlate","Panel",0,0,1,1).transform.SetAsFirstSibling();
+                Place(gold.Find("GoldIcon"),.07f,.20f,.23f,.80f);Currency(gold.Find("GoldIcon"));
+                Place(gold.Find("GoldCount"),.29f,.10f,.94f,.65f);
+                foreach(var text in gold.GetComponentsInChildren<TMP_Text>()){text.color=Ink;text.fontSize=30;text.alignment=TextAlignmentOptions.MidlineLeft;}
+                Label(gold,"Eclipse_WalletLabel","VÀNG HIỆN CÓ","YOUR GOLD",16,.29f,.65f,.94f,.92f,color:Muted);
+            }
+            Picture(p.transform,"Forest_Camp","EclipseEmblem",.065f,.035f,.145f,.17f,true);
+            Label(p.transform,"Forest_CampNote","Sức mạnh được giữ lại qua mọi trận.","Your upgrades carry over to every run.",21,.18f,.09f,.69f,.15f,color:Muted);
         }
         private static void Hud(MainPanel p)
         {
@@ -291,6 +307,7 @@ namespace DATN.UI
                 foreach(Transform slot in slots){var image=slot.GetComponent<Image>();var original=image.sprite;var bg=slot.Find("BG");if(bg!=null)bg.gameObject.SetActive(false);var icon=Picture(slot,"Forest_SkillIcon",null,.12f,.12f,.88f,.88f,true);icon.sprite=original;icon.color=original!=null?Color.white:Color.clear;image.sprite=Art("Button");image.color=Color.white;image.type=Image.Type.Sliced;image.raycastTarget=false;}}
             var level=p.transform.Find("Level");Place(level,.015f,.012f,.985f,.027f);if(level!=null)foreach(var i in level.GetComponentsInChildren<Image>(true)){i.sprite=White;i.color=i.name=="LevelValue"?Gold:Dark;}
             Place(level?.Find("Text (TMP)"),.86f,.05f,.99f,.95f);if(level!=null)foreach(var t in level.GetComponentsInChildren<TMP_Text>(true)){EclipseTypography.Apply(t);t.color=Ink;t.fontSize=24;}
+            Currency(p.transform.Find("GoldIcon"));
             Place(p.transform.Find("GoldIcon"),.028f,.84f,.055f,.88f);Place(p.transform.Find("KillCount"),.12f,.84f,.147f,.88f);
             foreach(string counter in new[]{"GoldIcon","KillCount"}){var icon=p.transform.Find(counter);if(icon==null)continue;var image=icon.GetComponent<Image>();if(image!=null)image.preserveAspect=true;foreach(var text in icon.GetComponentsInChildren<TMP_Text>(true)){Place(text.transform,1.15f,0,3.4f,1);text.color=Ink;text.fontSize=28;text.alignment=TextAlignmentOptions.MidlineLeft;}}
         Label(p.transform,"Forest_PlayerName","","",27,.025f,.943f,.23f,.985f);var round=UnityEngine.Object.FindFirstObjectByType<TrialController>();if(round!=null)NewButton(p.transform,"Forest_PauseButton","TẠM DỪNG","PAUSE",round.Pause,.83f,.93f,.96f,.985f);p.gameObject.AddComponent<ForestHud>();
@@ -313,16 +330,20 @@ namespace DATN.UI
             if(p.GetComponent<PauseSkillInventory>()==null)p.gameObject.AddComponent<PauseSkillInventory>();
             if(p.GetComponent<RunSaveStatus>()==null)p.gameObject.AddComponent<RunSaveStatus>();
         }
-        public static void Result(Canvas canvas,bool won,int seconds,int kills,int level,string hero)
+        public static void Result(Canvas canvas,bool won,int seconds,int kills,int level,string hero,int earnedGold)
         {
             var go=new GameObject("TrialResultSummary",typeof(RectTransform),typeof(CanvasGroup));go.transform.SetParent(canvas.transform,false);Place(go.transform,0,0,1,1);go.GetComponent<CanvasGroup>().blocksRaycasts=false;Background(go.transform);
         var card=Picture(go.transform,"Forest_ResultPanel","Panel",.23f,.14f,.77f,.84f);
             Label(card.transform,"Forest_ResultKicker",won?"CHIẾN THẮNG":"HÀNH TRÌNH KHÉP LẠI",won?"VICTORY":"RUN COMPLETE",19,.1f,.90f,.9f,.96f,TextAlignmentOptions.Center,Gold);
-            Picture(card.transform,"Forest_ResultSeal",won?"dawn":"fallen",.42f,.73f,.58f,.90f,true);
+            var emblem=Picture(card.transform,"Forest_ResultSeal","EclipseEmblem",.42f,.73f,.58f,.90f,true);if(!won)emblem.color=new Color(.82f,.67f,.65f);
             Label(card.transform,"Forest_ResultTitle",won?"Bình minh còn đó":"Hành trình khép lại",won?"Dawn is still here":"The journey ends",54,.1f,.59f,.9f,.72f,TextAlignmentOptions.Center,Ink,true);
             Label(card.transform,"Forest_ResultCopy",won?"Bạn đã vượt qua bóng tối của vùng đất này.":"Khu rừng vẫn chờ bạn trở lại.",won?"You survived the shadows of this land.":"The forest awaits your return.",25,.12f,.51f,.88f,.59f,TextAlignmentOptions.Center,Muted);
             Label(card.transform,"Forest_ResultHero",hero,hero,28,.12f,.44f,.88f,.51f,TextAlignmentOptions.Center);
             string[] values={$"{seconds/60:00}:{seconds%60:00}",kills.ToString(),level.ToString()};for(int n=0;n<3;n++){float x=.16f+n*.24f;Label(card.transform,"Forest_ResultValue"+n,values[n],values[n],45,x,.30f,x+.2f,.41f,TextAlignmentOptions.Center,Gold,true);Label(card.transform,"Forest_ResultCaption"+n,new[]{"Thời gian","Quái đã hạ","Cấp đạt được"}[n],new[]{"Time","Enemies defeated","Level reached"}[n],22,x,.235f,x+.2f,.30f,TextAlignmentOptions.Center,Muted);}
+            var earnings=Picture(card.transform,"Eclipse_RunGoldPlate","Button",.16f,.09f,.84f,.22f);
+            Picture(earnings.transform,"Coin","CurrencyCoin",.04f,.19f,.17f,.81f,true);
+            Label(earnings.transform,"Caption","Vàng kiếm được trong ván","Gold earned this run",21,.21f,.52f,.94f,.90f,color:Muted);
+            Label(earnings.transform,"Value",earnedGold.ToString(),earnedGold.ToString(),33,.21f,.08f,.94f,.54f,color:Gold);
             var native=canvas.transform.Find(won?"GameWin":"GameOver");if(native==null)return;
             foreach(var i in native.GetComponentsInChildren<Image>(true))if(i.GetComponentInParent<Button>()==null)i.enabled=false;
             foreach(var l in native.GetComponentsInChildren<TMP_Text>(true))if(l.GetComponentInParent<Button>()==null)l.enabled=false;

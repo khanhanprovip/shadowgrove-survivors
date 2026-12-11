@@ -5,6 +5,8 @@ namespace RGame.RoguelikeKit
     // Only active attacks are drawn; their geometry also defines the damage area.
     public sealed class BossHazard : MonoBehaviour
     {
+        public const float DamageMultiplier = 1.3f;
+        public const float OrbitRadius = 4.2f;
         public enum Shape { Disc, Line, Ring, Bolt, Orbit }
         static readonly List<BossHazard> Pool = new();
         LineRenderer line;
@@ -70,21 +72,21 @@ namespace RGame.RoguelikeKit
                 if (shape == Shape.Orbit) orbitAngle += activeDelta * 1.4f;
                 Vector2 p = target.transform.position;
                 bool inside = shape == Shape.Line ? SegmentDistance(p,from,to) <= radius :
-                    shape == Shape.Ring ? Mathf.Abs(Vector2.Distance(p,from)-radius) <= .35f :
+                    shape == Shape.Ring ? Mathf.Abs(Vector2.Distance(p,from)-radius) <= .525f :
                     shape == Shape.Bolt ? SegmentDistance(p,oldCenter,Center())<=radius :
                     Vector2.Distance(p, Center()) <= radius;
                 if(shape==Shape.Orbit)
                 {
-                    int steps=Mathf.Clamp(Mathf.CeilToInt(activeDelta*1.4f*2.8f/Mathf.Max(.05f,radius*.4f)),1,64);
+                    int steps=Mathf.Clamp(Mathf.CeilToInt(activeDelta*1.4f*OrbitRadius/Mathf.Max(.05f,radius*.4f)),1,64);
                     for(int i=0;i<=steps&&!inside;i++)
-                    {float a=Mathf.Lerp(oldAngle,orbitAngle,(float)i/steps);inside=Vector2.Distance(p,from+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*2.8f)<=radius;}
+                    {float a=Mathf.Lerp(oldAngle,orbitAngle,(float)i/steps);inside=Vector2.Distance(p,from+new Vector2(Mathf.Cos(a),Mathf.Sin(a))*OrbitRadius)<=radius;}
                 }
-                if (inside && !hit) { hit = true; target.OnHit(8); }
+                if (inside && !hit) { hit = true; target.OnHit(Mathf.RoundToInt(8 * DamageMultiplier)); }
             }
             if (age > warning + duration) { gameObject.SetActive(false); return; }
             Draw();
         }
-        Vector2 Center() => shape == Shape.Orbit ? from + new Vector2(Mathf.Cos(orbitAngle),Mathf.Sin(orbitAngle))*2.8f : from;
+        Vector2 Center() => shape == Shape.Orbit ? from + new Vector2(Mathf.Cos(orbitAngle),Mathf.Sin(orbitAngle))*OrbitRadius : from;
         void Draw()
         {
             bool active = age >= warning;
@@ -94,7 +96,7 @@ namespace RGame.RoguelikeKit
             var c = tint;
             c.a *= Mathf.Clamp01((warning+duration-age)/.25f);
             line.startColor = line.endColor = c;
-            line.widthMultiplier = .16f;
+            line.widthMultiplier = shape==Shape.Ring?1.05f:.16f;
             if (shape == Shape.Line)
             {
                 // Outline capsule, preserving a safe corridor outside its visible border.

@@ -19,7 +19,7 @@ namespace DATN.UI
             ForestUI.Label(go.transform,"Forest_LobbyChapter","BÊN THỀM KHU RỪNG","AT THE FOREST EDGE",23,.52f,.76f,.9f,.82f,color:ForestUI.Gold);
             ForestUI.Label(go.transform,"Forest_LobbyTitle","Sẵn sàng lên đường?","Ready to depart?",52,.52f,.65f,.94f,.76f);
             ForestUI.Label(go.transform,"Forest_LobbyCopy","Ngọn đèn đã thắp. Một hành trình mới đang chờ.","The lantern is lit. A new journey awaits.",27,.52f,.55f,.93f,.65f,color:ForestUI.Muted);
-            ForestUI.Picture(go.transform,"Forest_LobbySeal","sigil",.10f,.27f,.43f,.76f,true);
+            ForestUI.Picture(go.transform,"Forest_LobbySeal","Panel",.10f,.27f,.43f,.76f);
             var portrait=ForestUI.Picture(go.transform,"Forest_LobbyHero",null,.16f,.33f,.37f,.70f,true);portrait.sprite=ForestUI.HeroArt(hero.CharacterName);
             ForestUI.Label(go.transform,"Forest_LobbyName",hero.CharacterName,hero.CharacterName,46,.10f,.20f,.43f,.31f,TextAlignmentOptions.Center,ForestUI.Gold);
             HeroSelectionDetails.AddLobbyLines(go.transform, hero.CharacterName);

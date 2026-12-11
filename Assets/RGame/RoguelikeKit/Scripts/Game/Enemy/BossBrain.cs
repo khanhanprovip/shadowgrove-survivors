@@ -78,7 +78,12 @@ namespace RGame.RoguelikeKit
         }
         static Vector2 Turn(Vector2 d,float degrees) => Quaternion.Euler(0,0,degrees)*d;
         void Hazard(BossHazard.Shape s,Vector2 a,Vector2 b,float r,float duration=1f,Vector2 velocity=default,float delay=1.1f)
-            => BossHazard.Create(transform,player,s,a,b,r,delay,duration,BossCatalog.Colors[Kind],velocity);
+        {
+            // Enlarge the real attack geometry and the VFX together, while keeping aimed centers unchanged.
+            if(s==BossHazard.Shape.Line){Vector2 midpoint=(a+b)*.5f;a=midpoint+(a-midpoint)*1.5f;b=midpoint+(b-midpoint)*1.5f;}
+            if(s==BossHazard.Shape.Bolt)duration*=1.5f; // Fifty percent more travel, with the existing dodge speed.
+            BossHazard.Create(transform,player,s,a,b,r*1.5f,delay,duration,BossCatalog.Colors[Kind],velocity);
+        }
         void Disc(Vector2 p,float r=1.2f,float delay=1.1f)=>Hazard(BossHazard.Shape.Disc,p,p,r,.65f,default,delay);
         void Line(Vector2 a,Vector2 b,float r=.45f,float delay=1.1f)=>Hazard(BossHazard.Shape.Line,a,b,r,.7f,default,delay);
         void Bolt(Vector2 b,Vector2 dir,float speed=5f,float radius=.3f,float delay=1.1f)=>Hazard(BossHazard.Shape.Bolt,b,b,radius,3f,dir*speed,delay);

@@ -29,6 +29,22 @@ namespace DATN.Trial
                     PanelContains((RectTransform)card.transform,container,"Permanent tile fits its grid: "+card.name);
                     CheckRankDisplay(card);
                 }
+                var walletCoin=powers.transform.Find("Gold/GoldIcon").GetComponent<Image>();
+                var costCoin=powers.transform.Find("Description/GlodIcon").GetComponent<Image>();
+                Require(walletCoin.sprite==ForestUI.Art("CurrencyCoin")&&costCoin.sprite==walletCoin.sprite&&walletCoin.sprite!=null,"Shop wallet and price share the canonical gold coin");
+                Require(walletCoin.preserveAspect&&costCoin.preserveAspect,"Currency coins preserve their original aspect");
+                Require(powers.transform.Find("Forest_Camp").GetComponent<Image>().sprite==ForestUI.Art("EclipseEmblem"),"Shop decoration is the game's tree/eclipse emblem");
+                foreach(var card in cards)
+                {
+                    var pointer=PointerAt(card.transform);var hits=Raycast(pointer);
+                    ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,pointer,ExecuteEvents.pointerDownHandler);yield return null;
+                    var detail=powers.transform.Find("Description");
+                    Require(detail.Find("Eclipse_Comparison")!=null&&!string.IsNullOrWhiteSpace(detail.Find("Eclipse_Comparison").GetComponent<TMP_Text>().text),"Selected upgrade exposes the real purchased/next bonus: "+card.name);
+                    var buy=detail.GetComponentInChildren<Button>();
+                    Require(buy.interactable==(card.CurrentLevel<card.MaximumLevel),"Upgrade action follows maximum-rank state: "+card.name);
+                    Require(buy.GetComponentInChildren<TMP_Text>(true).text==(card.CurrentLevel<card.MaximumLevel?(language=="vi"?"NÂNG CẤP":"UPGRADE"):(language=="vi"?"ĐÃ TỐI ĐA":"FULLY UPGRADED")),"Purchase button clearly labels its available/maxed state: "+card.name);
+                    Require(costCoin.gameObject.activeSelf==(card.CurrentLevel<card.MaximumLevel),"Maxed upgrades hide their price coin: "+card.name);
+                }
                 var candidate=cards.FirstOrDefault(c=>c.CurrentLevel<c.MaximumLevel);
                 if(candidate!=null)
                 {

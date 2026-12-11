@@ -15,6 +15,13 @@ namespace DATN.Trial
     // Opt-in QA coverage for the Input System UI module and result navigation.
     public sealed partial class DatnRegression
     {
+        void CheckResultGold(int expected)
+        {
+            var plate=GameObject.Find("TrialResultSummary").transform.Find("Forest_ResultPanel/Eclipse_RunGoldPlate");
+            Require(plate!=null,"Run result contains a separate earned-gold summary");
+            Require(plate.Find("Value").GetComponent<TMP_Text>().text==expected.ToString(),"Result gold is the actual full run earnings, including banked boss rewards");
+            Require(plate.Find("Coin").GetComponent<Image>().sprite==DATN.UI.ForestUI.Art("CurrencyCoin"),"Result uses the shared game currency icon");
+        }
         private Mouse _resultNavigationMouse;
 
         IEnumerator CheckResultNavigation()
@@ -121,6 +128,8 @@ namespace DATN.Trial
             yield return FinishFiniteBoss(director, "Result navigation campaign boss");
             yield return Wait(() => Visible("GameWin"), "Campaign boss victory result is visible");
             int runGold = _round.GlobalConfig.CurrentGetGold;
+            CheckResultGold(runGold);
+            yield return CaptureFrame("victory-gold-summary");
             int expectedWallet = walletBefore + runGold;
             Require(runGold >= 500, $"Campaign boss earns round gold ({runGold})");
             Require(wallet.GoldCount == expectedWallet && _round.GlobalConfig.UnbankedGold == 0,
@@ -159,6 +168,7 @@ namespace DATN.Trial
                 _round.PlayerStat.ModifyValue("Armor",-50-_round.PlayerStat.GetValue("Armor"));
                 oldPlayer.GetComponentInChildren<PlayerHit>().OnHit(1000000);
                 yield return Wait(()=>Visible("GameOver"),Levels[stageIndex]+" reaches defeat through real PlayerHit");
+                CheckResultGold(_round.GlobalConfig.CurrentGetGold);
                 Require(!Visible("GameWin")&&_round.PlayerStat.GetValue("HP")==0,Levels[stageIndex]+" shows defeat without a victory overlay");
                 yield return CaptureFrame("defeat-restart-"+Levels[stageIndex]);
                 yield return MouseClick(ButtonIn(GameObject.Find("GameOver").transform,"RestartBtn"),"Mouse restarts defeat in "+Levels[stageIndex]);
@@ -194,6 +204,8 @@ namespace DATN.Trial
             Require(_round.PlayerStat.GetValue("HP") == 0,
                 "Boss Rush defeat uses the real player hit and death path");
             yield return Wait(() => Visible("GameOver"), "Boss Rush defeat result is visible");
+            CheckResultGold(runGold);
+            yield return CaptureFrame("boss-rush-defeat-gold-summary");
             Require(wallet.GoldCount == expectedWallet && global.UnbankedGold == 0,
                 "Boss Rush defeat result banks its earned gold once");
 

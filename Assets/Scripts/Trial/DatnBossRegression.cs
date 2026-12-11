@@ -691,6 +691,17 @@ namespace DATN.Trial
         }
         IEnumerator CheckBossHazardDamage(EndlessBossEnemy boss)
         {
+            // Product cast path, not a resized QA-only fixture.
+            var brain=boss.GetComponent<BossBrain>();brain.StopFight();BossHazard.ClearAll();
+            var hazardMethod=typeof(BossBrain).GetMethod("Hazard",Private);
+            hazardMethod.Invoke(brain,new object[]{BossHazard.Shape.Line,new Vector2(30,30),new Vector2(34,30),.45f,1f,Vector2.zero,1.1f});
+            var scaled=FindObjectsByType<BossHazard>(FindObjectsSortMode.None).Last(h=>h.gameObject.activeSelf);
+            var scaledRadius=(float)typeof(BossHazard).GetField("radius",Private).GetValue(scaled);
+            var a=(Vector2)typeof(BossHazard).GetField("from",Private).GetValue(scaled);
+            var b=(Vector2)typeof(BossHazard).GetField("to",Private).GetValue(scaled);
+            Require(Mathf.Abs(scaledRadius-.675f)<.0001f&&Mathf.Abs(Vector2.Distance(a,b)-6)<.0001f,"Real boss cast widens and lengthens line attacks by fifty percent");
+            Require(Mathf.RoundToInt(8*BossHazard.DamageMultiplier)==10&&Mathf.Abs(BossHazard.OrbitRadius-4.2f)<.0001f,"Boss damage uses a thirty-percent multiplier (integer HP rounding); orbit reach grows fifty percent");
+            BossHazard.ClearAll();
             boss.GetComponent<BossBrain>().StopFight();boss.enabled=false;boss.MyWeapon.enabled=false;
             var target=_round.GlobalConfig.GlobalPlayer.GetComponentInChildren<PlayerHit>();
             Vector3 previousBossPosition=boss.transform.position;
@@ -700,7 +711,7 @@ namespace DATN.Trial
             foreach(BossHazard.Shape shape in Enum.GetValues(typeof(BossHazard.Shape)))
             {
                 Vector2 p=target.transform.position;
-                Vector2 from=shape==BossHazard.Shape.Line?p-Vector2.right*3:shape==BossHazard.Shape.Ring?p-Vector2.right*3:shape==BossHazard.Shape.Orbit?p-Vector2.right*2.8f:p;
+                Vector2 from=shape==BossHazard.Shape.Line?p-Vector2.right*3:shape==BossHazard.Shape.Ring?p-Vector2.right*3:shape==BossHazard.Shape.Orbit?p-Vector2.right*BossHazard.OrbitRadius:p;
                 Vector2 to=shape==BossHazard.Shape.Line?p+Vector2.right*3:Vector2.right;
                 float radius=shape==BossHazard.Shape.Ring?3:.6f;
                 int hp=_round.PlayerStat.GetValue("HP");
@@ -724,7 +735,7 @@ namespace DATN.Trial
                 Require(warningLines.Length>0&&hidden,shape+" warning keeps every root and child line renderer hidden throughout the windup");
                 Require(!attack.gameObject.activeSelf&&firstDamageAfter>=1.099f,
                     $"{shape} waits for the full 1.1-second windup (actual first damage={firstDamageAfter:0.000}s, warning samples={warningSamples})");
-                int damage=Mathf.Max(1,(int)(8*_round.PlayerStat.GetValue("Armor")*.01f));
+                int damage=Mathf.Max(1,(int)(10*_round.PlayerStat.GetValue("Armor")*.01f));
                 Require(_round.PlayerStat.GetValue("HP")==hp-damage,shape+" active geometry hits through real PlayerHit exactly once");
                 BossHazard.ClearAll();hp=_round.PlayerStat.GetValue("HP");
                 var safe=BossHazard.Create(boss.transform,target,shape,p+Vector2.right*12,p+Vector2.right*15,.6f,1.1f,.4f,Color.red);

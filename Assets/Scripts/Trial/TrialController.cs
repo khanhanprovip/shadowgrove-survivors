@@ -460,7 +460,7 @@ namespace DATN.Trial
                 if (cv.name != "Canvas-GamePlay") continue;
                 DATN.UI.ForestUI.Result(cv, won, Mathf.FloorToInt(MatchSeconds),
                     mGlobalConfig.CurrentGetKill, mPlayerStat.GetValue("Level"),
-                    mLevelAndCharacterSO.SelectCharacterSo.CharacterName);
+                    mLevelAndCharacterSO.SelectCharacterSo.CharacterName, mGlobalConfig.CurrentGetGold);
                 break;
             }
         }
@@ -524,4 +524,3 @@ namespace DATN.Trial
         }
     }
 }
-

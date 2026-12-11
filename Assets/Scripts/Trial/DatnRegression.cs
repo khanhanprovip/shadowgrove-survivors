@@ -326,6 +326,24 @@ namespace DATN.Trial
                 Require(map.GetComponentsInChildren<SpriteRenderer>().Count(r => r.enabled) == 1+layout.WallRuns,
                     expected + " only renders its own floor and terrain ledges");
             }
+            var terrain=map.GetComponent<DATN.World.StageLayout>();
+            var ledges=map.GetComponentsInChildren<SpriteRenderer>().Where(r=>r.name.StartsWith("Ledge_")).ToArray();
+            Require(ledges.All(r=>r.color.r>=.45f&&r.color.g>=.6f&&r.color.b>=.6f),"Impassable terrain retains readable stage texture rather than near-black tint");
+            Require(terrain.WallRuns==0||terrain.BoundaryEdges>0,"Blocked terrain has an explicit raised rim");
+            var player=_round.GlobalConfig.GlobalPlayer;
+            Vector3 center=player.transform.position;
+            var terrainCamera=Camera.main;Vector3 cameraBefore=terrainCamera.transform.position;
+            if(index!=8)
+            {
+                Vector3 edge=DATN.World.StageLayout.ResolvePosition(index==7?new Vector3(8,12,0):new Vector3(18,16,0));
+                player.transform.position=edge;terrainCamera.transform.position=new Vector3(edge.x,edge.y,cameraBefore.z);yield return new WaitForSecondsRealtime(.65f);
+                Vector3 projected=terrainCamera.WorldToViewportPoint(player.transform.position);
+                Require(projected.x>.1f&&projected.x<.9f&&projected.y>.1f&&projected.y<.9f,"Terrain evidence keeps the survivor in view at the blocked boundary");
+                yield return CaptureFrame("terrain-edge-"+index.ToString("00"));
+                player.transform.position=center;terrainCamera.transform.position=cameraBefore;yield return new WaitForSecondsRealtime(.4f);
+            }
+            var hud=FindFirstObjectByType<MainPanel>();
+            Require(hud.transform.Find("GoldIcon").GetComponent<Image>().sprite==DATN.UI.ForestUI.Art("CurrencyCoin"),"Gameplay uses the same gold icon as the permanent shop");
             yield return CaptureFrame("background-" + index.ToString("00") + "-" + Levels[index]);
             yield return new WaitForSecondsRealtime(0.2f);
             yield return CheckMovement();

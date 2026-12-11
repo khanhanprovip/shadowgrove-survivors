@@ -14,6 +14,7 @@ namespace DATN.World
         public int ReachableCells { get; private set; }
         public int WalkableCells { get; private set; }
         public int WallRuns { get; private set; }
+        public int BoundaryEdges { get; private set; }
         public bool BossArenaLocked { get; set; }
         bool[] open;
         int[] distance, queue;
@@ -30,7 +31,6 @@ namespace DATN.World
             var layout=map.gameObject.AddComponent<StageLayout>();
             layout.Build(level,map);
         }
-        void OnDestroy(){if(Current==this)Current=null;}
         public static bool IsOpen(Vector2 p,float radius=.45f)=>Current==null||Current.Free(p,radius);
         public static Vector3 ResolvePosition(Vector3 p,float radius=.6f)=>Current==null?p:Current.Nearest(p,radius);
         public static bool TrySpawn(Vector3 proposed,Vector3 player,out Vector3 position)
@@ -150,6 +150,37 @@ namespace DATN.World
                 default:return ax<30&&ay<30;
             }
         }
+        // One mesh for the entire raised-ledge contour: no renderer per cell.
+        void BuildBoundary(Transform map)
+        {
+            var vertices=new List<Vector3>();var triangles=new List<int>();var colors=new List<Color>();
+            Color rim=stageIndex==2?new Color(.12f,.22f,.13f):stageIndex==4?new Color(.25f,.38f,.45f):new Color(.24f,.19f,.16f);
+            void Quad(Vector2 a,Vector2 b,Vector2 inward)
+            {
+                int n=vertices.Count;vertices.Add(a);vertices.Add(b);vertices.Add(b+inward*.10f);vertices.Add(a+inward*.10f);
+                triangles.AddRange(new[]{n,n+1,n+2,n,n+2,n+3});
+                colors.Add(rim);colors.Add(rim);colors.Add(rim*.55f);colors.Add(rim*.55f);BoundaryEdges++;
+            }
+            for(int y=0;y<height;y++)for(int x=0;x<width;x++)
+            {
+                if(open[y*width+x])continue;
+                Vector2 p=new(ox+x,oy+y);
+                if(y>0&&open[(y-1)*width+x])Quad(p+new Vector2(-.5f,-.5f),p+new Vector2(.5f,-.5f),Vector2.up);
+                if(y<height-1&&open[(y+1)*width+x])Quad(p+new Vector2(.5f,.5f),p+new Vector2(-.5f,.5f),Vector2.down);
+                if(x>0&&open[y*width+x-1])Quad(p+new Vector2(-.5f,.5f),p+new Vector2(-.5f,-.5f),Vector2.right);
+                if(x<width-1&&open[y*width+x+1])Quad(p+new Vector2(.5f,-.5f),p+new Vector2(.5f,.5f),Vector2.left);
+            }
+            if(vertices.Count==0)return;
+            var go=new GameObject("TerrainBoundary",typeof(MeshFilter),typeof(MeshRenderer));go.transform.SetParent(map,false);
+            var mesh=new Mesh{name="Stage ledge contour"};mesh.SetVertices(vertices);mesh.SetTriangles(triangles,0);mesh.SetColors(colors);mesh.RecalculateBounds();
+            go.GetComponent<MeshFilter>().sharedMesh=mesh;
+            var renderer=go.GetComponent<MeshRenderer>();renderer.sharedMaterial=BoundaryMaterial;renderer.sortingLayerName="Map";renderer.sortingOrder=short.MinValue+3;
+            boundaryMesh=mesh;
+        }
+        static Material boundaryMaterial;
+        Mesh boundaryMesh;
+        static Material BoundaryMaterial=>boundaryMaterial!=null?boundaryMaterial:boundaryMaterial=new Material(Shader.Find("Sprites/Default")){name="Terrain edge material"};
+        void OnDestroy(){if(boundaryMesh!=null)Destroy(boundaryMesh);if(Current==this)Current=null;}
         void Build(LevelConfigSO level,Transform map)
         {
             Current=this;StageKey=level.name;stageIndex=System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,StageKey);
@@ -165,7 +196,7 @@ namespace DATN.World
             foreach(var d in distance)if(d>=0)ReachableCells++;
             if(ReachableCells!=WalkableCells)Debug.LogError("Disconnected stage geometry: "+StageKey);
             var floor=map.GetComponentInChildren<LevelBackground>().GroundRenderer;
-            // Reuse the stage's authored pixel texture; darkened impassable ledges have a visible rim.
+            // Keep the authored texture readable. Near-black multiplication looked like missing map chunks.
             for(int y=0;y<height;y++)for(int x=0;x<width;)
             {
                 if(open[y*width+x]){x++;continue;}
@@ -173,9 +204,10 @@ namespace DATN.World
                 var wall=new GameObject("Ledge_"+y+"_"+start,typeof(SpriteRenderer),typeof(BoxCollider2D));
                 wall.transform.SetParent(map,false);wall.transform.position=new Vector3(ox+(start+x-1)*.5f,oy+y,0);
                 var r=wall.GetComponent<SpriteRenderer>();r.sprite=floor.sprite;r.drawMode=SpriteDrawMode.Tiled;r.size=new Vector2(x-start,1);
-                r.sortingLayerName="Map";r.sortingOrder=short.MinValue+2;r.color=stageIndex==2?new Color(.12f,.24f,.25f):new Color(.21f,.23f,.24f);
+                r.sortingLayerName="Map";r.sortingOrder=short.MinValue+2;r.color=stageIndex==2?new Color(.48f,.68f,.61f):new Color(.72f,.70f,.76f);
                 wall.GetComponent<BoxCollider2D>().size=new Vector2(x-start,1);WallRuns++;
             }
+            BuildBoundary(map);
             // The old prop grid was unaware of walls. Move real chests onto reachable floor.
             foreach(var chest in FindObjectsByType<DropBox>(FindObjectsSortMode.None))chest.transform.position=Nearest(chest.transform.position,1.2f);
         }

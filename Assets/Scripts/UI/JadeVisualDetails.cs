@@ -22,7 +22,7 @@ namespace DATN.UI
                 foreach(var image in loading.GetComponentsInChildren<Image>(true))image.enabled=false;
                 foreach(var text in loading.GetComponentsInChildren<TMP_Text>(true))text.enabled=false;
                 ForestUI.Background(loading.transform);
-                ForestUI.Picture(loading.transform,"Jade_LoadingSeal","sigil",.42f,.44f,.58f,.71f,true);
+                ForestUI.Picture(loading.transform,"Jade_LoadingSeal","EclipseEmblem",.42f,.44f,.58f,.71f,true);
                 ForestUI.Label(loading.transform,"Jade_LoadingTitle","Cánh cổng đang mở","The gate is opening",42,.2f,.31f,.8f,.42f,TextAlignmentOptions.Center,ForestUI.Gold);
                 ForestUI.Label(loading.transform,"Jade_LoadingNote","Hành trình qua khu rừng cổ sắp bắt đầu.","Your journey through the ancient grove is about to begin.",25,.16f,.24f,.84f,.31f,TextAlignmentOptions.Center,ForestUI.Muted);
             }
