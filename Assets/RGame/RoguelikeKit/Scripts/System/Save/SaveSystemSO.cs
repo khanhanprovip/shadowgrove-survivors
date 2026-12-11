@@ -67,6 +67,23 @@ namespace RGame.RoguelikeKit
         }
         public void BankEarnings(int amount)
         {TryBankEarnings(amount);}
+        public static bool TryPurchaseUpgrade(VoidEventChannelSO channel, AttributeSO owned, string key, int nextLevel, int cost)
+        {
+            foreach (var system in Resources.FindObjectsOfTypeAll<SaveSystemSO>())
+            {
+                if (system._saveData != channel || system._attribute != owned) continue;
+                int previousLevel = owned.GetAttribute(key), previousGold = owned.GoldCount;
+                if (cost <= 0 || previousGold < cost || nextLevel != previousLevel + 1) return false;
+                owned.SetAttribute(key, nextLevel);
+                owned.SetAttribute("GoldCount", previousGold - cost);
+                if (system.TrySaveDataToDisk()) return true;
+                owned.SetAttribute(key, previousLevel);
+                owned.SetAttribute("GoldCount", previousGold);
+                system.Save.SaveAttributes(owned);
+                return false;
+            }
+            return false;
+        }
         public bool TryBankEarnings(int amount)
         {
             if(amount<=0)return true;

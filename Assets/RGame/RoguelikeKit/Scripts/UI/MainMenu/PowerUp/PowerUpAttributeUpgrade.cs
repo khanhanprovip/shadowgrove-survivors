@@ -101,13 +101,14 @@ namespace RGame.RoguelikeKit
                 return;
             }
             
+            if (!SaveSystemSO.TryPurchaseUpgrade(_saveGameChannel, mAttributeSo, mAttributeName, mCurLevel + 1, cost))
+            {
+                GetComponentInParent<PowerUpPanel>()?.GetComponentInChildren<PowerUpDescription>()?.ShowUpgradeSaveFailure();
+                return;
+            }
             mLevelInfos[mCurLevel].ShowChildren();
-            
             mCurLevel++;
-            mAttributeSo.SetAttribute("GoldCount",mAttributeSo.GoldCount - cost);
-            mAttributeSo.SetAttribute(mAttributeName,mCurLevel);
             PermanentBalance.Apply(mAttributeSo, mStatSO);
-            _saveGameChannel.RaiseEvent();
             mUpdateGoldUI.RaiseEvent();
             UpdateInfo();
         }

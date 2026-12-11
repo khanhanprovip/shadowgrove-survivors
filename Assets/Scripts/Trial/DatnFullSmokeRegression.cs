@@ -53,6 +53,13 @@ namespace DATN.Trial
 
                     var player = _round.GlobalConfig.GlobalPlayer;
                     var firstEnemy = FindFirstObjectByType<BaseEnemy>();
+                    if(mode==GameModeId.BossRush)
+                    {
+                        var entranceBoss=firstEnemy as EndlessBossEnemy;
+                        Require(entranceBoss!=null,"Boss Rush starts with a boss instead of an ordinary mob");
+                        yield return Wait(()=>!entranceBoss.Entering,"Boss Rush entrance reaches its combat position before terrain validation");
+                        firstEnemy=entranceBoss;
+                    }
                     Require(StageLayout.IsOpen(player.transform.position, .45f),
                         $"{Levels[stageIndex]} keeps the {hero} spawn on open ground");
                     Require(firstEnemy != null && StageLayout.IsOpen(firstEnemy.transform.position, .45f),

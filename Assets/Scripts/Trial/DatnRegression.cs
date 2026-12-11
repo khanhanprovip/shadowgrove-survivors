@@ -104,6 +104,10 @@ namespace DATN.Trial
 
             switch (suite)
             {
+                case "permanent-save-failure":yield return CheckPermanentSaveFailure();break;
+                case "permanent-write":yield return CheckPermanentWrite();break;
+                case "permanent-read":yield return CheckPermanentRead();break;
+                case "result-navigation":yield return CheckResultNavigation();break;
                 case "panel-layout":yield return CheckPanelLayout();break;
                 case "readability":yield return CheckReadability();break;
                 case "eclipse-ui":yield return CheckEclipseUi();break;
@@ -591,6 +595,7 @@ namespace DATN.Trial
                         animator.Play(state,0,(frame+.05f)/count);animator.Update(0);
                         Require(renderer.sprite!=null&&visibility.VisiblePixels(renderer)>=200,
                             $"{hero} {state} frame {frame} has visible pixels on the real animated renderer: {renderer.sprite?.name}");
+                        Require(AnimationPoseVisible(renderer,visibility),$"{hero} {state} frame {frame} retains runtime color, property block and camera visibility");
                     }
                     yield return null;
                     animator.Play(state, 0, 0);
@@ -607,6 +612,7 @@ namespace DATN.Trial
                             Require(false,hero+" "+state+" lost its visible sprite");
                         if(renderer.sortingOrder<50)Require(false,hero+" dropped below the ground");
                         if(visibility.VisiblePixels(renderer)<200)Require(false,hero+" "+state+" rendered a transparent frame: "+renderer.sprite.name);
+                        if(!AnimationPoseVisible(renderer,visibility))Require(false,hero+" "+state+" lost its runtime render state or camera visibility");
                         processed++;
                         frames.Add(renderer.sprite.name);
                         if (previousSprite != renderer.sprite.name)
@@ -643,6 +649,7 @@ namespace DATN.Trial
                     yield return null;
                     if(renderer.sprite==null||!renderer.enabled||renderer.color.a<.95f||visibility.VisiblePixels(renderer)<200)
                         Require(false,hero+" disappeared while auto-attacking without taking damage");
+                    if(!AnimationPoseVisible(renderer,visibility))Require(false,hero+" auto-attack lost its runtime render state or camera visibility");
                     normalFrames++;
                 }
                 Require(attacks >= 4 && _round.PlayerStat.GetValue("HP") >= hpBefore,
@@ -654,6 +661,16 @@ namespace DATN.Trial
             }
         }
 
+
+        private static bool AnimationPoseVisible(SpriteRenderer renderer, SpriteVisibilityProbe probe)
+        {
+            var camera=Camera.main;
+            return renderer!=null&&renderer.enabled&&renderer.gameObject.activeInHierarchy&&renderer.color.a>.95f&&
+                   camera!=null&&(camera.cullingMask&(1<<renderer.gameObject.layer))!=0&&
+                   ProjectedHeight(camera,renderer.bounds)>0&&
+                   GeometryUtility.TestPlanesAABB(GeometryUtility.CalculateFrustumPlanes(camera),renderer.bounds)&&
+                   probe.RenderedSignature(renderer).OpaquePixels>=200;
+        }
 
         private IEnumerator CheckSkillOwnerLifetime()
         {

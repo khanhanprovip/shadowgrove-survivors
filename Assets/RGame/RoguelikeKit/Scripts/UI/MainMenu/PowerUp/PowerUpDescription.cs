@@ -37,15 +37,26 @@ namespace RGame.RoguelikeKit
 
         public void ShowInsufficientGold(int required, int available)
         {
+            int missing = Mathf.Max(0, required - available);
+            ShowPurchaseNotice($"Không đủ vàng để nâng cấp.\nCần thêm {missing} vàng.",
+                $"Not enough gold to upgrade.\nYou need {missing} more gold.");
+        }
+
+        public void ShowUpgradeSaveFailure()
+        {
+            ShowPurchaseNotice("Không thể lưu nâng cấp.\nChưa trừ vàng. Vui lòng thử lại.",
+                "Could not save this upgrade.\nNo gold spent. Please try again.");
+        }
+
+        private void ShowPurchaseNotice(string vietnamese, string english)
+        {
             var panel = GetComponentInParent<PowerUpPanel>();
             if (panel == null) return;
             var notice = DATN.UI.ForestUI.Picture(panel.transform, "Eclipse_InsufficientGold", "Panel", .25f, .035f, .73f, .14f);
             insufficientGoldNotice = notice.gameObject;
             notice.transform.SetAsLastSibling();
-            int missing = Mathf.Max(0, required - available);
             DATN.UI.ForestUI.Label(notice.transform, "Message",
-                $"Không đủ vàng để nâng cấp.\nCần thêm {missing} vàng.",
-                $"Not enough gold to upgrade.\nYou need {missing} more gold.",
+                vietnamese, english,
                 23, .04f, .10f, .96f, .90f, TextAlignmentOptions.Center, new Color(1f, .78f, .45f));
             noticeExpiresAt = Time.unscaledTime + 4f;
             insufficientGoldNotice.SetActive(true);

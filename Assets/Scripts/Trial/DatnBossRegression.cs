@@ -344,18 +344,19 @@ namespace DATN.Trial
                 var lastDeathSignature=visibility.RenderedSignature(deathRig.AnimatedRenderer);
                 bool deathFrameChanged=false,deathPixelsChanged=false;
                 int deathSamples=0;
-                yield return CaptureFrame("boss-"+encounter+"-death");
+                bool capturedDeath=false;
                 float choiceDeadline=Time.realtimeSinceStartup+12;
                 var rewardLevelManager=FindFirstObjectByType<LevelManager>();
                 // Reward choices can pause on the same frame the dissolve completes.
                 // Sample the live death concurrently and use only realtime-bounded yields;
                 // a scaled WaitForSeconds here can strand the test behind a new choice.
                 while((_upgradeCount-choicesBefore<5||Time.timeScale<=0f||
-                       (rewardLevelManager!=null&&rewardLevelManager.PendingChoices>0))&&
+                       (rewardLevelManager!=null&&rewardLevelManager.PendingChoices>0)||
+                       (deathRig.isActiveAndEnabled&&deathRig.Motion==BossMotion.Death))&&
                       Time.realtimeSinceStartup<choiceDeadline)
                 {
                     if(deathRig.isActiveAndEnabled&&deathRig.Motion==BossMotion.Death&&
-                       Time.timeScale>0f&&deathRig.AnimationClock-lastDeathClock>=.045f)
+                       deathRig.AnimationClock-lastDeathClock>=.045f)
                     {
                         var signature=visibility.RenderedSignature(deathRig.AnimatedRenderer);
                         deathFrameChanged|=lastDeathSprite!=deathRig.AnimatedRenderer.sprite;
@@ -363,6 +364,11 @@ namespace DATN.Trial
                                             lastDeathSignature.OpaquePixels!=signature.OpaquePixels;
                         lastDeathSignature=signature;lastDeathSprite=deathRig.AnimatedRenderer.sprite;
                         lastDeathClock=deathRig.AnimationClock;deathSamples++;
+                        if(!capturedDeath&&(deathFrameChanged||deathPixelsChanged))
+                        {
+                            capturedDeath=true;
+                            yield return CaptureFrame("boss-"+encounter+"-death");
+                        }
                     }
                     if(Time.timeScale<=0f&&_upgradeCount-choicesBefore<5)PickUpgradeOrTreasure();
                     yield return null;
