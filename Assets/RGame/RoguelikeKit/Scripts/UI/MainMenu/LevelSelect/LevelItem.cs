@@ -28,6 +28,7 @@ namespace RGame.RoguelikeKit
         public TextMeshProUGUI Description => mDescription;
         private string _lastLocale;
         private TMP_Text lockBadge;
+        private GameObject lockIcon;
 
         public void Initialization(LevelConfigSO _configSo)
         {
@@ -57,6 +58,14 @@ namespace RGame.RoguelikeKit
                 bool unlocked=CampaignProgress.IsUnlocked(_config.name);GetComponent<Button>().interactable=unlocked;
                 if(lockBadge==null)lockBadge=DATN.UI.ForestUI.Label(transform,"Campaign_Lock","KHÓA","LOCKED",17,.58f,.015f,.95f,.13f,color:DATN.UI.ForestUI.Muted);
                 lockBadge.gameObject.SetActive(!unlocked);
+                if(lockIcon==null)
+                {
+                    var plate=DATN.UI.ForestUI.Picture(transform,"Campaign_LockIcon","Button",.77f,.52f,.96f,.95f);
+                    plate.color=new Color(.8f,.9f,.85f,.96f);plate.raycastTarget=false;lockIcon=plate.gameObject;
+                    var icon=new GameObject("Padlock",typeof(RectTransform),typeof(CanvasRenderer),typeof(DATN.UI.CampaignLockIcon));icon.transform.SetParent(lockIcon.transform,false);
+                    var rect=icon.GetComponent<RectTransform>();rect.anchorMin=rect.anchorMax=Vector2.one*.5f;rect.sizeDelta=new Vector2(48,48);icon.GetComponent<DATN.UI.CampaignLockIcon>().color=DATN.UI.ForestUI.Gold;icon.GetComponent<DATN.UI.CampaignLockIcon>().raycastTarget=false;
+                }
+                lockIcon.SetActive(!unlocked);if(!unlocked)lockIcon.transform.SetAsLastSibling();
             }
         }
 

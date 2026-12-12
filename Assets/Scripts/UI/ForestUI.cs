@@ -333,10 +333,10 @@ namespace DATN.UI
         }
         public static void Pause(Transform p)
         {
-            Picture(p,"Forest_PausePlate","Panel",.04f,.1f,.96f,.9f).transform.SetAsFirstSibling();Picture(p,"Forest_PauseSeal","EclipseEmblem",.12f,.60f,.25f,.83f,true);
-            foreach(var l in p.GetComponentsInChildren<TMP_Text>(true))if(l.transform.parent==p){Place(l.transform,.07f,.53f,.3f,.62f);EclipseTypography.Apply(l,true);l.color=Gold;}
-            foreach(var b in p.GetComponentsInChildren<Button>(true)){float y=b.name=="TiepTucBtn"?.41f:b.name=="ChoiLaiBtn"?.31f:b.name=="SaveRunBtn"?.21f:.11f;Place(b.transform,.07f,y,.3f,y+.075f);ButtonStyle(b,b.name=="TiepTucBtn");}
-            Label(p,"Forest_OwnedHeading","KỸ NĂNG ĐANG SỞ HỮU","YOUR CURRENT SKILLS",30,.34f,.79f,.93f,.86f,color:Gold,title:true);
+            Picture(p,"Forest_PausePlate","Panel",.025f,.04f,.975f,.96f).transform.SetAsFirstSibling();Picture(p,"Forest_PauseSeal","EclipseEmblem",.105f,.73f,.245f,.91f,true);
+            foreach(var l in p.GetComponentsInChildren<TMP_Text>(true))if(l.transform.parent==p&&l.name.StartsWith("Label_")){Place(l.transform,.065f,.635f,.285f,.71f);EclipseTypography.Apply(l,true);l.color=Gold;}
+            foreach(var b in p.GetComponentsInChildren<Button>(true))if(b.transform.parent==p&&new[]{"TiepTucBtn","ChoiLaiBtn","SaveRunBtn","VeMenuBtn"}.Contains(b.name)){float y=b.name=="TiepTucBtn"?.52f:b.name=="ChoiLaiBtn"?.425f:b.name=="SaveRunBtn"?.33f:.235f;Place(b.transform,.065f,y,.285f,y+.065f);ButtonStyle(b,b.name=="TiepTucBtn");}
+            Label(p,"Forest_OwnedHeading","KỸ NĂNG ĐANG SỞ HỮU","YOUR CURRENT SKILLS",32,.32f,.855f,.85f,.93f,color:Gold,title:true);
             if(p.GetComponent<PauseSkillInventory>()==null)p.gameObject.AddComponent<PauseSkillInventory>();
             if(p.GetComponent<RunSaveStatus>()==null)p.gameObject.AddComponent<RunSaveStatus>();
             var inGameSettings=p.GetComponent<InGameSettingsOverlay>()??p.gameObject.AddComponent<InGameSettingsOverlay>();
@@ -555,6 +555,21 @@ namespace DATN.UI
     public sealed class ForestHud:MonoBehaviour
     {
         private TrialController _round;
-        private void Update(){if(_round==null)_round=FindFirstObjectByType<TrialController>();if(_round==null||_round.GlobalConfig.GlobalPlayer==null)return;var t=transform.Find("Forest_PlayerName").GetComponent<TMP_Text>();t.GetComponent<ForestText>().enabled=false;string level=ForestUI.Tr("Cấp ","Level ")+_round.PlayerStat.GetValue("Level");t.text=_round.GlobalConfig.GlobalPlayer.name.Replace("(Clone)","")+" · "+level;var levelText=transform.Find("Level/Text (TMP)")?.GetComponent<TMP_Text>();if(levelText!=null)levelText.text=level;}
+        private Transform languageButton;
+        private bool? pausedLayout;
+        private void OnDisable(){if(languageButton!=null)ForestUI.Place(languageButton,.93f,.85f,.985f,.90f);pausedLayout=null;}
+        private void Update()
+        {
+            if(_round==null)_round=FindFirstObjectByType<TrialController>();if(_round==null||_round.GlobalConfig.GlobalPlayer==null)return;
+            if(languageButton==null)languageButton=GameObject.Find("LangButton")?.transform;
+            if(pausedLayout!=_round.IsPaused)
+            {
+                pausedLayout=_round.IsPaused;
+                if(_round.IsPaused)ForestUI.Place(languageButton,.885f,.885f,.95f,.935f);else ForestUI.Place(languageButton,.93f,.85f,.985f,.90f);
+            }
+            var t=transform.Find("Forest_PlayerName").GetComponent<TMP_Text>();t.GetComponent<ForestText>().enabled=false;
+            string level=ForestUI.Tr("Cấp ","Level ")+_round.PlayerStat.GetValue("Level");t.text=_round.GlobalConfig.GlobalPlayer.name.Replace("(Clone)","")+" · "+level;
+            var levelText=transform.Find("Level/Text (TMP)")?.GetComponent<TMP_Text>();if(levelText!=null)levelText.text=level;
+        }
     }
 }

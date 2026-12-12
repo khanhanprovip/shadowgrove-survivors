@@ -102,13 +102,14 @@ namespace DATN.Trial
             _selection = Resources.FindObjectsOfTypeAll<LevelAndCharacterSO>().Single(
                 asset => asset.name == "LevelAndCharacterSO");
 
-            if(suite!="expansion-campaign"&&suite!="expansion-endless"&&suite!="expansion-progress-read")
+            if(suite!="expansion-campaign"&&suite!="expansion-endless"&&suite!="expansion-progress-read"&&suite!="pause-lock-layout")
             {
                 Require(!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DATN_TEST_PROFILE_DIR")),"Stage inspection uses an isolated QA profile");
                 Require(CampaignProgress.UnlockThrough(9),"QA fixture unlocks stages for unrelated stage/UI inspection");
             }
             switch (suite)
             {
+                case "pause-lock-layout":yield return CheckPauseLockLayout();break;
                 case "expansion-campaign":yield return CheckExpansionCampaign();break;
                 case "expansion-endless":yield return CheckExpansionEndless();break;
                 case "expansion-ui":yield return CheckExpansionUi();break;

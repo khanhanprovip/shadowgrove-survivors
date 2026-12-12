@@ -495,10 +495,10 @@ namespace DATN.UI
         {
             _skillDetail = transform.Find("Skill detail scroll")?.gameObject;
             _toggleButton = ForestUI.NewButton(transform, "PauseStatsToggleButton", "CHỈ SỐ", "STATS",
-                ToggleStats, 0.64f, 0.045f, 0.80f, 0.095f);
+                ToggleStats, 0.76f, 0.075f, 0.94f, 0.13f);
             _statsPanel = new GameObject("PauseStatsReadout", typeof(RectTransform), typeof(Image));
             _statsPanel.transform.SetParent(transform, false);
-            ForestUI.Place(_statsPanel.transform, 0.58f, 0.16f, 0.93f, 0.77f);
+            ForestUI.Place(_statsPanel.transform, 0.58f, 0.17f, 0.94f, 0.84f);
             var background = _statsPanel.GetComponent<Image>();
             background.sprite = ForestUI.Art("Panel");
             background.type = background.sprite != null && background.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;

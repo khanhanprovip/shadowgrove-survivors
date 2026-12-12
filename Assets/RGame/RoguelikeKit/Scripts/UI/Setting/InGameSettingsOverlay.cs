@@ -38,7 +38,7 @@ namespace DATN.UI
             initialized = true;
             round = FindFirstObjectByType<TrialController>();
             openButton = ForestUI.NewButton(transform, "Forest_PauseSettingsButton",
-                "CÀI ĐẶT", "SETTINGS", Open, .07f, .045f, .30f, .10f);
+                "CÀI ĐẶT", "SETTINGS", Open, .065f, .14f, .285f, .205f);
             openButton.gameObject.SetActive(true);
         }
 

@@ -106,7 +106,6 @@ namespace DATN.UI
                 else text.AppendLine(StarterWeaponProfile.MaxLevelDescription(d.StarterWeapon,vi));
                 text.AppendLine().AppendLine(T(vi,"<color=#D8BA73>NỘI TẠI CỐ ĐỊNH</color>","<color=#D8BA73>FIXED PASSIVE</color>"));
                 text.AppendLine(StarterWeaponProfile.PassiveName(d.StarterWeapon,vi)+" — "+StarterWeaponProfile.PassiveDescription(d.StarterWeapon,vi));
-                text.AppendLine().Append(T(vi,"Các con số là đề xuất v1, chưa cân bằng.","Values are proposed v1 and are not balanced."));
                 return text.ToString();
             }
 
