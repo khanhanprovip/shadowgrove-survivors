@@ -44,6 +44,17 @@ namespace RGame.RoguelikeKit
         public float SignatureProjectileSpeedMultiplier =>
             Kind == StarterWeaponKind.DarkOrb && !UsesLegacyStarter ? 1.12f : 1f;
 
+        public StarterWeaponSnapshot CurrentSnapshot
+        {
+            get
+            {
+                var data = ActiveSignatureData();
+                if (data == null) return GetSnapshot(Kind, 1);
+                return new StarterWeaponSnapshot(data.Damage, data.CD,
+                    data.AttackRange > 0f ? data.AttackRange : Range, data.Velocity, data.Amount);
+            }
+        }
+
         public void Configure(SkillDataSO data) => Configure(data, null);
 
         public void Configure(SkillDataSO data, CommonStatRuntimeSO playerStat)
@@ -113,6 +124,81 @@ namespace RGame.RoguelikeKit
                 enemy.StatRuntime == null || enemy.StatRuntime.GetValue("HP") <= 0 ||
                 ((Vector2)(enemy.transform.position - transform.position)).sqrMagnitude > attackRange * attackRange);
             return targets;
+        }
+
+        public void PlayDashSignature(Vector2 dashDirection, Vector2 forwardDirection, CommonStatRuntimeSO playerStat)
+        {
+            if (Kind == StarterWeaponKind.Legacy || UsesLegacyStarter) return;
+
+            GetComponent<PlayerAnim>()?.PlayAttack();
+            switch (Kind)
+            {
+                case StarterWeaponKind.ThornSlash:
+                    DATN.World.ThornSlashEffect.Show(this, dashDirection);
+                    PerformDashSlash(dashDirection, playerStat);
+                    break;
+                case StarterWeaponKind.DarkOrb:
+                    DashBurstVfx.Spawn(Effect, transform.position, DashTint(), 0.72f,
+                        GetComponent<SpriteRenderer>()?.sortingOrder ?? 0, 0.32f);
+                    DashShadowOrb.Spawn(this, DashDamage(playerStat, 0.7f), 2.1f, 0.34f);
+                    break;
+                case StarterWeaponKind.Arrow:
+                    var snapshot = CurrentSnapshot;
+                    DashCounterArrow.Fire(this, forwardDirection, DashDamage(playerStat, 0.75f),
+                        Mathf.Max(1f, snapshot.Velocity * (playerStat != null ? playerStat.GetValue("SkillSpeed") * 0.01f : 1f)),
+                        Mathf.Max(1f, snapshot.Range));
+                    break;
+            }
+        }
+
+        public void CompleteDashSignature(Vector2 position)
+        {
+            if (Kind != StarterWeaponKind.DarkOrb || UsesLegacyStarter) return;
+            DashBurstVfx.Spawn(Effect, position, DashTint(), 0.46f,
+                GetComponent<SpriteRenderer>()?.sortingOrder ?? 0, 0.24f);
+        }
+
+        private void PerformDashSlash(Vector2 direction, CommonStatRuntimeSO playerStat)
+        {
+            var enemies = Targets(FindFirstObjectByType<EnemySystem>(), Mathf.Min(Range, 2.6f));
+            if (enemies.Count == 0) return;
+
+            Vector2 origin = transform.position;
+            float damage = DashDamage(playerStat, 0.5f);
+            foreach (var enemy in enemies)
+            {
+                Vector2 offset = (Vector2)enemy.transform.position - origin;
+                if (Vector2.Angle(direction, offset) > 62f) continue;
+                enemy.MyHit.Hit(Mathf.RoundToInt(damage));
+                break;
+            }
+        }
+
+        private int DashDamage(CommonStatRuntimeSO playerStat, float scale)
+        {
+            int baseDamage = CurrentSnapshot.Damage;
+            float might = playerStat != null ? Mathf.Max(0f, playerStat.GetValue("Might")) : 100f;
+            return Mathf.Max(1, Mathf.RoundToInt(baseDamage * scale * might * 0.01f));
+        }
+
+        private SkillDataSO ActiveSignatureData()
+        {
+            var manager = FindFirstObjectByType<SkillManager>();
+            if (manager == null) return null;
+            foreach (var data in manager.OwnedSkills)
+                if (data != null && data.StarterWeapon == Kind) return data;
+            return null;
+        }
+
+        private Color DashTint()
+        {
+            return Kind switch
+            {
+                StarterWeaponKind.ThornSlash => new Color(0.48f, 0.85f, 0.46f, 0.88f),
+                StarterWeaponKind.DarkOrb => new Color(0.68f, 0.51f, 0.98f, 0.88f),
+                StarterWeaponKind.Arrow => new Color(1f, 0.78f, 0.42f, 0.92f),
+                _ => Color.white
+            };
         }
 
         public static StarterWeaponSnapshot GetSnapshot(StarterWeaponKind kind, int level)

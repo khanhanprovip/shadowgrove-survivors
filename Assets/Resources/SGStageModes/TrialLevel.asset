@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: TrialLevel
   m_EditorClassIdentifier: Assembly-CSharp::DATN.Modes.GameModeSO
   ModeId: 0
-  Duration: 90
+  Duration: 900
+  CampaignProgression: 1
   TargetKills: 30
   DifficultyPerMinute: 0.1
-  FinalBossKind: -1
+  FinalBossKind: 1
   BossRushCount: 0
   BossBreakSeconds: 5
   BossRushStartingChoices: 10

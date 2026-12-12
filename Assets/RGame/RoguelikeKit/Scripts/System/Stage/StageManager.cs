@@ -51,6 +51,7 @@ namespace RGame.RoguelikeKit
         }
         internal void PrepareRunRestore()
         {StopAllCoroutines();bosses.CancelEncounter();CleanupEnemies();poolRuntime.RecycleAll();pendingBursts.Clear();_accumulators.Clear();}
+        internal void AttachSummonEnemy(BaseEnemy enemy){AttachRunEnemy(enemy);_aliveCount++;}
         internal void AttachRunEnemy(BaseEnemy enemy)
         {
             enemySystem.AddEnemy(enemy);if(enemy is EndlessBossEnemy)return;
@@ -126,7 +127,7 @@ namespace RGame.RoguelikeKit
 
         private void Update()
         {
-            if(_player!=null&&globalConfig.GlobalPlayer!=null)runSeconds+=Time.deltaTime;
+            if(_player!=null&&globalConfig.GlobalPlayer!=null&&!bosses.IsEncounterActive&&!bosses.SuppressOrdinarySpawns)runSeconds+=Time.deltaTime;
             bosses.Tick();
             if(bosses.IsEncounterActive||bosses.SuppressOrdinarySpawns)return;
             if (_spawnSets == null || _spawnSets.Count == 0) return;
@@ -161,7 +162,7 @@ namespace RGame.RoguelikeKit
                 _spawnSetIndex++;
             }
 
-            if (_isEndless && _elapsed >= _scheduleDuration)
+            if ((_isEndless||bosses.IsCampaign) && _elapsed >= _scheduleDuration)
             {
                 StopAllCoroutines();
                 _elapsed %= _scheduleDuration;
@@ -181,6 +182,7 @@ namespace RGame.RoguelikeKit
                 float intensity = spawnSet.IntensityCurve.Evaluate(t01);
                 float curseMul = statRuntime != null ? statRuntime.GetValue("Curse") * 0.01f : 1f;
 
+                if(bosses.IsEncounterActive||bosses.SuppressOrdinarySpawns){yield return null;continue;}
                 float addBudget = set.BaseRatePerSecond * intensity * curseMul * Time.deltaTime;
                 _accumulators[set] += addBudget;
                 

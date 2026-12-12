@@ -124,11 +124,17 @@ namespace RGame.RoguelikeKit
             if (SpriteFrames.TryGetValue(resourcePath, out var frames))
                 return frames;
 
-            frames = Resources.LoadAll<Sprite>(resourcePath);
-            if (frames == null || frames.Length == 0)
-                frames = Array.Empty<Sprite>();
-            else if (frames.Length > 1)
-                Array.Sort(frames, CompareSpriteFrames);
+            // These nine resources are complete motif illustrations, not frame
+            // strips. Their imported sub-sprites are individual rays/leaves.
+            // Cycling those slices made the boss effect look abruptly cut apart.
+            var texture=Resources.Load<Texture2D>(resourcePath);
+            if(texture==null)frames=Array.Empty<Sprite>();
+            else
+            {
+                var whole=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),Vector2.one*.5f,100,0,SpriteMeshType.FullRect);
+                whole.name=texture.name+"_BossWhole";whole.hideFlags=HideFlags.HideAndDontSave;
+                frames=new[]{whole};
+            }
 
             SpriteFrames.Add(resourcePath, frames);
             return frames;
@@ -150,6 +156,16 @@ namespace RGame.RoguelikeKit
 
         private static void DisposeLineMaterial()
         {
+            foreach(var frames in SpriteFrames.Values)foreach(var sprite in frames)
+                if(sprite!=null&&sprite.hideFlags.HasFlag(HideFlags.DontSave))
+                {
+#if UNITY_EDITOR
+                    if(Application.isPlaying)UnityEngine.Object.Destroy(sprite);else UnityEngine.Object.DestroyImmediate(sprite);
+#else
+                    UnityEngine.Object.Destroy(sprite);
+#endif
+                }
+            SpriteFrames.Clear();
             if (_lineMaterial == null)
             {
                 _lineMaterial = null;
@@ -254,7 +270,7 @@ namespace RGame.RoguelikeKit
 
             float fadeIn = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(activeAge / 0.07f));
             float fadeOut = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((duration - activeAge) / 0.20f));
-            float pulse = 0.90f + 0.10f * Mathf.Sin(activeAge * 7.5f + _kind * 0.6f);
+            float pulse = 0.96f + 0.04f * Mathf.Sin(activeAge * 5f + _kind * 0.6f);
             float opacity = fadeIn * fadeOut * pulse;
 
             SetPalette(opacity);
@@ -390,7 +406,7 @@ namespace RGame.RoguelikeKit
             spriteTransform.position = (Vector3)center - spriteTransform.rotation * scaledPivot;
             _motifSprite.sprite = sprite;
             Color color = Color.Lerp(Color.white, _tint, 0.48f);
-            color.a = opacity * 0.88f;
+            color.a = opacity * 0.58f;
             _motifSprite.color = color;
             _motifSprite.enabled = true;
         }
@@ -474,9 +490,9 @@ namespace RGame.RoguelikeKit
             }
 
             core = Color.Lerp(core, _tint, 0.24f);
-            outer.a = 0.18f * opacity;
-            core.a = 0.52f * opacity;
-            accent.a = 0.32f * opacity;
+            outer.a = 0.12f * opacity;
+            core.a = 0.42f * opacity;
+            accent.a = 0.22f * opacity;
 
             if (_mainLine != null)
             {

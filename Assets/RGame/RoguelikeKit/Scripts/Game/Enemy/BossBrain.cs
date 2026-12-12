@@ -9,6 +9,8 @@ namespace RGame.RoguelikeKit
     [DefaultExecutionOrder(1500)]
     public sealed class BossBrain : MonoBehaviour
     {
+        public int AttackPower;
+        public int EffectiveAttack=>AttackPower>0?AttackPower:Mathf.RoundToInt(8*BossHazard.DamageMultiplier);
         public int Kind;
         public int CastCount { get; private set; }
         public int CurrentSkill { get; private set; } = -1;

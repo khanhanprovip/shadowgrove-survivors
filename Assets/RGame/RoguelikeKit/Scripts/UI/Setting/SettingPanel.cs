@@ -29,10 +29,14 @@ namespace RGame.RoguelikeKit
         [SerializeField] private SettingItem showDamageItem;
 
         private Locale[] availableLocales;
+        private bool settingItemsInitialized;
+        private bool runtimeSettingsPanel;
 
         public UnityAction Closed;
         private string[] localeDisplayNames;
         private string[] resolutionDisplayTexts;
+
+        public bool IsRuntimeSettingsPanel => runtimeSettingsPanel;
 
         private void OnEnable()
         {
@@ -47,13 +51,38 @@ namespace RGame.RoguelikeKit
 
         private void RefreshLanguage(Locale locale)
         {
-            if (availableLocales == null || locale == null) return;
+            if (availableLocales == null || locale == null || languageItem == null) return;
             int index = Array.IndexOf(availableLocales, locale);
             if (index >= 0) languageItem.SetValueWithoutNotify(index);
         }
 
         private void Start()
         {
+            if (settingItemsInitialized) return;
+            InitializeLocales();
+            InitializeResolutions();
+            InitializeSettingItems();
+        }
+
+        /// <summary>
+        /// Supplies the same settings model and save event used by the menu to a
+        /// runtime-created panel shown over a paused match.
+        /// </summary>
+        public void ConfigureRuntime(SettingsSO settings, VoidEventChannelSO saveEvent,
+            SettingItem master, SettingItem music, SettingItem sfx, SettingItem resolution,
+            SettingItem fullscreen, SettingItem language, SettingItem showDamage)
+        {
+            _currentSettings = settings;
+            SaveSettingsEvent = saveEvent;
+            masterVolumeItem = master;
+            musicVolumeItem = music;
+            sfxVolumeItem = sfx;
+            resolutionItem = resolution;
+            fullscreenItem = fullscreen;
+            languageItem = language;
+            showDamageItem = showDamage;
+            runtimeSettingsPanel = true;
+
             InitializeLocales();
             InitializeResolutions();
             InitializeSettingItems();
@@ -62,14 +91,20 @@ namespace RGame.RoguelikeKit
         public void CloseButton()
         {
             ShadowgroveAudio.Play(SoundCue.UiSelect);
-            Closed.Invoke();
+            Closed?.Invoke();
         }
 
         private void InitializeLocales()
         {
-            // 获取所有可用的语言
-            availableLocales = LocalizationSettings.AvailableLocales.Locales.ToArray();
-            localeDisplayNames = availableLocales.Select(l => l.LocaleName).ToArray();
+            var locales = LocalizationSettings.AvailableLocales?.Locales;
+            availableLocales = locales != null ? locales.ToArray() : Array.Empty<Locale>();
+            localeDisplayNames = availableLocales.Select(locale =>
+            {
+                string code = locale.Identifier.Code;
+                if (code == "vi") return "Vietnamese";
+                if (code == "en") return "English";
+                return locale.LocaleName;
+            }).ToArray();
         }
 
         private void InitializeResolutions()
@@ -78,11 +113,15 @@ namespace RGame.RoguelikeKit
             resolutionDisplayTexts = resolutions
                 .Select(r => $"{r.width}x{r.height} @{Math.Round(r.refreshRateRatio.value)}Hz")
                 .ToArray();
+            if (resolutionDisplayTexts.Length == 0)
+                resolutionDisplayTexts = new[] { $"{Screen.width}x{Screen.height}" };
         }
 
 
         private void InitializeSettingItems()
         {
+            if (_currentSettings == null) return;
+
             masterVolumeItem.Initialize(
                 Mathf.RoundToInt(_currentSettings.MasterVolume * 10),
                 0, 10, false,
@@ -119,6 +158,8 @@ namespace RGame.RoguelikeKit
                 _currentSettings.IsShowDamage ? 1 : 0,
                 0, 1, true,
                 value => SettingShowDamage(value == 1));
+
+            settingItemsInitialized = true;
         }
 
         private void SettingMasterVolume(int value)
@@ -187,7 +228,7 @@ namespace RGame.RoguelikeKit
 
         private void SettingLanguage(int localeIndex)
         {
-            if (localeIndex >= 0 && localeIndex < availableLocales.Length)
+            if (availableLocales != null && localeIndex >= 0 && localeIndex < availableLocales.Length)
                 LanguageManager.Instance?.SetLanguage(availableLocales[localeIndex]);
         }
 
@@ -205,8 +246,9 @@ namespace RGame.RoguelikeKit
 
         private void SaveSettings(float _musicVolume, float _sfxVolume, float _masterVolume, int _resolutionsIndex, bool _isFullscreen, bool _damageShow)
         {
+            if (_currentSettings == null) return;
             _currentSettings.SaveSettings(_musicVolume, _sfxVolume, _masterVolume, _resolutionsIndex, _isFullscreen, _damageShow);
-            SaveSettingsEvent.RaiseEvent();
+            SaveSettingsEvent?.RaiseEvent();
         }
     }
 }

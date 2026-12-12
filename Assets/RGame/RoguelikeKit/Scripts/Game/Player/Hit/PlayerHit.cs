@@ -23,14 +23,23 @@ namespace RGame.RoguelikeKit
         public UnityAction OnDie;
 
         private bool _isDie;
+        private SurvivorDash _survivorDash;
+        public bool IsDead => _isDie;
         internal SpriteRenderer ContactShadow => _shadowSpriteRenderer;
         internal Color RunRestingColor(SpriteRenderer renderer)=>mHitAnimationSO.RestingColor(renderer);
         private float _nextHitFlashAt;
         private static readonly Color HitTint = new Color(0.28f, 0.02f, 0.02f, 0f);
+
+        internal void BindDash(SurvivorDash survivorDash)
+        {
+            _survivorDash = survivorDash;
+        }
         
         public void OnHit(int damage)
         {
             if (_isDie) return;
+            if (_survivorDash == null) _survivorDash = GetComponentInParent<SurvivorDash>();
+            if (_survivorDash != null && _survivorDash.IsDamageImmune) return;
             
             // Purchased and in-run armor reductions may stack past zero.
             // A hit must never turn into healing when that multiplier is negative.

@@ -27,6 +27,7 @@ namespace RGame.RoguelikeKit
         public Image PreviewImage => mPreviewImage;
         public TextMeshProUGUI Description => mDescription;
         private string _lastLocale;
+        private TMP_Text lockBadge;
 
         public void Initialization(LevelConfigSO _configSo)
         {
@@ -42,7 +43,7 @@ namespace RGame.RoguelikeKit
                 ? new Color(0.055f, 0.105f, 0.075f, 1f)
                 : Color.white;
 
-            GetComponent<Button>().onClick.AddListener(() => { mLevelAndCharacterSO.SelectLevelSO = _configSo; });
+            GetComponent<Button>().onClick.AddListener(() => { if(CampaignProgress.IsUnlocked(_configSo.name))mLevelAndCharacterSO.SelectLevelSO = _configSo; });
         }
 
         private void Update()
@@ -51,6 +52,12 @@ namespace RGame.RoguelikeKit
                 ? DATN.Localization.LanguageManager.Instance.CurrentCode
                 : PlayerPrefs.GetString(DATN.Localization.LanguageManager.PrefsKey, "");
             if (locale != _lastLocale) RefreshDescription();
+            if(_config!=null)
+            {
+                bool unlocked=CampaignProgress.IsUnlocked(_config.name);GetComponent<Button>().interactable=unlocked;
+                if(lockBadge==null)lockBadge=DATN.UI.ForestUI.Label(transform,"Campaign_Lock","KHÓA","LOCKED",17,.58f,.015f,.95f,.13f,color:DATN.UI.ForestUI.Muted);
+                lockBadge.gameObject.SetActive(!unlocked);
+            }
         }
 
         private void RefreshDescription()
@@ -70,6 +77,7 @@ namespace RGame.RoguelikeKit
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if(_config!=null&&!CampaignProgress.IsUnlocked(_config.name)){GetComponentInParent<LevelSelectPanel>()?.ShowLockNotice(_config.name);return;}
             OnPointerDownAction?.Invoke(this);
         }
 

@@ -29,7 +29,10 @@ namespace DATN.Modes
         public string UpdateObjective()
         {
             if (_finished) return null;
-            _remaining -= Time.deltaTime;
+            var director=Object.FindFirstObjectByType<RGame.RoguelikeKit.EndlessBossDirector>();
+            if(_ctx.Config!=null&&_ctx.Config.CampaignProgression)_remaining=System.Math.Max(0,_ctx.Config.Duration-Object.FindFirstObjectByType<DATN.Trial.TrialController>().SurvivalSeconds);
+            else _remaining -= Time.deltaTime;
+            if(_ctx.Config!=null&&_ctx.Config.CampaignProgression)return DATN.UI.ForestUI.Tr("Sống sót: ","Survive: ")+System.TimeSpan.FromSeconds(Mathf.CeilToInt(Remaining)).ToString(@"mm\:ss")+(director!=null&&director.CampaignClockBlocked?DATN.UI.ForestUI.Tr(" · BOSS"," · BOSS"):"");
             return LanguageManager.GetFormatted("Objective_Survive", Mathf.CeilToInt(Remaining));
         }
 

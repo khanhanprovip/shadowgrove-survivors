@@ -205,6 +205,7 @@ GameObject:
   - component: {fileID: 765050498013624780}
   - component: {fileID: 9032029796022790348}
   - component: {fileID: 4470904542808226225}
+  - component: {fileID: 3281738258518936658}
   m_Layer: 7
   m_Name: FrostMourner
   m_TagString: Enemy
@@ -417,6 +418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecb958f0826b4ed4786cd5e08aeb57bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RGame.RoguelikeKit.BossBrain
+  AttackPower: 0
   Kind: 2
 --- !u!114 &9032029796022790348
 MonoBehaviour:
@@ -499,3 +501,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3281738258518936658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6455449483217685912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f93d61196f7b3241b344a60cce6d025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RGame.RoguelikeKit.BossSummoner

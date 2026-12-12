@@ -21,11 +21,7 @@ public static class StageDesignAuthoring
             string path=directory+"/"+keys[i]+".asset";
             var mode=AssetDatabase.LoadAssetAtPath<GameModeSO>(path);
             if(mode==null){mode=ScriptableObject.CreateInstance<GameModeSO>();AssetDatabase.CreateAsset(mode,path);}
-            mode.ModeId=i==9?GameModeId.BossRush:i==8?GameModeId.Endless:i==1||i==3||i==6?GameModeId.KillTarget:GameModeId.Survival;
-            mode.Duration=i==0?90:120;mode.TargetKills=30;mode.DifficultyPerMinute=.1f;
-            mode.FinalBossKind=i==2?1:i==4?2:i==7?3:-1;
-            mode.BossRushCount=0;mode.BossBreakSeconds=5;
-            mode.BossRushStartingChoices=10;mode.BossRushStartingChoicesGrantLevels=true;
+            CampaignRules.Apply(mode,i);
             level.GameMode=mode;
             EditorUtility.SetDirty(mode);EditorUtility.SetDirty(level);count++;
         }

@@ -269,7 +269,7 @@ namespace DATN.Localization
             if (Strings.TryGetValue(key, out var pair))
             {
                 bool vi = GetCurrentCode() == "vi";
-                return vi ? pair[1] : pair[0];
+                return vi?pair[1]:pair[0];
             }
             return key;
         }
@@ -291,7 +291,10 @@ namespace DATN.Localization
         {
             if (!LevelDescriptions.TryGetValue(levelAssetName, out var pair)) return fallback;
             bool vi = GetCurrentCode() == "vi";
-            return vi ? pair[1] : pair[0];
+            string result=vi?pair[1]:pair[0];
+            int index=System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,levelAssetName),divider=result.IndexOf(" — ",StringComparison.Ordinal);
+            if(index>=0&&index<8&&divider>=0)result=result.Substring(0,divider)+(vi?" — Sống sót 15 phút; hạ boss ở phút 5, 10 và 15.":" — Survive 15 minutes; defeat the boss at minutes 5, 10 and 15.");
+            return result;
         }
 
         public static string GetLevelName(string levelAssetName, string fallback = "")

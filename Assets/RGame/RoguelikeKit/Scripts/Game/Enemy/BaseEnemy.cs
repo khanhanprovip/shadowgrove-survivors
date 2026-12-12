@@ -31,7 +31,9 @@ namespace RGame.RoguelikeKit
         protected Transform _playerTransform;
         private bool _isDead;
         private int MaxHP;
-        private int encounterHealth;
+        private int encounterHealth,encounterAttack;
+        public void ResetEncounterAttack(){encounterAttack=0;if(_stat!=null)_stat.ResetValue("Attack");}
+        public void SetEncounterAttack(int attack){encounterAttack=Mathf.Max(1,attack);if(_stat!=null)_stat.ModifyValue("Attack",encounterAttack-_stat.GetValue("Attack"));}
         public int MaxHealth => MaxHP;
         public void ConfigureContext(GlobalConfigSO global,PoolRuntimeSO pool)
         {
@@ -68,6 +70,7 @@ namespace RGame.RoguelikeKit
 
             MaxHP = _stat.GetValue("HP");
             if (encounterHealth > 0) SetEncounterHealth(encounterHealth);
+            if(encounterAttack>0)SetEncounterAttack(encounterAttack);
         }
 
         private void OnEnable()
@@ -105,7 +108,7 @@ namespace RGame.RoguelikeKit
             _isDead = true;
             MyRigidbody2D.linearVelocity = Vector2.zero;
 
-            foreach (var key in _dropKeys)
+            if(GetComponent<BossMinion>()==null)foreach (var key in _dropKeys)
             {
                 var drop = _poolRuntime.Request(key);
                 drop.transform.position = transform.position;

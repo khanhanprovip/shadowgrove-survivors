@@ -55,6 +55,13 @@ namespace DATN.Trial
         public bool IsPaused => mPaused;
         public bool IsEnded => mEnded;
         public float MatchSeconds => (float)_matchSeconds;
+        private double _survivalSeconds;
+        private bool endlessUnlockGranted;
+        private float progressRetry;
+        public float SurvivalSeconds=>(float)_survivalSeconds;
+        public bool IsCampaign=>mModeConfig!=null&&mModeConfig.CampaignProgression;
+        internal void RestoreSurvivalClock(float seconds){_survivalSeconds=Mathf.Max(0,seconds);}
+
 
         /// <summary>Tai nguyen can thiet cho kiem thu tu dong tren ban build.</summary>
         public CommonStatRuntimeSO PlayerStat => mPlayerStat;
@@ -88,15 +95,28 @@ namespace DATN.Trial
 
         private void Update()
         {
+            progressRetry-=Time.unscaledDeltaTime;if(progressRetry<=0){CampaignProgress.RetryPending();progressRetry=3;}
+            if(DATN.UI.InGameSettingsOverlay.IsOpenFor(this))return;
             if(mPaused&&_pauseLanguage!=LanguageManager.GetCurrentCode())RefreshPauseTexts();
             LogRuntimeStats();
             if (!mRunning || mPlayerStat.GetValue("HP") <= 0) return;
             _matchSeconds += Time.deltaTime;
+            var clockDirector=FindFirstObjectByType<EndlessBossDirector>();
+            bool ordinary=clockDirector==null||(!clockDirector.IsEncounterActive&&!clockDirector.CampaignClockBlocked);
+            if(ordinary)
+            {
+                double next=_survivalSeconds+Time.deltaTime;
+                if(IsCampaign&&clockDirector!=null)next=System.Math.Min(next,System.Math.Min(CampaignRules.Duration,(clockDirector.DefeatedCount+1)*CampaignRules.BossInterval));
+                _survivalSeconds=next;
+            }
+            if(mModeConfig!=null&&mModeConfig.ModeId==GameModeId.Endless&&!endlessUnlockGranted&&SurvivalSeconds>=CampaignRules.EndlessUnlock)
+                endlessUnlockGranted=CampaignProgress.UnlockThrough(9);
+
 
             // Mode tra ve chuoi muc tieu da dich cho HUD moi frame
             string objective = mMode.UpdateObjective();
             var director=FindFirstObjectByType<EndlessBossDirector>();
-            if(mMode is SurvivalMode survival&&director!=null&&director.HasSurvivalBoss&&survival.Remaining<=0)
+            if(!IsCampaign&&mMode is SurvivalMode survival&&director!=null&&director.HasSurvivalBoss&&survival.Remaining<=0)
                 objective=LanguageManager.Get(director.WaitingAtArena?"Objective_EnterArena":"Objective_DefeatBoss");
             if (objective != null && mTimeText != null) mTimeText.text = objective;
 
@@ -113,7 +133,8 @@ namespace DATN.Trial
         private void TryWin()
         {
             var director=FindFirstObjectByType<EndlessBossDirector>();
-            bool bossSurvival=mMode is SurvivalMode&&director!=null&&director.HasSurvivalBoss;
+            if(IsCampaign&&(director==null||!director.FiniteComplete||SurvivalSeconds<CampaignRules.Duration))return;
+            bool bossSurvival=!IsCampaign&&mMode is SurvivalMode&&director!=null&&director.HasSurvivalBoss;
             if(bossSurvival&&((SurvivalMode)mMode).Remaining<=0)
             {
                 director.RequestSurvivalBoss();
@@ -122,7 +143,7 @@ namespace DATN.Trial
             if (!mMode.CheckWin()) return;
             // A slow frame may cross the deadline by several tenths of a
             // second. Record the Survival deadline, not that frame's overshoot.
-            if (mMode is SurvivalMode&&!bossSurvival)
+            if (mMode is SurvivalMode&&!bossSurvival&&!IsCampaign)
                 _matchSeconds = mModeConfig != null ? mModeConfig.Duration : 90f;
             mRunning = false;
             mGameWinChannel.RaiseEvent();
@@ -134,12 +155,10 @@ namespace DATN.Trial
             mModeConfig = mLevelAndCharacterSO != null && mLevelAndCharacterSO.SelectLevelSO != null
                 ? mLevelAndCharacterSO.SelectLevelSO.GameMode
                 : null;
-            if(mModeConfig!=null&&RunCheckpointSession.HasPending)
+            if(mModeConfig!=null)
             {
-                mModeConfig=Instantiate(mModeConfig);
-                mModeConfig.hideFlags=HideFlags.DontSave;
-                mModeConfig.ModeId=RunCheckpointSession.PendingModeId(mModeConfig.ModeId);
-                if(RunCheckpointSession.UsesLegacyWorld)mModeConfig.FinalBossKind=-1;
+                mModeConfig=Instantiate(mModeConfig);mModeConfig.hideFlags=HideFlags.DontSave;
+                CampaignRules.Apply(mModeConfig,System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,mLevelAndCharacterSO.SelectLevelSO.name));
             }
             if (mModeConfig == null)
                 return new SurvivalMode();
@@ -181,7 +200,7 @@ namespace DATN.Trial
                 PlayerStat = mPlayerStat,
             });
             mMode.Begin();
-            _matchSeconds = 0f;
+            _matchSeconds = 0f;_survivalSeconds=0;endlessUnlockGranted=false;
             mRunning = true;
             mEnded = false;
             mPaused = false;
@@ -193,6 +212,7 @@ namespace DATN.Trial
 
         private void OnPausePressed()
         {
+            if(DATN.UI.InGameSettingsOverlay.IsOpenFor(this))return;
             if (DATN.UI.ConfirmationDialog.IsOpen) { DATN.UI.ConfirmationDialog.CancelCurrent(); return; }
             if (mEnded) return;
             if (mPaused) Resume();
@@ -211,6 +231,7 @@ namespace DATN.Trial
 
         public void Resume()
         {
+            if(DATN.UI.InGameSettingsOverlay.IsOpenFor(this))return;
             if (DATN.UI.ConfirmationDialog.IsOpen) return;
             if (!mPaused) return;
             ShadowgroveAudio.Play(SoundCue.UiSelect);
@@ -222,8 +243,15 @@ namespace DATN.Trial
 
         // ---- Restart / thoat ----
 
+        private void ClearDashArtifacts()
+        {
+            foreach(var arrow in FindObjectsByType<DashCounterArrow>(FindObjectsSortMode.None))Destroy(arrow.gameObject);
+            foreach(var orb in FindObjectsByType<DashShadowOrb>(FindObjectsSortMode.None))Destroy(orb.gameObject);
+            foreach(var visual in FindObjectsByType<DashBurstVfx>(FindObjectsSortMode.None))Destroy(visual.gameObject);
+        }
         public void Restart()
         {
+            ClearDashArtifacts();
             mGlobalConfig.BankGold();
             ShadowgroveAudio.Play(SoundCue.UiConfirm);
             Time.timeScale = 1f;
@@ -242,6 +270,7 @@ namespace DATN.Trial
 
         public void ExitToMainMenu()
         {
+            ClearDashArtifacts();
             mGlobalConfig.BankGold();
             ShadowgroveAudio.Play(SoundCue.UiSelect);
             Time.timeScale = 1f;
@@ -440,6 +469,8 @@ namespace DATN.Trial
         private void ShowResult(bool won)
         {
             if (mEnded) return;
+            ClearDashArtifacts();
+            if(won&&IsCampaign)CampaignProgress.Complete(mLevelAndCharacterSO.SelectLevelSO.name);
             mEnded = true;
             mRunning = false;
             mPaused = false;

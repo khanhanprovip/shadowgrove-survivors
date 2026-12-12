@@ -10,6 +10,7 @@ namespace RGame.RoguelikeKit
     {
         static RunCheckpoint pending;
         public static string LastError {get;private set;}
+        public static int DiscardedLegacyHazards {get;internal set;}
         public static bool Restoring {get;private set;}
         public static bool HasPending=>pending!=null;
         public static bool UsesLegacyWorld => pending!=null&&pending.worldRevision<1;
@@ -25,7 +26,7 @@ namespace RGame.RoguelikeKit
         public static bool HasSavedRun=>RunCheckpointStore.TryRead(out _);
         public static bool SaveAndExit(TrialController round)
         {
-            LastError=null;
+            LastError=null;DiscardedLegacyHazards=0;
             try
             {
                 if(!round.IsPaused||round.IsEnded||round.PlayerStat.GetValue("HP")<=0)throw new InvalidOperationException("Only a paused active round can be saved");
@@ -39,7 +40,7 @@ namespace RGame.RoguelikeKit
         }
         public static bool PrepareResume(LevelAndCharacterSO selection)
         {
-            LastError=null;if(Restoring||!RunCheckpointStore.TryRead(out var state))return false;
+            LastError=null;DiscardedLegacyHazards=0;if(Restoring||!RunCheckpointStore.TryRead(out var state))return false;
             var hero=Resources.FindObjectsOfTypeAll<CharacterSelectConfigSO>().FirstOrDefault(x=>x.CharacterName==state.hero);
             var level=Resources.FindObjectsOfTypeAll<LevelConfigSO>().FirstOrDefault(x=>x.name==state.stage);
             if(hero==null||level==null){LastError="Saved character or stage is unavailable";return false;}
@@ -60,6 +61,7 @@ namespace RGame.RoguelikeKit
                 yield return current;
             }
             pending=null;Restoring=false;
+            if(LastError==null)CampaignProgress.UnlockThrough(Array.IndexOf(DATN.UI.ForestUI.LevelKeys,state.stage));
             if(LastError==null&&!RunCheckpointStore.Consume(state))LastError="Cannot mark the restored checkpoint as consumed";
             if(LastError!=null)
             {

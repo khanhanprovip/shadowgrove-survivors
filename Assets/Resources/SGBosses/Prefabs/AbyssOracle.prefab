@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 3455060837345721412}
   - component: {fileID: 521571419467265662}
   - component: {fileID: 914070788857300858}
+  - component: {fileID: 8849834354957859123}
   m_Layer: 7
   m_Name: AbyssOracle
   m_TagString: Enemy
@@ -322,6 +323,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecb958f0826b4ed4786cd5e08aeb57bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RGame.RoguelikeKit.BossBrain
+  AttackPower: 0
   Kind: 4
 --- !u!114 &521571419467265662
 MonoBehaviour:
@@ -404,6 +406,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8849834354957859123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2178345587472967720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f93d61196f7b3241b344a60cce6d025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RGame.RoguelikeKit.BossSummoner
 --- !u!1 &4485929596930763811
 GameObject:
   m_ObjectHideFlags: 0

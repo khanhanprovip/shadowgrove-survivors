@@ -113,6 +113,7 @@ GameObject:
   - component: {fileID: 2038719658341090721}
   - component: {fileID: 5691280038585650951}
   - component: {fileID: 8697968274314596509}
+  - component: {fileID: 4427646183353147879}
   m_Layer: 7
   m_Name: CrimsonHarvester
   m_TagString: Enemy
@@ -325,6 +326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecb958f0826b4ed4786cd5e08aeb57bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RGame.RoguelikeKit.BossBrain
+  AttackPower: 0
   Kind: 3
 --- !u!114 &5691280038585650951
 MonoBehaviour:
@@ -407,6 +409,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4427646183353147879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3161177701742941932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f93d61196f7b3241b344a60cce6d025, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RGame.RoguelikeKit.BossSummoner
 --- !u!1 &8144710249216335808
 GameObject:
   m_ObjectHideFlags: 0

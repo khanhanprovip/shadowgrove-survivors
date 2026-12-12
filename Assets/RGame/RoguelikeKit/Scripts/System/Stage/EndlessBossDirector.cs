@@ -15,7 +15,9 @@ namespace RGame.RoguelikeKit
         EnemySystem enemies;
         Action clearWave;
         bool endless, rewarded;
-        bool bossRush, survivalBossRequested;
+        bool bossRush, survivalBossRequested,campaign;
+        public bool IsCampaign=>campaign;
+        public bool CampaignClockBlocked=>campaign&&(survivalBossRequested||ActiveBoss!=null);
         int finalKind=-1, finiteDefeated, finiteTarget;
         float breakSeconds=5, nextFiniteAt;
         bool rushPrepared,intermissionPending;
@@ -36,7 +38,7 @@ namespace RGame.RoguelikeKit
                 return text;
             }
         }
-        public bool WaitingAtArena => survivalBossRequested&&ActiveBoss==null&&!FiniteComplete&&DATN.World.StageLayout.Current!=null
+        public bool WaitingAtArena => !campaign&&survivalBossRequested&&ActiveBoss==null&&!FiniteComplete&&DATN.World.StageLayout.Current!=null
             &&global.GlobalPlayer!=null&&!DATN.World.StageLayout.Current.ReadyForBoss(global.GlobalPlayer.transform.position);
         float nextAt=300, baseCameraSize;
         Vector3 cameraCenter;
@@ -51,7 +53,7 @@ namespace RGame.RoguelikeKit
         internal void PrepareRestoredBoss(EndlessBossEnemy boss,bool entering)
         {
             ActiveBoss=boss;activeVisual=boss.GetComponent<BossVisualAnimation>();
-            if(!endless&&DATN.World.StageLayout.Current!=null)DATN.World.StageLayout.Current.BossArenaLocked=true;
+            if(!endless&&DATN.World.StageLayout.Current!=null)DATN.World.StageLayout.Current.BossArenaLocked=bossRush||!campaign;
             boss.ConfigureContext(global,pool);boss.OnDeath+=OnDefeated;boss.Returned+=OnReturned;
             var brain=boss.GetComponent<BossBrain>();var hero=global.GlobalPlayer.GetComponentInChildren<PlayerHit>();
             brain.Begin(brain.Kind,hero);
@@ -81,8 +83,9 @@ namespace RGame.RoguelikeKit
             if(config==null&&round!=null)config=round.RunSelection.SelectLevelSO.GameMode;
             bossRush=config!=null&&config.ModeId==GameModeId.BossRush;
             finalKind=config!=null&&config.ModeId==GameModeId.Survival?config.FinalBossKind:-1;
-            if(RunCheckpointSession.UsesLegacyWorld)finalKind=-1;
-            finiteTarget=bossRush?Mathf.Max(0,config.BossRushCount):finalKind>=0?1:0;
+            campaign=config!=null&&config.CampaignProgression;
+            if(RunCheckpointSession.UsesLegacyWorld&&!campaign)finalKind=-1;
+            finiteTarget=campaign?3:bossRush?Mathf.Max(0,config.BossRushCount):finalKind>=0?1:0;
             finiteDefeated=0;survivalBossRequested=false;
             if(DATN.World.StageLayout.Current!=null)DATN.World.StageLayout.Current.BossArenaLocked=bossRush;
             breakSeconds=config!=null?Mathf.Max(0,config.BossBreakSeconds):5;
@@ -99,6 +102,8 @@ namespace RGame.RoguelikeKit
         public void Tick()
         {
             if (round==null)round=FindFirstObjectByType<TrialController>();
+            if(campaign&&round!=null&&!round.IsEnded&&ActiveBoss==null&&finiteDefeated<3&&round.SurvivalSeconds>=(finiteDefeated+1)*CampaignRules.BossInterval)
+                RequestSurvivalBoss();
             if((!endless&&!bossRush&&!survivalBossRequested)||round==null||round.IsEnded||round.PlayerStat.GetValue("HP")<=0)
             {if(ActiveBoss!=null)CancelEncounter();return;}
             if(Time.deltaTime<=0||global.GlobalPlayer==null)return;
@@ -139,14 +144,17 @@ namespace RGame.RoguelikeKit
             var obj=pool.Request(key);
             ActiveBoss=obj.GetComponent<EndlessBossEnemy>();activeVisual=obj.GetComponent<BossVisualAnimation>();rewarded=false;
             ActiveBoss.ConfigureContext(global,pool);
-            ActiveBoss.SetEncounterHealth(300*(EncounterCount+1));
+            ActiveBoss.SetEncounterHealth(campaign?CampaignRules.BossHealth(finiteDefeated):300*(EncounterCount+1));
+            var attack=ActiveBoss.GetComponent<BossBrain>();attack.AttackPower=campaign?CampaignRules.BossAttack(finiteDefeated):0;
+            if(campaign)ActiveBoss.SetEncounterAttack(attack.EffectiveAttack);else ActiveBoss.ResetEncounterAttack();
+            (ActiveBoss.GetComponent<BossSummoner>()??ActiveBoss.gameObject.AddComponent<BossSummoner>()).Initialize();
             var layout=DATN.World.StageLayout.Current;
-            if(!endless&&layout!=null)
+            if(!endless&&!campaign&&layout!=null)
             {
                 layout.BossArenaLocked=true;
                 obj.transform.position=layout.BossSpawn;
             }
-            else obj.transform.position=global.GlobalPlayer.transform.position+new Vector3(5.5f,-7,0);
+            else obj.transform.position=DATN.World.StageLayout.ResolvePosition(global.GlobalPlayer.transform.position+new Vector3(5.5f,-7,0),2f);
             ActiveBoss.OnDeath+=OnDefeated;ActiveBoss.Returned+=OnReturned;enemies.AddEnemy(ActiveBoss);
             var brain=ActiveBoss.GetComponent<BossBrain>();brain.Kind=kind;
             var sorting=ActiveBoss.GetComponent<DynamicSortOrder>();if(sorting!=null)sorting.enabled=false;
@@ -167,7 +175,7 @@ namespace RGame.RoguelikeKit
         void OnDefeated(BaseEnemy enemy)
         {
             if(rewarded||enemy!=ActiveBoss)return;
-            rewarded=true;
+            rewarded=true;ActiveBoss.GetComponent<BossSummoner>()?.ClearMinions();
             if(round!=null&&!round.IsEnded&&round.PlayerStat.GetValue("HP")>0)
             {
                 global.CurrentGetGold+=500;
@@ -183,7 +191,8 @@ namespace RGame.RoguelikeKit
             ActiveBoss=null;activeVisual=null;entrance=null;BossHazard.ClearAll();RestoreCamera();
             if(DATN.World.StageLayout.Current!=null)DATN.World.StageLayout.Current.BossArenaLocked=bossRush;
             arrival.Hide();
-            if(!endless&&!bossRush)nextFiniteAt=round!=null?round.MatchSeconds+breakSeconds:breakSeconds;
+            if(campaign){survivalBossRequested=false;nextFiniteAt=0;}
+            else if(!endless&&!bossRush)nextFiniteAt=round!=null?round.MatchSeconds+breakSeconds:breakSeconds;
             if(round!=null&&nextAt<=round.MatchSeconds)nextAt=(Mathf.Floor(round.MatchSeconds/300)+1)*300;
         }
         public void CancelEncounter()
@@ -193,12 +202,28 @@ namespace RGame.RoguelikeKit
             BossHazard.ClearAll();
             if(ActiveBoss!=null)
             {
+                ActiveBoss.GetComponent<BossSummoner>()?.ClearMinions();
                 entrance?.Cancel();
                 var enemy=ActiveBoss;enemy.OnDeath-=OnDefeated;enemy.Returned-=OnReturned;
                 enemies.RemoveEnemy(enemy);pool.Return(enemy.gameObject);ActiveBoss=null;activeVisual=null;
                 entrance=null;
             }
             RestoreCamera();
+        }
+        internal void MigrateCampaignSchedule(float survivalSeconds,bool hasBoss)
+        {
+            if(!campaign)return;
+            int index=System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,round.RunSelection.SelectLevelSO.name);
+            finalKind=CampaignRules.BossKinds[index];bossRush=false;endless=false;finiteTarget=3;finiteDefeated=rewarded?1:0;
+            survivalBossRequested=hasBoss;nextFiniteAt=0;
+            if(DATN.World.StageLayout.Current!=null)DATN.World.StageLayout.Current.BossArenaLocked=false;
+            if(ActiveBoss!=null)
+            {
+                float fraction=ActiveBoss.MaxHealth>0?(float)ActiveBoss.StatRuntime.GetValue("HP")/ActiveBoss.MaxHealth:1;
+                int hp=CampaignRules.BossHealth(0);ActiveBoss.SetEncounterHealth(hp);
+                ActiveBoss.StatRuntime.ModifyValue("HP",Mathf.RoundToInt(hp*fraction)-ActiveBoss.StatRuntime.GetValue("HP"));
+                ActiveBoss.GetComponent<BossBrain>().AttackPower=CampaignRules.BossAttack(0);ActiveBoss.SetEncounterAttack(CampaignRules.BossAttack(0));
+            }
         }
         void RestoreCamera(){if(cam!=null&&baseCameraSize>0){cam.orthographicSize=baseCameraSize;CameraFollow.SetLogicalSize(cam,CameraFollow.ToLogicalOrthographicSize(baseCameraSize,cam));}baseCameraSize=0;}
         void LateUpdate()

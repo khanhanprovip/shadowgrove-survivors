@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DATN.Modes.GameModeSO
   ModeId: 2
   Duration: 120
+  CampaignProgression: 0
   TargetKills: 30
   DifficultyPerMinute: 0.1
   FinalBossKind: -1

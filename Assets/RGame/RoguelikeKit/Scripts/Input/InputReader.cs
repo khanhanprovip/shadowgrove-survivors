@@ -14,6 +14,8 @@ namespace RGame.RoguelikeKit
     {
         private GameInput mGameInput;
 
+        public bool GameplayInputEnabled => mGameInput != null && mGameInput.Gameplay.Get().enabled;
+
         private void OnEnable()
         {
             if (mGameInput == null)

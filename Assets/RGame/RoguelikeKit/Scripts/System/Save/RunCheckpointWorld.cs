@@ -41,9 +41,9 @@ namespace RGame.RoguelikeKit
         }
         IEnumerable<Transform> Children(GameObject root)
         {
-            return root.GetComponentsInChildren<Transform>(true).Where(t=>t.GetComponentInParent<Canvas>()==null&&t.GetComponent<LineRenderer>()==null
+            return root.GetComponentsInChildren<Transform>(true).Where(t=>t==root.transform||(t.GetComponentInParent<Canvas>()==null&&t.GetComponent<LineRenderer>()==null
                 &&!IsGeneratedBossVfxSpriteChild(root,t)
-                &&!entities.Values.Any(e=>e!=root&&(t==e.transform||t.IsChildOf(e.transform))));
+                &&!entities.Values.Any(e=>e!=root&&(t==e.transform||t.IsChildOf(e.transform)))));
         }
         static bool IsGeneratedBossVfxSpriteChild(GameObject owner,Transform child)
         {
@@ -101,8 +101,10 @@ namespace RGame.RoguelikeKit
         public RunCheckpoint Capture()
         {
             if(!round.IsPaused||round.IsEnded||round.PlayerStat.GetValue("HP")<=0)throw new InvalidOperationException("Only a paused active round can be saved");
-            var state=new RunCheckpoint{presentationRevision=RunPresentationMigration.CurrentRevision,worldRevision=DATN.World.StageLayout.Current!=null?DATN.World.StageLayout.CurrentRevision:0,id=Guid.NewGuid().ToString(),savedUtc=DateTime.UtcNow.ToString("O"),hero=round.RunSelection.SelectCharacterSo.CharacterName,stage=round.RunSelection.SelectLevelSO.name,
+            var state=new RunCheckpoint{rulesRevision=DATN.Modes.CampaignRules.Revision,survivalSeconds=round.SurvivalSeconds,skillIconOrder=Object.FindFirstObjectByType<SkillIconPanel>()?.CaptureOrder(),dashState=round.GlobalConfig.GlobalPlayer.GetComponent<SurvivorDash>()?.CaptureCheckpointState(),presentationRevision=RunPresentationMigration.CurrentRevision,worldRevision=DATN.World.StageLayout.Current!=null?DATN.World.StageLayout.CurrentRevision:0,id=Guid.NewGuid().ToString(),savedUtc=DateTime.UtcNow.ToString("O"),hero=round.RunSelection.SelectCharacterSo.CharacterName,stage=round.RunSelection.SelectLevelSO.name,
                 clock=round.MatchSeconds,random=JsonUtility.ToJson(UnityEngine.Random.state),stats=Stats(round.PlayerStat)};
+            state.dashArrows=Object.FindObjectsByType<DashCounterArrow>(FindObjectsSortMode.None).Select(x=>x.CaptureCheckpointState()).Where(x=>x!=null).ToList();
+            state.dashOrbs=Object.FindObjectsByType<DashShadowOrb>(FindObjectsSortMode.None).Select(x=>x.CaptureCheckpointState()).Where(x=>x!=null).ToList();
             entities.Add("hero",round.GlobalConfig.GlobalPlayer.gameObject);
             int index=0;
             foreach(var item in Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.InstanceID))
@@ -130,7 +132,7 @@ namespace RGame.RoguelikeKit
                 foreach(var c in Components(t))
                 {
                     var state=new RunComponent{path=path,type=c.GetType().FullName,index=Array.IndexOf(t.GetComponents(c.GetType()),c),enabled=c is Behaviour behaviour?behaviour.enabled:c is Renderer renderer?renderer.enabled:true};
-                    if(Script(c))state.fields=fields.Capture(c);
+                    if(Script(c)&&c is not SurvivorDash)state.fields=fields.Capture(c);
                     if(c is Rigidbody2D rb){state.velocity=rb.linearVelocity;state.angularVelocity=rb.angularVelocity;}
                     if(c is Animator a&&a.runtimeAnimatorController!=null){var pose=a.GetCurrentAnimatorStateInfo(0);state.animationHash=pose.fullPathHash;state.animationTime=pose.normalizedTime;}
                     if(c is Collider2D collider){state.enabled=collider.enabled;state.velocity=collider.offset;if(c is CircleCollider2D circle)state.angularVelocity=circle.radius;if(c is BoxCollider2D box)state.color=new Color(box.size.x,box.size.y,0,0);}
@@ -153,8 +155,13 @@ namespace RGame.RoguelikeKit
         }
         public IEnumerator Restore(RunCheckpoint state)
         {
-            state=RunPresentationMigration.Upgrade(state);
+            state=RunPresentationMigration.Upgrade(state);bool migrated=RunCampaignMigration.Upgrade(state);
+            int discarded=state.entities.RemoveAll(e=>e.id.StartsWith("hazard:")&&!e.components.Any(c=>c.type==typeof(BossHazard).FullName&&c.fields!=null&&c.fields.Any(f=>f.name=="shape")));
+            RunCheckpointSession.DiscardedLegacyHazards=discarded;
+            if(discarded>0)Debug.LogWarning("[RunResume] Discarded "+discarded+" legacy boss attacks without saved geometry; all other recorded state is retained.");
             Time.timeScale=0;Object.FindFirstObjectByType<BuffManager>().ClearAllBuffs();stage.PrepareRunRestore();
+            foreach(var arrow in Object.FindObjectsByType<DashCounterArrow>(FindObjectsSortMode.None))Object.Destroy(arrow.gameObject);
+            foreach(var orb in Object.FindObjectsByType<DashShadowOrb>(FindObjectsSortMode.None))Object.Destroy(orb.gameObject);
             if(state.worldRevision<1&&!skills.ConfigureLegacyStarter())throw new ArgumentException("Legacy starter configuration is unavailable");
             skills.PrepareRunSkills(state.skills);entities.Add("hero",round.GlobalConfig.GlobalPlayer.gameObject);
             var freshProps=Object.FindObjectsByType<DropBox>(FindObjectsSortMode.None);
@@ -171,6 +178,7 @@ namespace RGame.RoguelikeKit
                     string key=entity.key.Substring("EndlessBoss_".Length);var prefab=Resources.Load<GameObject>("SGBosses/Prefabs/"+key);
                     if(prefab==null)throw new ArgumentException("Missing saved boss prefab");stage.RunPool.Register(new PoolDefinition(entity.key,new SolePool(prefab,1)));
                 }
+                if(stage.RunPool.GetPrefab(entity.key)==null&&entity.key.StartsWith("BossMinion_")&&int.TryParse(entity.key.Substring("BossMinion_".Length),out int minionKind))BossSummoner.Register(stage.RunPool,minionKind);
                 if(stage.RunPool.GetPrefab(entity.key)==null)throw new ArgumentException("Missing saved pool: "+entity.key);
                 var go=stage.RunPool.Request(entity.key);entities.Add(entity.id,go);go.transform.SetPositionAndRotation(entity.position,entity.rotation);
                 if(go.TryGetComponent<BaseEnemy>(out var enemy))
@@ -198,6 +206,10 @@ namespace RGame.RoguelikeKit
                 if(system==null)continue;var saved=state.systems.Single(s=>s.type==system.GetType().FullName);fields.Restore(system,saved.fields);
             }
             fields.Restore(round.RunMode,state.mode);Object.FindFirstObjectByType<LevelManager>().RestoreRunStats(()=>RestoreStats(round.PlayerStat,state.stats));
+            round.RestoreSurvivalClock(state.survivalSeconds);
+            round.GlobalConfig.GlobalPlayer.GetComponent<SurvivorDash>()?.RestoreCheckpointState(state.dashState);
+            Object.FindFirstObjectByType<SkillIconPanel>()?.RestoreOrder(state.skillIconOrder);
+            if(migrated)director.MigrateCampaignSchedule(state.survivalSeconds,director.ActiveBoss!=null);
             director.RestoreDeck(state.deck);stage.RestoreRunSchedule(state);
             Object.FindFirstObjectByType<TimeStepManager>().RestoreRunTimers(state.timers,fields);
             foreach(var entity in state.entities)
@@ -207,6 +219,9 @@ namespace RGame.RoguelikeKit
                 go.GetComponent<BossEntrance>()?.RestoreFrozenVisual();go.GetComponent<BossCastingVfx>()?.RestoreFrozenVisual();
             }
             if(Camera.main!=null){Camera.main.transform.position=state.cameraPosition;Camera.main.orthographicSize=state.cameraSize;CameraFollow.SetLogicalSize(Camera.main,state.logicalCameraSize>0?state.logicalCameraSize:CameraFollow.ToLogicalOrthographicSize(state.cameraSize,Camera.main));}
+            var restoredProfile=round.GlobalConfig.GlobalPlayer.GetComponent<StarterWeaponProfile>();
+            if(state.dashArrows!=null)foreach(var arrow in state.dashArrows)DashCounterArrow.CreateForRestore(restoredProfile,arrow);
+            if(state.dashOrbs!=null)foreach(var orb in state.dashOrbs)DashShadowOrb.CreateForRestore(restoredProfile,orb);
             UnityEngine.Random.state=JsonUtility.FromJson<UnityEngine.Random.State>(state.random);Physics2D.SyncTransforms();round.RestorePauseView();
         }
         void RestoreEntity(RunEntity entity)
@@ -227,7 +242,7 @@ namespace RGame.RoguelikeKit
                 if(generatedVfxPaths.Contains(saved.path))continue;
                 var t=At(go.transform,saved.path,entity.id,entity.key);var matches=t.GetComponents<Component>().Where(c=>c!=null&&c.GetType().FullName==saved.type).ToArray();
                 if(saved.index<0||saved.index>=matches.Length)throw new ArgumentException("Missing saved component "+saved.type);var c=matches[saved.index];
-                if(Script(c))fields.Restore(c,saved.fields);
+                if(Script(c)&&c is not SurvivorDash)fields.Restore(c,saved.fields);
                 if(c is Behaviour behaviour)behaviour.enabled=saved.enabled;if(c is Renderer renderer)renderer.enabled=saved.enabled;
                 if(c is Rigidbody2D rb){rb.linearVelocity=saved.velocity;rb.angularVelocity=saved.angularVelocity;}
                 if(c is Collider2D collider){collider.enabled=saved.enabled;collider.offset=saved.velocity;if(c is CircleCollider2D circle)circle.radius=saved.angularVelocity;if(c is BoxCollider2D box)box.size=new Vector2(saved.color.r,saved.color.g);}

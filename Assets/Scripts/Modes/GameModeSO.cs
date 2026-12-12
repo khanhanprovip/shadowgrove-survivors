@@ -22,6 +22,7 @@ namespace DATN.Modes
 
         [Tooltip("Thoi luong man (giay) — dung cho Survival.")]
         public float Duration = 90f;
+        public bool CampaignProgression;
 
         [Tooltip("So quai can ha — dung cho KillTarget.")]
         public int TargetKills = 30;

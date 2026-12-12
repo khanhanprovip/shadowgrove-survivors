@@ -33,6 +33,8 @@ namespace RGame.RoguelikeKit
     [Serializable] public sealed class RunCheckpoint
     {
         public int version=1;public int worldRevision;public int presentationRevision;public string id,hero,stage,savedUtc,random;
+        public int rulesRevision;public float survivalSeconds;public string[] skillIconOrder;public SurvivorDashState dashState;
+        public List<DashCounterArrowState> dashArrows=new();public List<DashShadowOrbState> dashOrbs=new();
         public float clock,cameraSize,logicalCameraSize;public Vector3 cameraPosition;
         public List<RunStat> stats=new();public List<RunSkill> skills=new();public List<RunEntity> entities=new();
         public List<RunSystemState> systems=new();public List<RunField> mode;
@@ -80,6 +82,9 @@ namespace RGame.RoguelikeKit
         {
             if(state==null||state.version!=1||!Guid.TryParse(state.id,out _)||!new[]{"Rowan","Lyra","Kael"}.Contains(state.hero)||!DATN.UI.ForestUI.LevelKeys.Contains(state.stage)
                 ||float.IsNaN(state.clock)||float.IsInfinity(state.clock)||state.clock<0||state.entities==null||state.entities.Count<1||state.entities.Count>2048
+                ||float.IsNaN(state.survivalSeconds)||float.IsInfinity(state.survivalSeconds)||state.survivalSeconds<0||state.survivalSeconds>state.clock+.1f
+                ||(state.skillIconOrder!=null&&(state.skillIconOrder.Length>12||state.skillIconOrder.Any(string.IsNullOrEmpty)||state.skillIconOrder.Distinct().Count()!=state.skillIconOrder.Length))
+                ||(state.dashArrows!=null&&(state.dashArrows.Count>64||state.dashArrows.Any(x=>x==null)))||(state.dashOrbs!=null&&(state.dashOrbs.Count>64||state.dashOrbs.Any(x=>x==null)))
                 ||state.skills==null||state.skills.Count>24||state.stats==null||state.stats.Count>64||state.systems==null||state.systems.Count>32
                 ||state.entities.Any(x=>x==null||string.IsNullOrEmpty(x.id)||x.transforms==null||x.components==null||x.transforms.Count>256||x.components.Count>256)
                 ||state.skills.Any(x=>x==null)||state.stats.Any(x=>x==null)||state.systems.Any(x=>x==null)

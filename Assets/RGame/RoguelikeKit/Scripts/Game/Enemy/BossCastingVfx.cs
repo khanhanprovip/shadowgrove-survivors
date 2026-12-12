@@ -72,7 +72,7 @@ namespace RGame.RoguelikeKit
 
             float fadeIn = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(castAge / 0.12f));
             float fadeOut = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((CastWindow - castAge) / 0.45f));
-            float pulse = 0.88f + 0.12f * Mathf.Sin(castAge * 16f);
+            float pulse = 0.96f + 0.04f * Mathf.Sin(castAge * 6f);
             float opacity = fadeIn * fadeOut * pulse;
 
             Color outer;
@@ -80,8 +80,8 @@ namespace RGame.RoguelikeKit
             Color rune;
             GetPalette(_brain.Kind, out outer, out core, out rune);
             outer.a = 0.18f * opacity;
-            core.a = 0.70f * opacity;
-            rune.a = 0.43f * opacity;
+            core.a = 0.48f * opacity;
+            rune.a = 0.30f * opacity;
 
             int order = _body.sortingOrder + 1;
             int layer = _body.sortingLayerID;

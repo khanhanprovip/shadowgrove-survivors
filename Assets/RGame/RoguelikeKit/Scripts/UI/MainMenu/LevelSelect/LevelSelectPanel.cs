@@ -37,6 +37,9 @@ namespace RGame.RoguelikeKit
                 levelItem.OnPointerDownAction += PointerDownAction;
                 _levelItems.Add(levelItem);
             }
+            var selection=Resources.FindObjectsOfTypeAll<LevelAndCharacterSO>();
+            if(selection.Length>0&&(selection[0].SelectLevelSO==null||!CampaignProgress.IsUnlocked(selection[0].SelectLevelSO.name)))
+                selection[0].SelectLevelSO=mLevelSos.Find(x=>CampaignProgress.IsUnlocked(x.name));
             DATN.UI.ForestUI.Refresh();
         }
 
@@ -48,6 +51,9 @@ namespace RGame.RoguelikeKit
 
         public void ConfirmButton()
         {
+            var selection=Resources.FindObjectsOfTypeAll<LevelAndCharacterSO>();
+            if(selection.Length==0||selection[0].SelectLevelSO==null)return;
+            if(!CampaignProgress.IsUnlocked(selection[0].SelectLevelSO.name)){ShowLockNotice(selection[0].SelectLevelSO.name);return;}
             ShadowgroveAudio.Play(SoundCue.UiConfirm);
             Confirm.Invoke();
         }
@@ -65,6 +71,7 @@ namespace RGame.RoguelikeKit
 
         private void PointerDownAction(LevelItem item)
         {
+            if(!CampaignProgress.IsUnlocked(item.Config.name)){ShowLockNotice(item.Config.name);return;}
             for (int i = 0; i < _levelItems.Count; i++)
             {
                 _levelItems[i].BackgroundImage.color = NormalColor;
@@ -75,6 +82,14 @@ namespace RGame.RoguelikeKit
             ShadowgroveAudio.Play(SoundCue.UiSelect);
         }
 
+        private float noticeUntil;
+        public void ShowLockNotice(string key)
+        {
+            var notice=DATN.UI.ForestUI.Picture(transform,"Campaign_LockNotice","Panel",.25f,.055f,.72f,.145f);
+            DATN.UI.ForestUI.Label(notice.transform,"Text",CampaignProgress.LockReason(key),CampaignProgress.LockReason(key),21,.04f,.05f,.96f,.95f,TMPro.TextAlignmentOptions.Center);
+            notice.gameObject.SetActive(true);noticeUntil=Time.unscaledTime+4;
+        }
+        void Update(){var notice=transform.Find("Campaign_LockNotice");if(notice!=null&&Time.unscaledTime>noticeUntil)notice.gameObject.SetActive(false);}
         private void OnDestroy()
         {
             for (int i = 0; i < _levelItems.Count; i++)
