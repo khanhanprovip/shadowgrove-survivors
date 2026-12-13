@@ -109,6 +109,7 @@ namespace DATN.Trial
             }
             switch (suite)
             {
+                case "lyra-gait":yield return CheckLyraGait();break;
                 case "pause-lock-layout":yield return CheckPauseLockLayout();break;
                 case "expansion-campaign":yield return CheckExpansionCampaign();break;
                 case "expansion-endless":yield return CheckExpansionEndless();break;
