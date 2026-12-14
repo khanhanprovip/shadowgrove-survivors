@@ -137,7 +137,7 @@ namespace DATN.Trial
                 var body=player.GetComponent<Rigidbody2D>();Vector2 start=body.position;
                 InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.D,Key.Space));yield return null;
                 InputSystem.QueueStateEvent(_keyboard,new KeyboardState());
-                Require(dash.Energy<=65.01f&&dash.IsDashing,hero+" Space triggers a real dash and spends 35 energy");
+                Require(dash.Energy<=SurvivorDash.MaxEnergy-SurvivorDash.EnergyCost+.01f&&dash.IsDashing,hero+" Space triggers a real dash and spends one of three charges");
                 int hp=_round.PlayerStat.GetValue("HP");player.GetComponentInChildren<PlayerHit>().OnHit(100);
                 Require(_round.PlayerStat.GetValue("HP")==hp,hero+" first 0.2-second dash window prevents real hit damage");
                 _round.Pause();
@@ -155,9 +155,16 @@ namespace DATN.Trial
                 Require(!dash.IsDamageImmune,hero+" dash immunity expires instead of becoming permanent");
                 Require(dash.TryStartDash(Vector2.up),"Second dash is affordable before recharge");
                 yield return new WaitForSeconds(.28f);
+                Require(dash.TryStartDash(Vector2.up),"Third dash is affordable from a full three-charge reserve");
+                yield return new WaitForSeconds(.28f);
+                Require(dash.AvailableCharges==0,"Three rapid dashes consume every available charge");
                 Require(!dash.TryStartDash(Vector2.up),"Insufficient energy blocks repeated dash use");
-                yield return new WaitForSeconds(6.1f);
+                yield return new WaitForSeconds(8f);
                 Require(dash.Energy>=99.9f,"Dash energy regenerates to full after the delay");
+                Require(dash.AvailableCharges==3,"Full recovery restores exactly three dash charges");
+                var chargeImages=GameObject.Find("DashEnergyBar").GetComponentsInChildren<Image>();
+                Require(chargeImages.Count(i=>i.name.StartsWith("ChargeTrack"))==3,"Live dash HUD has three separate charge tracks");
+                Require(GameObject.Find("EnergyLabel").GetComponent<TMP_Text>().text.Contains("3 / 3"),"HUD shows charges rather than the old 100-energy value");
                 yield return CaptureFrame("dash-energy-"+hero);_round.ExitToMainMenu();yield return WaitForMenu();
             }
             }

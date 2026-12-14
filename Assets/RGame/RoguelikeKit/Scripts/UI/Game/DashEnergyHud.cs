@@ -9,6 +9,7 @@ namespace RGame.RoguelikeKit
         private SurvivorDash _source;
         private RectTransform _uiRoot;
         private Image _fill;
+        private readonly Image[] _charges = new Image[SurvivorDash.MaximumCharges];
         private TextMeshProUGUI _label;
         private Canvas _canvas;
 
@@ -51,12 +52,14 @@ namespace RGame.RoguelikeKit
             if (!visible) return;
             if (_fill == null || _label == null) return;
 
-            _fill.fillAmount = _source.EnergyFraction;
             Color tint = Accent(_source.Kind);
-            _fill.color = _source.Energy + 0.001f < SurvivorDash.EnergyCost
-                ? Color.Lerp(tint, new Color(0.22f, 0.25f, 0.28f, 1f), 0.55f)
-                : tint;
-            _label.text = $"SPACE   {Mathf.RoundToInt(_source.Energy)} / 100";
+            for(int i=0;i<_charges.Length;i++)
+            {
+                float progress=Mathf.Clamp01(_source.Energy/SurvivorDash.EnergyCost-i);
+                _charges[i].fillAmount=progress;
+                _charges[i].color=progress>=.999f?tint:Color.Lerp(tint,Color.gray,.4f);
+            }
+            _label.text = $"SPACE  {_source.AvailableCharges} / {SurvivorDash.MaximumCharges}";
         }
 
         private bool TryBuild()
@@ -110,13 +113,27 @@ namespace RGame.RoguelikeKit
             _fill.fillAmount = _source != null ? _source.EnergyFraction : 1f;
             _fill.color = Accent(_source != null ? _source.Kind : StarterWeaponKind.ThornSlash);
             _fill.raycastTarget = false;
+            for(int i=0;i<_charges.Length;i++)
+            {
+                float x=.40f+i*.195f;
+                var track=new GameObject("ChargeTrack"+i,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));
+                track.transform.SetParent(_uiRoot,false);
+                DATN.UI.ForestUI.Place(track.transform,x,.08f,x+.18f,.92f);
+                track.GetComponent<Image>().color=new Color(.22f,.29f,.28f,1f);
+                track.GetComponent<Image>().raycastTarget=false;
+                var image=i==0?_fill:Instantiate(_fill,_uiRoot);
+                image.name=i==0?"EnergyFill":"ChargeFill"+i;
+                image.transform.SetParent(track.transform,false);
+                DATN.UI.ForestUI.Place(image.transform,.035f,.15f,.965f,.85f);
+                _charges[i]=image;
+            }
 
             var labelObject = new GameObject("EnergyLabel", typeof(RectTransform),
                 typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             var labelRect = labelObject.GetComponent<RectTransform>();
             labelRect.SetParent(_uiRoot, false);
             labelRect.anchorMin = Vector2.zero;
-            labelRect.anchorMax = Vector2.one;
+            labelRect.anchorMax = new Vector2(.39f,1f);
             labelRect.offsetMin = new Vector2(8f, 0f);
             labelRect.offsetMax = new Vector2(-6f, 0f);
             labelRect.pivot = new Vector2(0.5f, 0.5f);

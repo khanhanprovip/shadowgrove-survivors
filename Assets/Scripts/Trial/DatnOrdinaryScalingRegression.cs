@@ -96,6 +96,7 @@ namespace DATN.Trial
                 var label=hud.GetComponentInChildren<TMP_Text>();
                 Require(Mathf.Abs(fill.fillAmount-(float)current/cost)<.001f&&label.text.Contains($"{current} / {cost}"),$"EXP {current}/{cost}: correct rendered fraction and numeric readout");
                 Require(((RectTransform)hud).rect.height>=30,"EXP bar has a readable height in reference pixels");
+                Require(((RectTransform)hud).anchorMin.y>=.78f&&((RectTransform)hud).anchorMax.y<=.85f,"EXP is inside the upper-left status area instead of the bottom screen edge");
                 Require(!label.isTextOverflowing,"EXP label stays inside its bar");
                 yield return CaptureFrame("exp-"+Mathf.RoundToInt(fraction*100));
             }

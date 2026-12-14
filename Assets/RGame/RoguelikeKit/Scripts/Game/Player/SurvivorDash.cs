@@ -25,7 +25,8 @@ namespace RGame.RoguelikeKit
     public sealed class SurvivorDash : MonoBehaviour
     {
         public const float MaxEnergy = 100f;
-        public const float EnergyCost = 35f;
+        public const int MaximumCharges = 3;
+        public const float EnergyCost = MaxEnergy / MaximumCharges;
         public const float RechargePerSecond = 15f;
         public const float RechargeDelaySeconds = 1f;
         public const float DamageImmunitySeconds = 0.2f;
@@ -53,6 +54,7 @@ namespace RGame.RoguelikeKit
         private bool _initialized;
 
         public float Energy => _energy;
+        public int AvailableCharges => Mathf.Clamp(Mathf.FloorToInt((_energy + .0001f) / EnergyCost), 0, MaximumCharges);
         public float EnergyFraction => Mathf.Clamp01(_energy / MaxEnergy);
         public float RechargeDelayRemaining => _rechargeDelayRemaining;
         public float DashRemaining => _dashRemaining;
