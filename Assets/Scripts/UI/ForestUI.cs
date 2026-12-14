@@ -247,7 +247,7 @@ namespace DATN.UI
             var wordmark=Label(p.transform,"Forest_SettingsWordmark","SHADOWGROVE","SHADOWGROVE",36,.055f,.33f,.425f,.405f,TextAlignmentOptions.Center,Gold,true);
             wordmark.characterSpacing=1.2f;wordmark.textWrappingMode=TextWrappingModes.NoWrap;wordmark.overflowMode=TextOverflowModes.Ellipsis;wordmark.margin=Vector4.zero;wordmark.fontSizeMin=25f;wordmark.fontSizeMax=36f;
             Label(p.transform,"Forest_SettingsLore","Âm thanh, hình ảnh và ngôn ngữ.","Sound, visuals and language.",22,.06f,.265f,.42f,.315f,TextAlignmentOptions.Center,Muted);
-            Label(p.transform,"Forest_SettingsNote","Định hình hành trình theo ý bạn.","Shape the journey to suit you.",20,.07f,.205f,.41f,.255f,TextAlignmentOptions.Center,Muted);
+            Label(p.transform,"Forest_SettingsNote","Khôi phục để tự chọn cấu hình phù hợp máy.","Restore defaults to fit this device.",20,.07f,.205f,.41f,.255f,TextAlignmentOptions.Center,Muted);
             var group=p.transform.Find("SettingGroup");if(group==null)return;StopLayout(group);Place(group,.47f,.17f,.94f,.75f);var list=group.Find("Setting Items");if(list==null)return;StopLayout(list);Place(list,0,0,1,1);
             Picture(group,"Forest_SettingsPlate","Panel",-.03f,-.04f,1.03f,1.04f).transform.SetAsFirstSibling();
             var names=new[]{"Setting_Item","Setting_Item (1)","Setting_Item (2)","Setting_Item (3)","Setting_Item (4)","Setting_Item (6)","Setting_Item (5)"};

@@ -16,6 +16,7 @@ namespace RGame.RoguelikeKit
         public int ResolutionsIndex;
         public bool IsFullscreen;
         public bool IsShowDamage;
+        public bool UseRecommendedDisplay;
     }
 
     [CreateAssetMenu(fileName = "Settings", menuName = "RGame/RoguelikeKit/Settings/Create new settings SO")]
@@ -29,6 +30,15 @@ namespace RGame.RoguelikeKit
         public int ResolutionsIndex => mSettingConfig.ResolutionsIndex;
         public bool IsFullscreen => mSettingConfig.IsFullscreen;
         public bool IsShowDamage => mSettingConfig.IsShowDamage;
+        public bool UseRecommendedDisplay => mSettingConfig.UseRecommendedDisplay;
+        public int RecommendationRevision { get; private set; }
+        public void SetManualDisplay() => mSettingConfig.UseRecommendedDisplay=false;
+        public void ApplyRecommendedDefaults()
+        {
+            SaveSettings(.6f,.8f,.7f,RecommendedSettings.ResolutionIndex(),true,SystemInfo.systemMemorySize>=4096);
+            mSettingConfig.UseRecommendedDisplay=true;
+            RecommendationRevision++;
+        }
 
         public void SaveSettings(float _newMusicVolume, float _newSfxVolume, float _newMasterVolume,
             int _newResolutionsIndex, bool _fullscreenState, bool _isShowDamage)
@@ -49,6 +59,8 @@ namespace RGame.RoguelikeKit
             mSettingConfig.ResolutionsIndex = _savedFile.ResolutionsIndex;
             mSettingConfig.IsFullscreen = _savedFile.IsFullscreen;
             mSettingConfig.IsShowDamage = _savedFile.IsShowDamage;
+            mSettingConfig.UseRecommendedDisplay=_savedFile.UseRecommendedDisplay;
+            if(mSettingConfig.UseRecommendedDisplay)mSettingConfig.ResolutionsIndex=RecommendedSettings.ResolutionIndex();
         }
     }
 }

@@ -21,11 +21,33 @@ namespace DATN.Trial
             string defaultLanguage=Application.systemLanguage==SystemLanguage.Vietnamese?"vi":"en";
             if(read)
             {
+                Require(FileManager.LoadFromFile("RoguelikeKit.RGame",out var persisted)&&JsonUtility.FromJson<SaveGame>(persisted).UseRecommendedDisplay,"A real saved file records automatic display mode across restart");
                 Require(Mathf.Approximately(model.MasterVolume,.7f)&&Mathf.Approximately(model.MusicVolume,.6f)&&Mathf.Approximately(model.SfxVolume,.8f),"Restart reloads default audio levels");
-                Require(model.ResolutionsIndex==0&&!model.IsFullscreen&&!model.IsShowDamage,"Restart reloads default display preferences");
+                Require(model.ResolutionsIndex==RecommendedSettings.ResolutionIndex()&&model.IsFullscreen&&model.IsShowDamage&&model.UseRecommendedDisplay,"Restart reloads default display preferences");
                 Require(LanguageManager.GetCurrentCode()==defaultLanguage,"Restart reloads default system language");
                 yield break;
             }
+            var modes=new[]{
+                new Resolution{width=640,height=480,refreshRateRatio=new RefreshRate{numerator=60,denominator=1}},
+                new Resolution{width=1280,height=720,refreshRateRatio=new RefreshRate{numerator=60,denominator=1}},
+                new Resolution{width=1920,height=1080,refreshRateRatio=new RefreshRate{numerator=60,denominator=1}},
+                new Resolution{width=2560,height=1440,refreshRateRatio=new RefreshRate{numerator=165,denominator=1}},
+                new Resolution{width=3840,height=2160,refreshRateRatio=new RefreshRate{numerator=60,denominator=1}}
+            };
+            Require(RecommendedSettings.SelectResolution(modes,2560,1440,165,6144,16384)==3,"RTX-class profile selects native 1440p rather than the lowest mode");
+            Require(RecommendedSettings.SelectResolution(modes,2560,1440,165,1024,8192)==2,"Modest GPU profile chooses a 1080p rendering budget");
+            Require(RecommendedSettings.SelectResolution(modes,1920,1080,60,512,2048)==1,"Low-memory profile chooses a 720p rendering budget");
+            Require(RecommendedSettings.SelectResolution(modes,3840,2160,60,6144,16384)==3,"High-resolution desktop respects the conservative pixel budget");
+            Require(RecommendedSettings.SelectResolution(new Resolution[0],1920,1080,60,0,0)==0,"Missing display modes have a safe fallback");
+            Record("INFO",$"Device {SystemInfo.graphicsDeviceName}, VRAM={SystemInfo.graphicsMemorySize}MB, RAM={SystemInfo.systemMemorySize}MB, display={Screen.mainWindowDisplayInfo.width}x{Screen.mainWindowDisplayInfo.height}, recommended index={RecommendedSettings.ResolutionIndex()}");
+            Require(model.UseRecommendedDisplay,"Fresh QA profile uses hardware-aware defaults");
+            Require(QualitySettings.vSyncCount==1&&QualitySettings.antiAliasing==0,"Pixel art uses monitor synchronization and avoids MSAA blur");
+            var legacy=ScriptableObject.CreateInstance<SettingsSO>();
+            typeof(SettingsSO).GetField("mSettingConfig",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(legacy,new SettingConfig());
+            var legacySave=JsonUtility.FromJson<SaveGame>("{\"MasterVolume\":0.2,\"MusicVolume\":0.3,\"SfxVolume\":0.4,\"ResolutionsIndex\":1,\"IsFullscreen\":false,\"IsShowDamage\":false}");
+            legacy.LoadSavedSettings(legacySave);
+            Require(!legacy.UseRecommendedDisplay&&legacy.ResolutionsIndex==1&&!legacy.IsFullscreen&&Mathf.Approximately(legacy.MasterVolume,.2f),"Legacy saves retain explicit display/audio choices instead of being silently reset");
+            Destroy(legacy);
             Click(ButtonIn(FindFirstObjectByType<UIMainMenu>(),"ButtonSetting"));
             yield return Wait(()=>FindFirstObjectByType<SettingPanel>()!=null,"Settings opens");
             yield return new WaitForSecondsRealtime(.4f);
@@ -48,7 +70,8 @@ namespace DATN.Trial
             Click(ButtonIn(GameObject.Find("ConfirmationDialog").transform,"ConfirmButton"));
             yield return new WaitForSecondsRealtime(.6f);
             Require(Mathf.Approximately(model.MasterVolume,.7f)&&Mathf.Approximately(model.MusicVolume,.6f)&&Mathf.Approximately(model.SfxVolume,.8f),"Confirmed reset restores shipped audio levels");
-            Require(model.ResolutionsIndex==0&&!model.IsFullscreen&&!model.IsShowDamage,"Confirmed reset restores shipped display preferences");
+            Require(model.ResolutionsIndex==RecommendedSettings.ResolutionIndex()&&model.IsFullscreen&&model.IsShowDamage&&model.UseRecommendedDisplay,"Confirmed reset restores shipped display preferences");
+            Require(Screen.fullScreenMode==FullScreenMode.FullScreenWindow,"Confirmed device reset applies borderless fullscreen");
             Require(LanguageManager.GetCurrentCode()==defaultLanguage,"Confirmed reset uses fresh-install system language");
             Require(owned.GoldCount==gold&&ranks.SequenceEqual(Enum.GetNames(typeof(AttributeType)).Select(owned.GetAttribute)),"Reset preserves all gold and purchased ranks");
             Require(panel.GetComponentsInChildren<Slider>().Any(s=>Mathf.Approximately(s.value,7)),"Master slider immediately refreshes to 70 percent");

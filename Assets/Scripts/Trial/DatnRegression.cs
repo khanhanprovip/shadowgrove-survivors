@@ -110,6 +110,7 @@ namespace DATN.Trial
             switch (suite)
             {
                 case "lyra-gait":yield return CheckLyraGait();break;
+                case "survivor-motion":yield return CheckSurvivorMotion();break;
                 case "ordinary-scaling":yield return CheckOrdinaryScaling();break;
                 case "exp-hud":yield return CheckExpHud();break;
                 case "settings-defaults-write":yield return CheckSettingsDefaults(false);break;

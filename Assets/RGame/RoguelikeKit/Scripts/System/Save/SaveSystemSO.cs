@@ -31,7 +31,11 @@ namespace RGame.RoguelikeKit
 
         public void LoadSaveDataFromDisk()
         {
-            if (!TryLoad(saveFilename) && !TryLoad(backupSaveFilename)) return;
+            if (!TryLoad(saveFilename) && !TryLoad(backupSaveFilename))
+            {
+                _currentSettings.ApplyRecommendedDefaults();
+                return;
+            }
             LoadSettings();
             LoadPowerUp();
             LoadCharacter();

@@ -17,6 +17,7 @@ namespace RGame.RoguelikeKit
         public int ResolutionsIndex;
         public bool IsFullscreen;
         public bool IsShowDamage;
+        public bool UseRecommendedDisplay;
 
         public int Might;
         public int HPMax;
@@ -45,6 +46,7 @@ namespace RGame.RoguelikeKit
             ResolutionsIndex = settings.ResolutionsIndex;
             IsFullscreen = settings.IsFullscreen;
             IsShowDamage = settings.IsShowDamage;
+            UseRecommendedDisplay=settings.UseRecommendedDisplay;
         }
 
         public void SaveAttributes(AttributeSO attributeSo)

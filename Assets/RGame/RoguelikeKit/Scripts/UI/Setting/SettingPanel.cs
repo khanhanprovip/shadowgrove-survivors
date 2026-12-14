@@ -98,19 +98,20 @@ namespace RGame.RoguelikeKit
         {
             DATN.UI.ConfirmationDialog.Show(transform,
                 "Khôi phục mặc định?", "Restore defaults?",
-                "Đặt lại âm thanh, hiển thị và ngôn ngữ. Vàng, nâng cấp và trận đã lưu được giữ nguyên.",
-                "Reset audio, display and language. Gold, upgrades and saved runs are preserved.",
+                "Tự chọn hiển thị phù hợp máy và màn hình hiện tại; đặt lại âm thanh và ngôn ngữ. Giữ vàng, nâng cấp và trận đã lưu.",
+                "Recommend display settings for this device and monitor; reset audio and language. Keep gold, upgrades and saved runs.",
                 RestoreDefaults, "KHÔI PHỤC", "RESTORE");
         }
 
         private void RestoreDefaults()
         {
             if (_currentSettings == null) return;
-            // Match the shipped Settings asset, not the player's loaded values.
-            SaveSettings(.6f, .8f, .7f, 0, false, false);
+            _currentSettings.ApplyRecommendedDefaults();
+            SaveSettingsEvent?.RaiseEvent();
             string code = Application.systemLanguage == SystemLanguage.Vietnamese ? "vi" : "en";
             var locale = availableLocales?.FirstOrDefault(candidate => candidate.Identifier.Code == code);
             if (locale != null) LanguageManager.Instance?.SetLanguage(locale);
+            InitializeResolutions();
             InitializeSettingItems();
         }
 
@@ -129,7 +130,7 @@ namespace RGame.RoguelikeKit
 
         private void InitializeResolutions()
         {
-            var resolutions = Screen.resolutions;
+            var resolutions = RecommendedSettings.DisplayModes();
             resolutionDisplayTexts = resolutions
                 .Select(r => $"{r.width}x{r.height} @{Math.Round(r.refreshRateRatio.value)}Hz")
                 .ToArray();
@@ -224,6 +225,7 @@ namespace RGame.RoguelikeKit
 
         private void SettingResolution(int value)
         {
+            _currentSettings.SetManualDisplay();
             SaveSettings(
                 _currentSettings.MusicVolume,
                 _currentSettings.SfxVolume,
@@ -236,6 +238,7 @@ namespace RGame.RoguelikeKit
 
         private void SettingFullscreen(bool isFullscreen)
         {
+            _currentSettings.SetManualDisplay();
             SaveSettings(
                 _currentSettings.MusicVolume,
                 _currentSettings.SfxVolume,

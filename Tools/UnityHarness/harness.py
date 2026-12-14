@@ -28,6 +28,7 @@ SUITES += ['expansion-campaign','expansion-endless','expansion-ui','expansion-da
 SUITES += ['permanent-save-failure']
 SUITES += ['settings-defaults-write','settings-defaults-read']
 SUITES += ['ordinary-scaling','exp-hud']
+SUITES += ['survivor-motion']
 SUITES += ['result-navigation']
 SUITES += ['permanent-write', 'permanent-read']
 LEGACY = {'Smoke45': 'playtest_smoke45.txt', 'Flow65': 'playtest_flow65.txt',
@@ -250,15 +251,16 @@ def build(run, timeout):
     return binary
 
 
-def test_player(binary, suites, run, width, height, timeout):
+def test_player(binary, suites, run, width, height, timeout, native_display=False):
     results = []
     for index, suite in enumerate(suites):
-        case = run / f'{index + 1:02d}-{suite}-{width}x{height}'
+        label='native-display' if native_display else f'{width}x{height}'
+        case = run / f'{index + 1:02d}-{suite}-{label}'
         case.mkdir()
         # Each case isolated; settings-write/read intentionally share only their own profile.
         profile = run / (f'{run.name}-expansion-settings' if suite in ('expansion-ui','expansion-settings-read') else f'{run.name}-campaign-progress' if suite in ('expansion-campaign','expansion-progress-read') else f'{run.name}-settings' if suite.startswith('settings-') else f'{run.name}-run-save' if suite.startswith('run-save-') else f'{run.name}-permanent' if suite in ('permanent-write', 'permanent-read') else f'{run.name}-{index}-{suite}')
-        proc = invoke([binary, '-datn-autotest', f'-datn-suite={suite}', '-screen-width', str(width),
-                       '-screen-height', str(height), '-screen-fullscreen', '0', '-force-d3d11',
+        display_args=[] if native_display else ['-screen-width',str(width),'-screen-height',str(height),'-screen-fullscreen','0']
+        proc = invoke([binary, '-datn-autotest', f'-datn-suite={suite}', *display_args, '-force-d3d11',
                        '-logFile', case / 'player.log'], case / 'stdout.log', timeout,
                       {'DATN_TEST_OUTPUT_DIR': str(case), 'DATN_TEST_PROFILE_DIR': str(profile)})
         result = assess(read(case / f'report-{suite}.txt'), read(case / 'player.log'), proc)
@@ -276,6 +278,7 @@ def main():
     parser.add_argument('--exe', type=Path, help='Existing Windows build; test action only')
     parser.add_argument('--suites', default='ui,skills,skill-lifetime,audio')
     parser.add_argument('--width', type=int, default=1280)
+    parser.add_argument('--native-display',action='store_true',help='Let startup choose the monitor/device display mode; omit QA screen overrides')
     parser.add_argument('--height', type=int, default=720)
     parser.add_argument('--timeout', type=int, default=300, help='Per test/CLI timeout seconds')
     parser.add_argument('--build-timeout', type=int, default=1800)
@@ -335,7 +338,7 @@ def main():
                     if not binary.is_file(): raise RuntimeError(f'Build not found: {binary}')
                     outcome.update(exe=str(binary), exeSha256=sha(binary))
                     outcome['passed'] = (True if args.action == 'build' else
-                                         test_player(binary, suites, run, args.width, args.height, args.timeout))
+                                         test_player(binary, suites, run, args.width, args.height, args.timeout,args.native_display))
     except Exception as error:
         outcome['error'] = str(error)
         print(str(error), file=sys.stderr, flush=True)

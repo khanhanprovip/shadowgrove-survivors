@@ -21,10 +21,11 @@ namespace RGame.RoguelikeKit
         private bool displayInitialized;
         private int appliedResolutionIndex;
         private bool appliedFullscreen;
+        private int appliedRecommendationRevision;
 
         private void Awake()
         {
-            Application.targetFrameRate = 240;
+            RecommendedSettings.ApplyFramePacing();
             Time.fixedDeltaTime = 1.0f / 240.0f;
         }
 
@@ -61,16 +62,20 @@ namespace RGame.RoguelikeKit
                 Screen.SetResolution(launchWidth, launchHeight, launchFullscreen);
             }
             else if (!displayInitialized || appliedResolutionIndex != mCurrentSettings.ResolutionsIndex ||
+                     appliedRecommendationRevision != mCurrentSettings.RecommendationRevision ||
                      appliedFullscreen != mCurrentSettings.IsFullscreen)
             {
                 var currentResolution = Screen.currentResolution;
-                if (mCurrentSettings.ResolutionsIndex >= 0 && mCurrentSettings.ResolutionsIndex < Screen.resolutions.Length)
-                    currentResolution = Screen.resolutions[mCurrentSettings.ResolutionsIndex];
-                Screen.SetResolution(currentResolution.width, currentResolution.height, mCurrentSettings.IsFullscreen);
+                var modes=RecommendedSettings.DisplayModes();
+                if (mCurrentSettings.ResolutionsIndex >= 0 && mCurrentSettings.ResolutionsIndex < modes.Length)
+                    currentResolution = modes[mCurrentSettings.ResolutionsIndex];
+                Screen.SetResolution(currentResolution.width, currentResolution.height,
+                    mCurrentSettings.IsFullscreen?FullScreenMode.FullScreenWindow:FullScreenMode.Windowed);
             }
             displayInitialized = true;
             appliedResolutionIndex = mCurrentSettings.ResolutionsIndex;
             appliedFullscreen = mCurrentSettings.IsFullscreen;
+            appliedRecommendationRevision=mCurrentSettings.RecommendationRevision;
 
         }
 
