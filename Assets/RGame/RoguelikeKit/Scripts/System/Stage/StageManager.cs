@@ -75,6 +75,8 @@ namespace RGame.RoguelikeKit
         private readonly Dictionary<SpawnSet, float> _accumulators = new();
         private EndlessBossDirector bosses;
         private float runSeconds,spawnTokens=1;
+        private int ordinaryStage=1;
+        public float OrdinarySeconds=>runSeconds;
         private readonly Queue<(SpawnSet set,Vector3 offset)> pendingBursts=new();
         public float CurrentSpawnRate => Mathf.Min(8.5f,SpawnPacing.Rate(runSeconds)*Mathf.Max(1,statRuntime.GetValue("Curse")*.01f));
 
@@ -122,6 +124,8 @@ namespace RGame.RoguelikeKit
             _aliveCount = 0;
             _accumulators.Clear();
             runSeconds=0;spawnTokens=1;pendingBursts.Clear();
+            var round=FindFirstObjectByType<DATN.Trial.TrialController>();
+            ordinaryStage=Mathf.Clamp(System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,round?.RunSelection?.SelectLevelSO?.name)+1,1,8);
             SpawnedThisRun=0;
         }
 
@@ -234,6 +238,7 @@ namespace RGame.RoguelikeKit
             spawnTokens-=1;
             obj.transform.position = position;
             var enemy = obj.GetComponent<BaseEnemy>();
+            enemy.ConfigureOrdinarySpawn(runSeconds,ordinaryStage);
             enemy.Returned += HandleEnemyReturned;
             enemySystem.AddEnemy(enemy);
             _aliveCount++;

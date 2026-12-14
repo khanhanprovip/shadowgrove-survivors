@@ -32,6 +32,26 @@ namespace RGame.RoguelikeKit
         private bool _isDead;
         private int MaxHP;
         private int encounterHealth,encounterAttack;
+        private bool ordinarySpawnConfigured;
+        private float ordinarySpawnSeconds;
+        private int ordinarySpawnStage;
+
+        public void ConfigureOrdinarySpawn(float seconds,int stage)
+        {
+            if(this is EndlessBossEnemy || GetComponent<BossMinion>()!=null || GetComponent<EnemyRank>()?.Tier==EnemyTier.Boss)return;
+            ordinarySpawnConfigured=true;ordinarySpawnSeconds=seconds;ordinarySpawnStage=stage;
+            if(_stat!=null)ApplyOrdinarySpawn();
+        }
+
+        private void ApplyOrdinarySpawn()
+        {
+            // Always derive from authored values, never multiply a pooled actor's last encounter.
+            _stat.ResetValue("Attack");_stat.ResetValue("Speed");
+            SetEncounterAttack(OrdinaryEnemyScaling.Attack(_stat.GetValue("Attack"),ordinarySpawnSeconds));
+            int speed=OrdinaryEnemyScaling.Speed(_stat.GetValue("Speed"),ordinarySpawnSeconds);
+            _stat.ModifyValue("Speed",speed-_stat.GetValue("Speed"));
+            SetEncounterHealth(OrdinaryEnemyScaling.Health(ordinarySpawnSeconds,ordinarySpawnStage,GetComponent<EnemyRank>()?.Tier==EnemyTier.Elite));
+        }
         public void ResetEncounterAttack(){encounterAttack=0;if(_stat!=null)_stat.ResetValue("Attack");}
         public void SetEncounterAttack(int attack){encounterAttack=Mathf.Max(1,attack);if(_stat!=null)_stat.ModifyValue("Attack",encounterAttack-_stat.GetValue("Attack"));}
         public int MaxHealth => MaxHP;
@@ -71,6 +91,7 @@ namespace RGame.RoguelikeKit
             MaxHP = _stat.GetValue("HP");
             if (encounterHealth > 0) SetEncounterHealth(encounterHealth);
             if(encounterAttack>0)SetEncounterAttack(encounterAttack);
+            if(ordinarySpawnConfigured)ApplyOrdinarySpawn();
         }
 
         private void OnEnable()

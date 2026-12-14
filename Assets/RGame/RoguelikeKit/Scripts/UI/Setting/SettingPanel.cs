@@ -94,6 +94,26 @@ namespace RGame.RoguelikeKit
             Closed?.Invoke();
         }
 
+        public void RequestRestoreDefaults()
+        {
+            DATN.UI.ConfirmationDialog.Show(transform,
+                "Khôi phục mặc định?", "Restore defaults?",
+                "Đặt lại âm thanh, hiển thị và ngôn ngữ. Vàng, nâng cấp và trận đã lưu được giữ nguyên.",
+                "Reset audio, display and language. Gold, upgrades and saved runs are preserved.",
+                RestoreDefaults, "KHÔI PHỤC", "RESTORE");
+        }
+
+        private void RestoreDefaults()
+        {
+            if (_currentSettings == null) return;
+            // Match the shipped Settings asset, not the player's loaded values.
+            SaveSettings(.6f, .8f, .7f, 0, false, false);
+            string code = Application.systemLanguage == SystemLanguage.Vietnamese ? "vi" : "en";
+            var locale = availableLocales?.FirstOrDefault(candidate => candidate.Identifier.Code == code);
+            if (locale != null) LanguageManager.Instance?.SetLanguage(locale);
+            InitializeSettingItems();
+        }
+
         private void InitializeLocales()
         {
             var locales = LocalizationSettings.AvailableLocales?.Locales;

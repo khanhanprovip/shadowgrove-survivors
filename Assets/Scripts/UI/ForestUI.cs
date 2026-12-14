@@ -242,6 +242,7 @@ namespace DATN.UI
         private static void Settings(SettingPanel p)
         {
             Background(p.transform);Header(p.transform,"Cài đặt","Settings","Điều chỉnh trải nghiệm theo cách của bạn.","Make the experience your own.");Close(p);
+            NewButton(p.transform,"Forest_RestoreDefaults","KHÔI PHỤC MẶC ĐỊNH","RESTORE DEFAULTS",p.RequestRestoreDefaults,.47f,.05f,.73f,.12f);
             Picture(p.transform,"Forest_SettingsSeal","EclipseEmblem",.17f,.43f,.31f,.69f,true);
             var wordmark=Label(p.transform,"Forest_SettingsWordmark","SHADOWGROVE","SHADOWGROVE",36,.055f,.33f,.425f,.405f,TextAlignmentOptions.Center,Gold,true);
             wordmark.characterSpacing=1.2f;wordmark.textWrappingMode=TextWrappingModes.NoWrap;wordmark.overflowMode=TextOverflowModes.Ellipsis;wordmark.margin=Vector4.zero;wordmark.fontSizeMin=25f;wordmark.fontSizeMax=36f;
@@ -313,10 +314,10 @@ namespace DATN.UI
         {
             Place(p.transform,0,0,1,1);Picture(p.transform,"Jade_HealthPlate","Panel",.015f,.84f,.245f,.99f).transform.SetAsFirstSibling();Picture(p.transform,"Jade_TimePlate","Panel",.37f,.865f,.63f,.99f).transform.SetAsFirstSibling();var health=p.transform.Find("Health");Place(health,.025f,.905f,.225f,.936f);
             if(health!=null)foreach(var i in health.GetComponentsInChildren<Image>(true)){i.sprite=White;i.color=i.name=="HPValue"?new Color(.72f,.48f,.37f):i.name=="HPTransition"?Gold:new Color(Surface.r,Surface.g,Surface.b,1f);}
-            var slots=p.transform.Find("SkillIcons");Place(slots,.025f,.045f,.305f,.20f);if(slots!=null){StopLayout(slots);var g=slots.GetComponent<GridLayoutGroup>()??slots.gameObject.AddComponent<GridLayoutGroup>();g.enabled=true;g.cellSize=new Vector2(72,72);g.spacing=new Vector2(8,8);g.constraint=GridLayoutGroup.Constraint.FixedColumnCount;g.constraintCount=6;g.startCorner=GridLayoutGroup.Corner.UpperLeft;g.startAxis=GridLayoutGroup.Axis.Horizontal;g.childAlignment=TextAnchor.LowerLeft;
+            var slots=p.transform.Find("SkillIcons");Place(slots,.025f,.07f,.305f,.225f);if(slots!=null){StopLayout(slots);var g=slots.GetComponent<GridLayoutGroup>()??slots.gameObject.AddComponent<GridLayoutGroup>();g.enabled=true;g.cellSize=new Vector2(72,72);g.spacing=new Vector2(8,8);g.constraint=GridLayoutGroup.Constraint.FixedColumnCount;g.constraintCount=6;g.startCorner=GridLayoutGroup.Corner.UpperLeft;g.startAxis=GridLayoutGroup.Axis.Horizontal;g.childAlignment=TextAnchor.LowerLeft;
                 foreach(Transform slot in slots){var image=slot.GetComponent<Image>();var original=image.sprite;var bg=slot.Find("BG");if(bg!=null)bg.gameObject.SetActive(false);var icon=Picture(slot,"Forest_SkillIcon",null,.12f,.12f,.88f,.88f,true);icon.sprite=original;icon.color=original!=null?Color.white:Color.clear;image.sprite=Art("Button");image.color=Color.white;image.type=Image.Type.Sliced;image.raycastTarget=false;}}
-            var level=p.transform.Find("Level");Place(level,.015f,.012f,.985f,.027f);if(level!=null)foreach(var i in level.GetComponentsInChildren<Image>(true)){i.sprite=White;i.color=i.name=="LevelValue"?Gold:Dark;}
-            Place(level?.Find("Text (TMP)"),.86f,.05f,.99f,.95f);if(level!=null)foreach(var t in level.GetComponentsInChildren<TMP_Text>(true)){EclipseTypography.Apply(t);t.color=Ink;t.fontSize=24;}
+            var level=p.transform.Find("Level");Place(level,.015f,.012f,.985f,.052f);if(level!=null)foreach(var i in level.GetComponentsInChildren<Image>(true)){i.sprite=White;i.color=i.name=="LevelValue"?new Color(.12f,.40f,.32f):Dark;i.raycastTarget=false;}
+            Place(level?.Find("Text (TMP)"),.02f,.05f,.98f,.95f);if(level!=null)foreach(var t in level.GetComponentsInChildren<TMP_Text>(true)){EclipseTypography.Apply(t);t.color=Ink;t.fontSize=24;t.alignment=TextAlignmentOptions.Center;t.outlineColor=Dark;t.outlineWidth=.18f;t.raycastTarget=false;}
             Currency(p.transform.Find("GoldIcon"));
             Place(p.transform.Find("GoldIcon"),.028f,.79f,.055f,.83f);Place(p.transform.Find("KillCount"),.12f,.79f,.147f,.83f);
             foreach(string counter in new[]{"GoldIcon","KillCount"}){var icon=p.transform.Find(counter);if(icon==null)continue;var image=icon.GetComponent<Image>();if(image!=null)image.preserveAspect=true;foreach(var text in icon.GetComponentsInChildren<TMP_Text>(true)){Place(text.transform,1.15f,0,3.4f,1);text.color=Ink;text.fontSize=28;text.alignment=TextAlignmentOptions.MidlineLeft;}}
@@ -329,7 +330,7 @@ namespace DATN.UI
             StopLayout(p.transform);
             Place(p.transform,0,0,1,1);var shade=p.GetComponent<Image>()??p.gameObject.AddComponent<Image>();shade.color=new Color(Dark.r,Dark.g,Dark.b,.97f);shade.raycastTarget=true;
             Label(p.transform,"Forest_UpgradeTitle","Chọn sức mạnh tiếp theo","Choose your next strength",46,.12f,.83f,.88f,.91f,TextAlignmentOptions.Center,Gold,true);Label(p.transform,"Forest_UpgradeNote","Một lựa chọn cho chặng đường dài hơn.","One choice for a longer journey.",25,.12f,.77f,.88f,.83f,TextAlignmentOptions.Center,Muted);
-            var cards=p.GetComponentsInChildren<UpgradeSkillItem>(true);for(int n=0;n<cards.Length;n++){float x=.105f+n*.27f;Place(cards[n].transform,x,.115f,x+.25f,.755f);var bg=cards[n].GetComponent<Image>()??cards[n].gameObject.AddComponent<Image>();bg.sprite=Art("Card");bg.type=Image.Type.Sliced;bg.color=Color.white;foreach(var text in cards[n].GetComponentsInChildren<TMP_Text>(true))EclipseTypography.Apply(text,text.fontSize>=36f||text.name.Contains("Title"));var buttons=cards[n].GetComponentsInChildren<Button>(true);for(int j=0;j<buttons.Length;j++){Place(buttons[j].transform,.08f,.045f,.92f,.145f);ButtonStyle(buttons[j],n==0&&j==0);}}
+            var cards=p.GetComponentsInChildren<UpgradeSkillItem>(true);for(int n=0;n<cards.Length;n++){float x=.105f+n*.27f;Place(cards[n].transform,x,.115f,x+.25f,.755f);var bg=cards[n].GetComponent<Image>()??cards[n].gameObject.AddComponent<Image>();bg.sprite=Art("Card");bg.type=Image.Type.Sliced;bg.color=Color.white;foreach(var text in cards[n].GetComponentsInChildren<TMP_Text>(true))EclipseTypography.Apply(text,text.fontSize>=36f||text.name.Contains("Title"));var buttons=cards[n].GetComponentsInChildren<Button>(true);for(int j=0;j<buttons.Length;j++){Place(buttons[j].transform,.08f,.045f,.92f,.145f);ButtonStyle(buttons[j]);buttons[j].transition=Selectable.Transition.ColorTint;}}
         }
         public static void Pause(Transform p)
         {
@@ -569,7 +570,7 @@ namespace DATN.UI
             }
             var t=transform.Find("Forest_PlayerName").GetComponent<TMP_Text>();t.GetComponent<ForestText>().enabled=false;
             string level=ForestUI.Tr("Cấp ","Level ")+_round.PlayerStat.GetValue("Level");t.text=_round.GlobalConfig.GlobalPlayer.name.Replace("(Clone)","")+" · "+level;
-            var levelText=transform.Find("Level/Text (TMP)")?.GetComponent<TMP_Text>();if(levelText!=null)levelText.text=level;
+            // LevelUI owns the EXP readout; survivor level remains beside the name.
         }
     }
 }

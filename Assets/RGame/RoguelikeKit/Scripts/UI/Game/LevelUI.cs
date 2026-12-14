@@ -20,6 +20,13 @@ namespace RGame.RoguelikeKit
         private void Start()
         {
             _updateLevelUI.RegisterListener(UpdateUI);
+            UpdateUI();
+        }
+
+        private int shownExp=-1,shownLevel=-1;
+        private void LateUpdate()
+        {
+            if(_stat!=null && (_stat.GetValue("Exp")!=shownExp || _stat.GetValue("Level")!=shownLevel))UpdateUI();
         }
 
         private void OnDestroy()
@@ -32,12 +39,13 @@ namespace RGame.RoguelikeKit
             int currentLevel = _stat.GetValue("Level");
 
             float currentExp = _stat.GetValue("Exp");
-            float requiredExp = expConfig.GetExperienceForLevel(currentLevel);
-            float line = currentExp / requiredExp;
+            float requiredExp = Mathf.Max(1,expConfig.GetExperienceForLevel(currentLevel));
+            float line = Mathf.Clamp01(currentExp / requiredExp);
             
             mLevelBar.fillAmount = line;
 
-            _levelText.text = DATN.UI.ForestUI.Tr("Cấp ", "Level ") + currentLevel;
+            _levelText.text = $"EXP  {Mathf.Max(0,currentExp):0} / {requiredExp:0}  ·  {line*100:0}%";
+            shownExp=(int)currentExp;shownLevel=currentLevel;
         }
     }
 }

@@ -110,6 +110,10 @@ namespace DATN.Trial
             switch (suite)
             {
                 case "lyra-gait":yield return CheckLyraGait();break;
+                case "ordinary-scaling":yield return CheckOrdinaryScaling();break;
+                case "exp-hud":yield return CheckExpHud();break;
+                case "settings-defaults-write":yield return CheckSettingsDefaults(false);break;
+                case "settings-defaults-read":yield return CheckSettingsDefaults(true);break;
                 case "pause-lock-layout":yield return CheckPauseLockLayout();break;
                 case "expansion-campaign":yield return CheckExpansionCampaign();break;
                 case "expansion-endless":yield return CheckExpansionEndless();break;
@@ -871,6 +875,21 @@ namespace DATN.Trial
                     $"Skill card has usable dimensions: {cardRect.rect.width:F0}x{cardRect.rect.height:F0}");
             }
             var heading = panelRect.Find("Forest_UpgradeTitle") as RectTransform;
+            var choiceButtons=panelRect.GetComponentsInChildren<UpgradeSkillItem>()
+                .Select(card=>card.GetComponentInChildren<Button>()).ToArray();
+            Require(choiceButtons.Length==3,"Three upgrade choices remain available");
+            foreach(var choice in choiceButtons)
+            {
+                Require(choice.GetComponent<Image>().sprite==DATN.UI.ForestUI.Art("Button"),"Every upgrade choice uses the same neutral base instead of hardcoded first-card emphasis");
+                Require(choice.transition==Selectable.Transition.ColorTint&&CanClick(choice),"Every choice is reachable and has interactive hover/focus feedback");
+                var pointer=PointerAt(choice);
+                ExecuteEvents.Execute(choice.gameObject,pointer,ExecuteEvents.pointerEnterHandler);
+                yield return new WaitForSecondsRealtime(.2f);
+                Require(choice.targetGraphic.canvasRenderer.GetColor()!=choice.colors.normalColor,"Hovered choice changes its rendered tint");
+                ExecuteEvents.Execute(choice.gameObject,pointer,ExecuteEvents.pointerExitHandler);
+                yield return new WaitForSecondsRealtime(.2f);
+            }
+            yield return CaptureFrame("upgrade-choices-neutral");
             Require(heading != null && heading.rect.width >= panelRect.rect.width * 0.65f,
                 "Upgrade heading keeps a wide horizontal text area");
             if (Environment.GetCommandLineArgs().Contains("-datn-review-cards"))
