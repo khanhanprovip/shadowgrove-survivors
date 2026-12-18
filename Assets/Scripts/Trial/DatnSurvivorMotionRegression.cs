@@ -38,7 +38,10 @@ namespace DATN.Trial
                     renderer.sprite=frame;
                     Require(probe.VisiblePixels(renderer)>200,"New motion sprite has real rendered pixels: "+frame.name);
                 }
-                anim.enabled=true;Time.timeScale=1;
+                // Slow only the visual sampling fixture: 0.12s dashes have 30ms poses,
+                // shorter than some GPU readback/PNG stalls. Mechanics are covered at
+                // normal timeScale by expansion-dash; never relax the pose requirement.
+                anim.enabled=true;Time.timeScale=.35f;
                 var seen=new HashSet<string>();float initialY=player.transform.position.y;Vector3 start=player.transform.position;
                 InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.D,Key.Space));yield return null;
                 InputSystem.QueueStateEvent(_keyboard,new KeyboardState());
@@ -53,8 +56,12 @@ namespace DATN.Trial
                     Time.timeScale=0;anim.enabled=false;anim.MyAnimator.speed=0;
                     Require(probe.VisiblePixels(renderer)>200&&AnimationPoseVisible(renderer,probe),"Live dash is visibly rendered: "+sprite.name);
                     yield return CaptureFrame("motion-"+hero+"-"+sprite.name);
-                    anim.MyAnimator.speed=1;anim.enabled=true;Time.timeScale=1;
+                    // PNG encoding can consume longer than a short dash pose. Flush that frame
+                    // while still paused, so screenshot overhead is not charged to gameplay.
+                    yield return null;
+                    anim.MyAnimator.speed=1;anim.enabled=true;Time.timeScale=.35f;
                 }
+                Time.timeScale=1;
                 Require(started&&seen.Count>=3,"Real SPACE dash advances at least three authored poses: "+hero);
                 Require(Mathf.Abs(player.transform.position.y-initialY)<.08f,"Visual hop/flight does not move the ground collider vertically: "+hero);
                 float dx=player.transform.position.x-start.x;

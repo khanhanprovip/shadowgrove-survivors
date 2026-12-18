@@ -504,6 +504,9 @@ namespace DATN.Trial
             yield return CaptureFrame("victory");
             yield return null;
             Click(ButtonIn(GameObject.Find("GameWin").transform, "RestartBtn"));
+            yield return Wait(()=>DATN.UI.ConfirmationDialog.IsOpen,"Result Restart asks for confirmation");
+            yield return null;
+            Click(ButtonIn(GameObject.Find("ConfirmationDialog").transform,"ConfirmButton"));
             yield return Wait(() =>
             {
                 _round = FindFirstObjectByType<TrialController>();

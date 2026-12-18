@@ -36,6 +36,7 @@ namespace DATN.Trial
             {
                 yield return CheckMouseInput();
                 yield return CheckCampaignVictoryMainMenu();
+                yield return CheckCampaignVictoryMainMenu(true);
                 yield return CheckDefeatRestarts();
                 yield return CheckBossRushDefeatExit();
             }
@@ -105,27 +106,26 @@ namespace DATN.Trial
                 "Character Back returns to the main menu");
         }
 
-        private IEnumerator CheckCampaignVictoryMainMenu()
+        private IEnumerator CheckCampaignVictoryMainMenu(bool restart = false)
         {
             var wallet = Resources.FindObjectsOfTypeAll<AttributeSO>().Single(asset => asset.name == "AttributeSO");
             int walletBefore = wallet.GoldCount;
 
             yield return EnterRound(2, "Kael");
-            _round.PlayerStat.ModifyValue("HP", 100000, true);
-            _round.PlayerStat.ModifyValue("HP", 100000);
-            _round.GlobalConfig.GlobalPlayer.GetComponent<StarterWeaponProfile>().Range = 0f;
+            ExpansionBot();
 
             var director = FindFirstObjectByType<EndlessBossDirector>();
             Require(director != null && director.HasSurvivalBoss,
                 "Campaign victory fixture is a configured final-boss stage");
-            _round.Pause();
-            typeof(SurvivalMode).GetField("_remaining", Private).SetValue(_round.RunMode, .02d);
-            JumpClock(_selection.SelectLevelSO.GameMode.Duration - .02f);
-            _round.Resume();
-            yield return Wait(() => director.ActiveBoss != null && !director.ActiveBoss.Entering,
-                "QA clock advance reaches the real campaign boss outcome");
-
-            yield return FinishFiniteBoss(director, "Result navigation campaign boss");
+            // Campaign results require all three real boss deaths. Inject only the
+            // ordinary-survival milestones; the old match-clock-only shortcut is obsolete.
+            for(int encounter=1;encounter<=3;encounter++)
+            {
+                ExpansionBot();
+                yield return AdvanceResultCampaignBoss(encounter);
+                yield return FinishFiniteBoss(director,"Result navigation campaign boss "+encounter);
+                Require(director.DefeatedCount==encounter,"Campaign outcome records real boss defeat "+encounter);
+            }
             yield return Wait(() => Visible("GameWin"), "Campaign boss victory result is visible");
             int runGold = _round.GlobalConfig.CurrentGetGold;
             CheckResultGold(runGold);
@@ -134,6 +134,22 @@ namespace DATN.Trial
             Require(runGold >= 500, $"Campaign boss earns round gold ({runGold})");
             Require(wallet.GoldCount == expectedWallet && _round.GlobalConfig.UnbankedGold == 0,
                 "Victory result banks the campaign run earnings once");
+
+            if(restart)
+            {
+                var wonPlayer=_round.GlobalConfig.GlobalPlayer;
+                yield return MouseClick(ButtonIn(GameObject.Find("GameWin").transform,"RestartBtn"),"Mouse requests victory Restart");
+                yield return ConfirmResultRestart("GameWin");
+                yield return Wait(()=>
+                {
+                    _round=FindFirstObjectByType<TrialController>();
+                    return _round!=null&&_round.GlobalConfig.GlobalPlayer!=null&&_round.GlobalConfig.GlobalPlayer!=wonPlayer;
+                },"Confirmed victory Restart creates a fresh survivor");
+                Require(!_round.IsEnded&&!Visible("GameWin")&&_round.MatchSeconds<1f&&_round.GlobalConfig.CurrentGetKill==0&&
+                    wallet.GoldCount==expectedWallet,"Victory Restart clears the attempt without duplicate gold");
+                _round.ExitToMainMenu();yield return WaitForMenu();
+                yield break;
+            }
 
             var exit = ButtonIn(GameObject.Find("GameWin").transform, "ExitBtn");
             yield return MouseClick(exit, "Mouse exits from the victory result");
@@ -154,10 +170,7 @@ namespace DATN.Trial
                     _round.GlobalConfig.GlobalPlayer.GetComponent<StarterWeaponProfile>().Range=0;
                     _round.PlayerStat.ModifyValue("HP",100000,true);
                     _round.PlayerStat.ModifyValue("HP",100000);
-                    _round.Pause();
-                    typeof(SurvivalMode).GetField("_remaining",Private).SetValue(_round.RunMode,.02d);
-                    JumpClock(_selection.SelectLevelSO.GameMode.Duration-.02f);
-                    _round.Resume();
+                    yield return AdvanceResultCampaignBoss(1);
                     var director=FindFirstObjectByType<EndlessBossDirector>();
                     yield return Wait(()=>director.ActiveBoss!=null&&!director.ActiveBoss.Entering,"Campaign boss is active before the defeat probe");
                 }
@@ -172,6 +185,7 @@ namespace DATN.Trial
                 Require(!Visible("GameWin")&&_round.PlayerStat.GetValue("HP")==0,Levels[stageIndex]+" shows defeat without a victory overlay");
                 yield return CaptureFrame("defeat-restart-"+Levels[stageIndex]);
                 yield return MouseClick(ButtonIn(GameObject.Find("GameOver").transform,"RestartBtn"),"Mouse restarts defeat in "+Levels[stageIndex]);
+                yield return ConfirmResultRestart("GameOver");
                 yield return Wait(()=>
                 {
                     _round=FindFirstObjectByType<TrialController>();
@@ -211,6 +225,7 @@ namespace DATN.Trial
 
             var defeatedPlayer=global.GlobalPlayer;
             yield return MouseClick(ButtonIn(GameObject.Find("GameOver").transform,"RestartBtn"),"Mouse restarts Boss Rush after defeat");
+            yield return ConfirmResultRestart("GameOver");
             yield return Wait(()=>
             {
                 _round=FindFirstObjectByType<TrialController>();
@@ -243,6 +258,43 @@ namespace DATN.Trial
                 "Boss Rush defeat Exit button tears down the run and returns to the menu");
             Require(wallet.GoldCount == expectedWallet,
                 "Boss Rush defeat Exit action does not bank the same run earnings a second time");
+        }
+
+        private IEnumerator ConfirmResultRestart(string resultPanel)
+        {
+            var oldPlayer=_round.GlobalConfig.GlobalPlayer;
+            yield return Wait(()=>DATN.UI.ConfirmationDialog.IsOpen,"Result Restart opens a confirmation");
+            yield return MouseClick(ButtonIn(GameObject.Find("ConfirmationDialog").transform,"CancelButton"),"Mouse cancels result Restart");
+            Require(!DATN.UI.ConfirmationDialog.IsOpen&&Visible(resultPanel)&&_round.GlobalConfig.GlobalPlayer==oldPlayer,
+                "Cancelling Restart preserves the existing result and player");
+            yield return MouseClick(ButtonIn(GameObject.Find(resultPanel).transform,"RestartBtn"),"Mouse reopens result Restart");
+            yield return Wait(()=>DATN.UI.ConfirmationDialog.IsOpen,"Result Restart confirmation reopens");
+            yield return CaptureFrame("restart-confirmation-"+resultPanel+"-"+Time.frameCount);
+            yield return MouseClick(ButtonIn(GameObject.Find("ConfirmationDialog").transform,"ConfirmButton"),"Mouse confirms result Restart");
+        }
+
+        private IEnumerator AdvanceResultCampaignBoss(int encounter)
+        {
+            yield return WaitForSceneReveal();
+            // The final reward card can still be visible after PendingChoices becomes
+            // zero. Finish that real choice before asking the round to pause.
+            var levels=FindFirstObjectByType<LevelManager>();
+            float choiceDeadline=Time.realtimeSinceStartup+15;
+            while((levels.PendingChoices>0||levels.HasOpenChoice)&&!_round.IsEnded&&Time.realtimeSinceStartup<choiceDeadline)
+            {
+                if(Time.timeScale<=0)PickUpgradeOrTreasure();
+                yield return null;
+            }
+            Require(levels.PendingChoices==0&&!levels.HasOpenChoice,"Campaign result fixture resolves every boss reward card before the next milestone");
+            _round.Pause();
+            Require(_round.IsPaused,"Campaign result fixture pauses before milestone injection");
+            _round.RestoreSurvivalClock(encounter*CampaignRules.BossInterval-.02f);
+            _round.Resume();
+            var director=FindFirstObjectByType<EndlessBossDirector>();
+            yield return Wait(()=>director.ActiveBoss!=null&&!director.ActiveBoss.Entering,
+                "Ordinary-survival clock starts campaign boss "+encounter);
+            Require(Mathf.Abs(_round.SurvivalSeconds-encounter*CampaignRules.BossInterval)<.025f,
+                "Campaign result fixture freezes the real survival clock at milestone "+encounter);
         }
 
         private IEnumerator MouseClick(Button button, string step)

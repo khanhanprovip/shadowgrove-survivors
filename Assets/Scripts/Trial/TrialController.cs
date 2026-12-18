@@ -243,6 +243,15 @@ namespace DATN.Trial
 
         // ---- Restart / thoat ----
 
+        private void RequestRestart()
+        {
+            DATN.UI.ConfirmationDialog.Show(transform,
+                "CHƠI LẠI TRẬN?", "RESTART RUN?",
+                "Trận hiện tại sẽ bắt đầu lại từ đầu. Bạn có chắc muốn chơi lại?",
+                "The current run will start over from the beginning. Do you want to restart?",
+                Restart, "CHƠI LẠI", "RESTART");
+        }
+
         private void ClearDashArtifacts()
         {
             foreach(var arrow in FindObjectsByType<DashCounterArrow>(FindObjectsSortMode.None))Destroy(arrow.gameObject);
@@ -362,7 +371,7 @@ namespace DATN.Trial
             RefreshPauseTexts();
 
             mPauseResumeButton.onClick.AddListener(Resume);
-            mPauseRestartButton.onClick.AddListener(Restart);
+            mPauseRestartButton.onClick.AddListener(RequestRestart);
             mPauseExitButton.onClick.AddListener(() => DATN.UI.ConfirmationDialog.Show(transform,
                 "RỜI TRẬN HIỆN TẠI?", "LEAVE CURRENT RUN?",
                 "Tiến độ trận chưa lưu sẽ bị mất. Bạn muốn về menu chính?",
@@ -550,7 +559,7 @@ namespace DATN.Trial
             if (button != null)
             {
                 button.onClick = new Button.ButtonClickedEvent();
-                button.onClick.AddListener(Restart);
+                button.onClick.AddListener(RequestRestart);
             }
         }
     }

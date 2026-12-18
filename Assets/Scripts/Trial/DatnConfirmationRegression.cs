@@ -26,6 +26,24 @@ namespace DATN.Trial
             bool checkpointExisted = RunCheckpointStore.TryRead(out var checkpointBefore);
             string checkpointJsonBefore = checkpointExisted ? JsonUtility.ToJson(checkpointBefore) : null;
 
+            foreach(string language in new[]{"vi","en"})
+            {
+                yield return SelectLanguage(language);
+                yield return OpenConfirmation("ChoiLaiBtn", "Restart confirmation opens before changing the run");
+                var restartDialog=GameObject.Find("ConfirmationDialog");
+                Require(HasText(restartDialog.transform,language=="vi"?"CHƠI LẠI TRẬN?":"RESTART RUN?")&&
+                        HasText(restartDialog.transform,language=="vi"?"HỦY":"CANCEL"),
+                    "Restart confirmation is localized: "+language);
+                Require(!CanClick(GameObject.Find("ChoiLaiBtn").GetComponent<Button>()),"Restart dialog blocks repeated clicks behind the modal");
+                yield return CaptureFrame("confirmation-restart-"+language);
+                yield return CancelConfirmation();
+                CheckCancelledRun("Restart cancel "+language,clockBefore,statsBefore,checkpointExisted,checkpointJsonBefore);
+            }
+            yield return OpenConfirmation("ChoiLaiBtn", "Restart dialog supports Escape cancellation");
+            yield return PressEscape();
+            yield return Wait(()=>!ConfirmationDialog.IsOpen&&GameObject.Find("ConfirmationDialog")==null,"Escape cancels Restart");
+            CheckCancelledRun("Restart Escape cancel",clockBefore,statsBefore,checkpointExisted,checkpointJsonBefore);
+
             yield return SelectLanguage("vi");
             yield return OpenConfirmation("SaveRunBtn", "Save confirmation opens for pointer input");
             var dialog = GameObject.Find("ConfirmationDialog");
@@ -80,6 +98,22 @@ namespace DATN.Trial
             Require(RunCheckpointStore.TryRead(out var saved), "Confirmed checkpoint can be read from the menu");
             Require(saved.hero == "Rowan" && saved.stage == "TrialLevel" && saved.clock >= clockBefore,
                 "Confirmed checkpoint contains the paused survivor, stage and run clock");
+
+            yield return EnterRound(0,"Lyra");
+            var previousPlayer=_round.GlobalConfig.GlobalPlayer;
+            _round.Pause();yield return null;
+            yield return OpenConfirmation("ChoiLaiBtn","Pause Restart awaits explicit confirmation");
+            Require(_round.GlobalConfig.GlobalPlayer==previousPlayer&&_round.IsPaused,"Opening Restart does not replace the player");
+            Click(ButtonIn(GameObject.Find("ConfirmationDialog").transform,"ConfirmButton"));
+            yield return Wait(()=>
+            {
+                _round=FindFirstObjectByType<TrialController>();
+                return _round!=null&&_round.GlobalConfig.GlobalPlayer!=null&&_round.GlobalConfig.GlobalPlayer!=previousPlayer;
+            },"Confirmed pause Restart creates a fresh player");
+            Require(!_round.IsEnded&&!_round.IsPaused&&_round.PlayerStat.GetValue("Level")==1&&
+                _round.PlayerStat.GetValue("Exp")==0&&_round.GlobalConfig.CurrentGetKill==0&&_round.MatchSeconds<1f,
+                "Confirmed pause Restart clears the attempt and resumes normal gameplay");
+            _round.ExitToMainMenu();yield return WaitForMenu();
         }
 
         private IEnumerator OpenConfirmation(string sourceButtonName, string waitMessage)

@@ -9,3 +9,5 @@ Three Dash clips use the existing dash durations. Lyra Idle/Run/Attack use hover
 `MotionOriginal` preserves the pre-change Lyra clips. All old frame PNGs and the unused original Jade clips remain available in the project/Git history. The generated sheet stays here for reproducibility; no runtime asset depends on the generator's external cache path.
 
 Native `survivor-motion` samples all four authored dash sprites through GPU rendering, observes live Space-driven pose changes and verifies ground-collider position and recovery. `lyra-gait` now covers four levitation poses while moving both directions. Paused pose screenshots freeze time while PNGs are written; the separate real-time HUD screenshots verify the dash-charge display.
+
+Follow-up: run `LyraFlightAuthoring.Run` after the base authoring to keep the dedicated moving side-flight poses. See [LyraFlight.md](LyraFlight.md) for the source, final prompt and verification; Idle retains the original hover loop.
