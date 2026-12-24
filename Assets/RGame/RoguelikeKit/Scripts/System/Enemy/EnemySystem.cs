@@ -51,9 +51,11 @@ namespace RGame.RoguelikeKit
             {
                 if (enemy == null) continue;
 
-                float distance = Vector3.Distance(position, enemy.transform.position);
-                if (Mathf.Abs(position.x - enemy.transform.position.x) < x &&
-                    Mathf.Abs(position.y - enemy.transform.position.y) < y)
+                if(enemy is EndlessBossEnemy arriving&&arriving.Entering)continue;
+                var point=enemy.TargetPoint(position);
+                float distance = Vector3.Distance(position, point);
+                if (Mathf.Abs(position.x - point.x) < x &&
+                    Mathf.Abs(position.y - point.y) < y)
                 {
                     enemyDistances.Add((enemy, distance));
                 }

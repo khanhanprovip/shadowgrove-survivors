@@ -122,7 +122,7 @@ namespace RGame.RoguelikeKit
             var targets = system.GetNearestEnemies(transform.position, attackRange, attackRange);
             targets.RemoveAll(enemy => enemy == null || !enemy.gameObject.activeInHierarchy ||
                 enemy.StatRuntime == null || enemy.StatRuntime.GetValue("HP") <= 0 ||
-                ((Vector2)(enemy.transform.position - transform.position)).sqrMagnitude > attackRange * attackRange);
+                ((Vector2)(enemy.TargetPoint(transform.position) - transform.position)).sqrMagnitude > attackRange * attackRange);
             return targets;
         }
 

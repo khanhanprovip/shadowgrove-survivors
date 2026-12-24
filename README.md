@@ -9,8 +9,8 @@
 ## Nội dung hiện có
 
 - Ba nhân vật: Rowan, Lyra và Kael; sprite, portrait và animation Idle/Run/Attack.
-- Mười màn chơi với nền riêng; ba chế độ Survival, KillTarget và Endless.
-- Survival thắng sau 90 hoặc 120 giây tùy màn; KillTarget thắng ở 30 kill; Endless tăng độ khó và kết thúc khi người chơi chết.
+- Mười màn chơi với nền riêng: tám màn Survival, một Endless và một Boss Rush.
+- Survival cần sống sót 5 phút rồi hạ boss cuối màn để thắng và mở màn tiếp theo. Endless giữ boss mỗi 5 phút; 20 phút sinh tồn không tính đánh boss mở Boss Rush. Boss Rush chọn 10 nâng cấp đầu trận và đấu boss vô hạn.
 - UI tiếng Việt/Anh: menu, chọn nhân vật/màn, chuẩn bị trận, HUD, kỹ năng, cài đặt, tạm dừng và kết quả.
 - Bộ hình quái/boss, icon và VFX theo cùng phong cách; nháy đỏ nhẹ khi nhận sát thương.
 - Rương nhận 50 vàng trong trận khi chạm; chống nhận lặp.

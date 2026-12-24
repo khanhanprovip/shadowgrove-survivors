@@ -3,9 +3,9 @@ namespace DATN.Modes
 {
     public static class CampaignRules
     {
-        public const int Revision=1;
-        public const float Duration=900, BossInterval=300, EndlessUnlock=1200;
-        // Each stage keeps its own repeated boss. Entries match forest, ruins, marsh, quarry, ice, village, machinery, cathedral.
+        public const int Revision=2, BossCount=1;
+        public const float Duration=300, BossInterval=300, EndlessUnlock=1200;
+        // One themed final boss after five ordinary-survival minutes.
         public static readonly int[] BossKinds={1,0,1,3,2,4,0,3};
         public static void Apply(GameModeSO config,int index)
         {

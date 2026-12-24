@@ -18,6 +18,7 @@ namespace RGame.RoguelikeKit
         readonly SkillManager skills;
         readonly RunStateFields fields=new();
         readonly Dictionary<string,GameObject> entities=new();
+        bool keepAuthoredActorColliders;
         static readonly string[] MaterialFloats={"_Cutoff","_EdgeWidth","_TimeSpeed","_Alpha"};
         static readonly string[] MaterialColors={"_BlendColor","_ShadowColor","_FlameRedBlend"};
         static readonly HashSet<string> RebuiltBossVfxTextures=new(StringComparer.Ordinal)
@@ -101,7 +102,7 @@ namespace RGame.RoguelikeKit
         public RunCheckpoint Capture()
         {
             if(!round.IsPaused||round.IsEnded||round.PlayerStat.GetValue("HP")<=0)throw new InvalidOperationException("Only a paused active round can be saved");
-            var state=new RunCheckpoint{rulesRevision=DATN.Modes.CampaignRules.Revision,survivalSeconds=round.SurvivalSeconds,skillIconOrder=Object.FindFirstObjectByType<SkillIconPanel>()?.CaptureOrder(),dashState=round.GlobalConfig.GlobalPlayer.GetComponent<SurvivorDash>()?.CaptureCheckpointState(),presentationRevision=RunPresentationMigration.CurrentRevision,worldRevision=DATN.World.StageLayout.Current!=null?DATN.World.StageLayout.CurrentRevision:0,id=Guid.NewGuid().ToString(),savedUtc=DateTime.UtcNow.ToString("O"),hero=round.RunSelection.SelectCharacterSo.CharacterName,stage=round.RunSelection.SelectLevelSO.name,
+            var state=new RunCheckpoint{actorColliderRevision=1,rulesRevision=DATN.Modes.CampaignRules.Revision,survivalSeconds=round.SurvivalSeconds,skillIconOrder=Object.FindFirstObjectByType<SkillIconPanel>()?.CaptureOrder(),dashState=round.GlobalConfig.GlobalPlayer.GetComponent<SurvivorDash>()?.CaptureCheckpointState(),presentationRevision=RunPresentationMigration.CurrentRevision,worldRevision=DATN.World.StageLayout.Current!=null?DATN.World.StageLayout.CurrentRevision:0,id=Guid.NewGuid().ToString(),savedUtc=DateTime.UtcNow.ToString("O"),hero=round.RunSelection.SelectCharacterSo.CharacterName,stage=round.RunSelection.SelectLevelSO.name,
                 clock=round.MatchSeconds,random=JsonUtility.ToJson(UnityEngine.Random.state),stats=Stats(round.PlayerStat)};
             state.dashArrows=Object.FindObjectsByType<DashCounterArrow>(FindObjectsSortMode.None).Select(x=>x.CaptureCheckpointState()).Where(x=>x!=null).ToList();
             state.dashOrbs=Object.FindObjectsByType<DashShadowOrb>(FindObjectsSortMode.None).Select(x=>x.CaptureCheckpointState()).Where(x=>x!=null).ToList();
@@ -155,6 +156,7 @@ namespace RGame.RoguelikeKit
         }
         public IEnumerator Restore(RunCheckpoint state)
         {
+            keepAuthoredActorColliders=state.actorColliderRevision<1;
             state=RunPresentationMigration.Upgrade(state);bool migrated=RunCampaignMigration.Upgrade(state);
             int discarded=state.entities.RemoveAll(e=>e.id.StartsWith("hazard:")&&!e.components.Any(c=>c.type==typeof(BossHazard).FullName&&c.fields!=null&&c.fields.Any(f=>f.name=="shape")));
             RunCheckpointSession.DiscardedLegacyHazards=discarded;
@@ -245,7 +247,13 @@ namespace RGame.RoguelikeKit
                 if(Script(c)&&c is not SurvivorDash)fields.Restore(c,saved.fields);
                 if(c is Behaviour behaviour)behaviour.enabled=saved.enabled;if(c is Renderer renderer)renderer.enabled=saved.enabled;
                 if(c is Rigidbody2D rb){rb.linearVelocity=saved.velocity;rb.angularVelocity=saved.angularVelocity;}
-                if(c is Collider2D collider){collider.enabled=saved.enabled;collider.offset=saved.velocity;if(c is CircleCollider2D circle)circle.radius=saved.angularVelocity;if(c is BoxCollider2D box)box.size=new Vector2(saved.color.r,saved.color.g);}
+                if(c is Collider2D collider)
+                {
+                    collider.enabled=saved.enabled;
+                    bool actor=go.GetComponent<BaseEnemy>()!=null||go.GetComponentInChildren<PlayerHit>(true)!=null;
+                    if(!keepAuthoredActorColliders||!actor)
+                    {collider.offset=saved.velocity;if(c is CircleCollider2D circle)circle.radius=saved.angularVelocity;if(c is BoxCollider2D box)box.size=new Vector2(saved.color.r,saved.color.g);}
+                }
                 if(c is Animator a&&saved.animationHash!=0){a.Play(saved.animationHash,0,saved.animationTime);a.Update(0);}
                 if(c is SpriteRenderer sprite)
                 {

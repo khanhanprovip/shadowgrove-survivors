@@ -33,7 +33,7 @@ namespace RGame.RoguelikeKit
     [Serializable] public sealed class RunCheckpoint
     {
         public int version=1;public int worldRevision;public int presentationRevision;public string id,hero,stage,savedUtc,random;
-        public int rulesRevision;public float survivalSeconds;public string[] skillIconOrder;public SurvivorDashState dashState;
+        public int rulesRevision;public int actorColliderRevision;public float survivalSeconds;public string[] skillIconOrder;public SurvivorDashState dashState;
         public List<DashCounterArrowState> dashArrows=new();public List<DashShadowOrbState> dashOrbs=new();
         public float clock,cameraSize,logicalCameraSize;public Vector3 cameraPosition;
         public List<RunStat> stats=new();public List<RunSkill> skills=new();public List<RunEntity> entities=new();

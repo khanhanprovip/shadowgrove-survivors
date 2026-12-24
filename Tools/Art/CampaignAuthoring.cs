@@ -29,7 +29,7 @@ public static class CampaignAuthoring
             var go=PrefabUtility.LoadPrefabContents(source.path);
             try
             {
-                go.name=BossSummoner.PoolKey(kinds[n]);var marker=go.GetComponent<BossMinion>()??go.AddComponent<BossMinion>();marker.Kind=kinds[n];marker.Owner=null;marker.SpawnHealth=0;marker.SpawnAttack=0;
+                go.name=BossSummoner.PoolKey(kinds[n]);var marker=go.GetComponent<BossMinion>()??go.AddComponent<BossMinion>();marker.Kind=kinds[n];marker.SpawnHealth=0;marker.SpawnAttack=0;
                 var actor=go.GetComponent<BaseEnemy>();var so=new SerializedObject(actor);so.FindProperty("_dropKeys").ClearArray();so.ApplyModifiedPropertiesWithoutUndo();
                 go.transform.localScale*=.85f;PrefabUtility.SaveAsPrefabAsset(go,"Assets/Resources/SGBossMinions/"+go.name+".prefab");
             }
@@ -41,6 +41,6 @@ public static class CampaignAuthoring
             try{if(go.GetComponent<BossSummoner>()==null)go.AddComponent<BossSummoner>();PrefabUtility.SaveAsPrefabAsset(go,path);}
             finally{PrefabUtility.UnloadPrefabContents(go);}
         }
-        AssetDatabase.SaveAssets();AssetDatabase.Refresh();return "PASS: eight 15-minute campaigns, Endless, final Boss Rush, three distinct minion prefabs and summoner components authored";
+        AssetDatabase.SaveAssets();AssetDatabase.Refresh();return "PASS: eight five-minute campaigns, Endless, final Boss Rush, three distinct minion prefabs and summoner components authored";
     }
 }

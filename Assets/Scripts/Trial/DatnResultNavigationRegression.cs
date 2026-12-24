@@ -117,9 +117,9 @@ namespace DATN.Trial
             var director = FindFirstObjectByType<EndlessBossDirector>();
             Require(director != null && director.HasSurvivalBoss,
                 "Campaign victory fixture is a configured final-boss stage");
-            // Campaign results require all three real boss deaths. Inject only the
+            // Campaign results require the final real boss death. Inject only the
             // ordinary-survival milestones; the old match-clock-only shortcut is obsolete.
-            for(int encounter=1;encounter<=3;encounter++)
+            for(int encounter=1;encounter<=CampaignRules.BossCount;encounter++)
             {
                 ExpansionBot();
                 yield return AdvanceResultCampaignBoss(encounter);

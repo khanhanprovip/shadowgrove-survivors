@@ -44,13 +44,13 @@ namespace RGame.RoguelikeKit
             {
                 if (enemies.Count == 0) return;
                 Vector2 origin = _globalConfig.GlobalPlayer.transform.position;
-                Vector2 direction = ((Vector2)enemies[0].transform.position - origin).normalized;
+                Vector2 direction = ((Vector2)enemies[0].TargetPoint(origin) - origin).normalized;
                 float halfAngle = Mathf.Clamp(55f + (_stat.GetValue("Area") + skillData.Area - 100) * .2f, 55f, 85f);
                 DATN.World.ThornSlashEffect.Show(profile, direction);
                 int hitCount = 0;
                 foreach (var enemy in enemies)
                 {
-                    if (Vector2.Angle(direction, (Vector2)enemy.transform.position - origin) > halfAngle) continue;
+                    if (Vector2.Angle(direction, (Vector2)enemy.TargetPoint(origin) - origin) > halfAngle) continue;
                     enemy.MyHit.Hit(damage);
                     if (++hitCount >= 2 + amount) break;
                 }
@@ -69,7 +69,7 @@ namespace RGame.RoguelikeKit
 
                 skill.transform.localScale = skill.transform.localScale * (_stat.GetValue("Area") + skillData.Area) * 0.01f;                skill.transform.position = _globalConfig.GlobalPlayer.transform.position;
                 skill.OnDeath += HandleSkillDeath;
-                skill.Init(velocity,damage,enemies[i].transform.position);
+                skill.Init(velocity,damage,enemies[i].AimPoint);
                 if (profile != null) skill.ConfigureStarter(profile, range);
             }
         }

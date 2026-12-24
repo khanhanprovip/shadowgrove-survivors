@@ -67,7 +67,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.11999999}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -77,7 +77,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.8}
+  m_Size: {x: 0.9348, y: 0.896}
   m_EdgeRadius: 0
 --- !u!114 &9075060193787188570
 MonoBehaviour:
@@ -159,7 +159,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.007385507, y: 0.030465186}
+  m_Offset: {x: 0, y: -0.11999999}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -169,7 +169,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.58522904, y: 0.53906965}
+  m_Size: {x: 0.9348, y: 0.896}
   m_EdgeRadius: 0
 --- !u!114 &2381720871604883402
 MonoBehaviour:
@@ -347,7 +347,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.022156477, y: 0.05631444}
+  m_Offset: {x: 0, y: -0.53999996}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -357,7 +357,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.69350207, y: 0.599337}
+  m_Size: {x: 0.6765, y: 0.28}
   m_EdgeRadius: 0
 --- !u!114 &1433025439630618054
 MonoBehaviour:
@@ -414,7 +414,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 260e35dae93b6b74293dee31fb3634e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RGame.RoguelikeKit.BossMinion
-  Owner: {fileID: 0}
   Kind: 1
   SpawnHealth: 0
   SpawnAttack: 0

@@ -59,10 +59,10 @@ namespace DATN.Trial
             {
                 var mode=configurations.Single(x=>x.name==Levels[i]).GameMode;
                 Require(mode.ModeId==(i<8?GameModeId.Survival:i==8?GameModeId.Endless:GameModeId.BossRush),"Stage mode migration: "+Levels[i]);
-                if(i<8)Require(mode.CampaignProgression&&mode.Duration==900&&mode.FinalBossKind==CampaignRules.BossKinds[i],"Campaign stage has 15 minutes and its own repeated boss: "+Levels[i]);
+                if(i<8)Require(mode.CampaignProgression&&mode.Duration==300&&mode.FinalBossKind==CampaignRules.BossKinds[i],"Campaign stage has five minutes and its own final boss: "+Levels[i]);
             }
             float deadline=Time.realtimeSinceStartup+350;
-            for(int encounter=0;encounter<3;encounter++)
+            for(int encounter=0;encounter<CampaignRules.BossCount;encounter++)
             {
                 var director=FindFirstObjectByType<EndlessBossDirector>();
                 while(director.ActiveBoss==null&&Time.realtimeSinceStartup<deadline){ExpansionStep();yield return null;}
@@ -74,7 +74,7 @@ namespace DATN.Trial
                 Require(boss.GetComponent<BossBrain>().Kind==CampaignRules.BossKinds[0],"The stage repeats its own boss instead of rotating kinds");
                 float frozen=_round.SurvivalSeconds, match=_round.MatchSeconds;float observe=Time.time+6;
                 while(Time.time<observe&&Time.realtimeSinceStartup<deadline){ExpansionStep(8);yield return null;}
-                Require(_round.SurvivalSeconds==frozen&&_round.MatchSeconds>match+5,"Boss combat advances match time while excluding it from the 15-minute requirement");
+                Require(_round.SurvivalSeconds==frozen&&_round.MatchSeconds>match+5,"Boss combat advances match time while excluding it from the five-minute requirement");
                 Require(!CampaignProgress.IsUnlocked(Levels[1]),"A boss milestone alone does not unlock stage two");
                 if(encounter==0)
                 {
@@ -99,8 +99,8 @@ namespace DATN.Trial
                 }
                 yield return CaptureFrame("campaign-boss-"+encounter);yield return KillExpansionBoss();
             }
-            yield return Wait(()=>Visible("GameWin"),"Third boss victory completes the 15-minute stage");
-            Require(_round.SurvivalSeconds==900&&CampaignProgress.HighestUnlocked==1,"Only a completed 15-minute campaign unlocks the next stage");
+            yield return Wait(()=>Visible("GameWin"),"Final boss victory completes the five-minute stage");
+            Require(_round.SurvivalSeconds==300&&CampaignProgress.HighestUnlocked==1,"Only a completed five-minute campaign unlocks the next stage");
             CampaignProgress.Reload();Require(CampaignProgress.HighestUnlocked==1,"Unlock progress is durable on disk");
             yield return CaptureFrame("campaign-victory-unlock");
         }
@@ -202,12 +202,34 @@ namespace DATN.Trial
                 var resume=GameObject.Find("ButtonContinueRun").GetComponent<Button>();yield return Wait(()=>CanClick(resume),"Legacy fixture is resumable through the real menu");Click(resume);
                 yield return Wait(()=>{_round=FindFirstObjectByType<TrialController>();return _round!=null&&_round.IsPaused&&!RunCheckpointSession.HasPending;},"Legacy checkpoint resumes into pause with the new rules");
                 Require(RunCheckpointSession.LastError==null,"Legacy migration preserves the functional world: "+RunCheckpointSession.LastError);
-                Require(_round.IsCampaign&&_round.RunMode is SurvivalMode&&_round.RunModeConfig.Duration==900,"Old short Survival/KillTarget converts to a fifteen-minute campaign");
+                Require(_round.IsCampaign&&_round.RunMode is SurvivalMode&&_round.RunModeConfig.Duration==300,"Old short Survival/KillTarget converts to a five-minute campaign");
                 Require(Mathf.Abs(_round.SurvivalSeconds-old.clock)<.01f&&_round.PlayerStat.GetValue("HP")==71,"Migration preserves elapsed ordinary time and the saved player HP");
-                Require(FindFirstObjectByType<EndlessBossDirector>().IsCampaign,"Migrated director uses three repeated campaign bosses");
+                Require(FindFirstObjectByType<EndlessBossDirector>().IsCampaign,"Migrated director uses one final campaign boss");
                 yield return WaitForSceneReveal();yield return CaptureFrame("migrated-legacy-mode-"+index);
                 _round.ExitToMainMenu();yield return WaitForMenu();
             }
+        }
+        IEnumerator CheckFiveMinuteCheckpointMigration()
+        {
+            yield return EnterRound(0,"Lyra");int expectedGold=_round.GlobalConfig.CurrentGetGold;_round.Pause();
+            var old=new RunCheckpointWorld(_round).Capture();old.rulesRevision=1;old.actorColliderRevision=0;old.survivalSeconds=650;old.clock=700;
+            old.systems.Single(x=>x.type==typeof(TrialController).FullName).fields.Single(x=>x.name=="_matchSeconds").value="700";
+            old.mode.Single(x=>x.name=="_remaining").value="250";
+            foreach(var entity in old.entities)foreach(var c in entity.components.Where(c=>c.type==typeof(BoxCollider2D).FullName))
+            {c.velocity=Vector3.zero;c.color=new Color(.3f,.44f,0,0);}
+            Require(RunCheckpointStore.Save(old),"Writes a revision-one fifteen-minute checkpoint with obsolete actor colliders");
+            _round.ExitToMainMenu();yield return WaitForMenu();
+            var resume=GameObject.Find("ButtonContinueRun").GetComponent<Button>();yield return Wait(()=>CanClick(resume),"Revision-one save has a clickable Continue button");Click(resume);
+            yield return Wait(()=>{_round=FindFirstObjectByType<TrialController>();return _round!=null&&_round.IsPaused&&!RunCheckpointSession.HasPending;},"Revision-one checkpoint restores safely into pause");
+            Require(RunCheckpointSession.LastError==null,"Revision-one migration has no restore errors");
+            Require(_round.SurvivalSeconds==300&&_round.RunModeConfig.Duration==300,"A long old campaign is clamped to the five-minute milestone");
+            var hurt=_round.GlobalConfig.GlobalPlayer.GetComponentInChildren<PlayerHit>().GetComponent<BoxCollider2D>();
+            Require(hurt.size.y>.8f&&hurt.offset.y>.3f,"Loading old actor data retains the corrected authored torso hitbox");
+            Require(_round.GlobalConfig.CurrentGetGold==expectedGold,"Migration does not grant or remove round gold");
+            var endless=new RunCheckpoint{stage=Levels[8],rulesRevision=1,survivalSeconds=1100};
+            Require(RunCampaignMigration.Upgrade(endless)&&endless.survivalSeconds==1100,"Revision-two rules preserve existing Endless unlock-clock progress");
+            _round.Resume();yield return Wait(()=>FindFirstObjectByType<EndlessBossDirector>().ActiveBoss!=null,"A resumed long campaign proceeds to its final boss instead of granting an immediate win");
+            Require(!Visible("GameWin"),"Time alone never completes the migrated campaign before its final boss");
         }
         void ClickExpansionControl(Transform target)
         {

@@ -26,6 +26,10 @@ namespace RGame.RoguelikeKit
         public event Action<BaseEnemy> Returned;
         public CommonStatRuntimeSO StatRuntime => _stat;
         public string Key { get; set; }
+        public Vector3 AimPoint => MyHit!=null&&MyHit.TryGetComponent<Collider2D>(out var hurtbox)&&hurtbox.enabled
+            ? hurtbox.bounds.center : transform.position;
+        public Vector3 TargetPoint(Vector3 from) => this is EndlessBossEnemy&&MyHit!=null&&MyHit.TryGetComponent<Collider2D>(out var hurtbox)&&hurtbox.enabled
+            ? hurtbox.ClosestPoint(from) : transform.position;
 
         private CommonStatRuntimeSO _stat;
         protected Transform _playerTransform;

@@ -1,5 +1,7 @@
 # Shadowgrove Unity harness
 
+Luật cập nhật 24/12/2026: 8 màn thường sinh tồn 5 phút (300 giây), sau đó hạ một boss cuối màn để thắng/mở màn sau. Endless giữ mốc mở Boss Rush ở 20 phút; Boss Rush giữ vòng boss vô hạn. Các mô tả 15 phút/ba boss bên dưới là lịch sử, không còn là tiêu chí hiện hành. `expansion-campaign,expansion-progress-read,expansion-migration,five-minute-migration` xác nhận luật và chuyển save cũ. `actor-hitboxes` kiểm tra pixel thân ở Idle/Run/Attack khi quay hai hướng, overlap physics, đạn trúng thân năm boss và vị trí giữa bản đồ khi bắt đầu lượt boss mới. `run-save-write,run-save-read` kiểm tra không dịch chuyển lại encounter đang được khôi phục.
+
 Giao diện Ấn Nhật Thực: xem [thiết kế và tên màn](../Art/ECLIPSE_THEME.md). Suite `eclipse-ui` kiểm tra font tiếng Việt, 10 tên màn VI/EN, logo và banner của năm boss; `readability` đo tỷ lệ render của ba nhân vật, camera boss, giới hạn đạn nảy và khôi phục camera từ checkpoint mới/cũ. Chạy thêm `ui`, `skills`, `pause-skills`, `ui-interactions` và các suite `run-save-*` để kiểm tra tương tác và lưu trận.
 
 Chạy tại thư mục gốc dự án. Yêu cầu Windows, Python 3.10+, Git và đúng Editor trong `ProjectVersion.txt`. Không cần tài khoản AI/API mới.

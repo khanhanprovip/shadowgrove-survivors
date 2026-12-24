@@ -109,6 +109,8 @@ namespace DATN.Trial
             }
             switch (suite)
             {
+                case "actor-hitboxes":yield return CheckActorHitboxes();break;
+                case "five-minute-migration":yield return CheckFiveMinuteCheckpointMigration();break;
                 case "lyra-gait":yield return CheckLyraGait();break;
                 case "survivor-motion":yield return CheckSurvivorMotion();break;
                 case "ordinary-scaling":yield return CheckOrdinaryScaling();break;
