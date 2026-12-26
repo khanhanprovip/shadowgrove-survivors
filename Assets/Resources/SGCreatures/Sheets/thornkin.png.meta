@@ -1,0 +1,552 @@
+fileFormatVersion: 2
+guid: befdc8ddf7f724c41bc13d20e42abb9f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7461978017385467330
+    second: thornkin_0
+  - first:
+      213: -3998132715157891675
+    second: thornkin_1
+  - first:
+      213: 2014058844279720038
+    second: thornkin_2
+  - first:
+      213: -4553094087444127876
+    second: thornkin_3
+  - first:
+      213: -7751398672302953927
+    second: thornkin_4
+  - first:
+      213: 6545203959925028739
+    second: thornkin_5
+  - first:
+      213: -2614385437611031883
+    second: thornkin_6
+  - first:
+      213: -5554041975834413163
+    second: thornkin_7
+  - first:
+      213: 5791981419217408626
+    second: thornkin_8
+  - first:
+      213: 2567256344688681313
+    second: thornkin_9
+  - first:
+      213: 8567358781476070555
+    second: thornkin_10
+  - first:
+      213: 2923524811466148407
+    second: thornkin_11
+  - first:
+      213: -4705479944387364235
+    second: thornkin_12
+  - first:
+      213: -5318788684726520266
+    second: thornkin_13
+  - first:
+      213: 2730104755399173063
+    second: thornkin_14
+  - first:
+      213: 5941519064752174227
+    second: thornkin_15
+  - first:
+      213: -2591449603667766701
+    second: thornkin_16
+  - first:
+      213: 1659069672759858867
+    second: thornkin_17
+  - first:
+      213: -6776947812265212429
+    second: thornkin_18
+  - first:
+      213: -5367851624982759094
+    second: thornkin_19
+  - first:
+      213: 2653313098570644216
+    second: thornkin_20
+  - first:
+      213: 5284576367004465511
+    second: thornkin_21
+  - first:
+      213: 1339465432410794754
+    second: thornkin_22
+  - first:
+      213: -6498579094081270581
+    second: thornkin_23
+  - first:
+      213: 3696608140051761456
+    second: thornkin_24
+  - first:
+      213: 6568832694917280368
+    second: thornkin_25
+  - first:
+      213: 1908578359366118246
+    second: thornkin_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 170.55556
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: thornkin_10
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 29
+        width: 282
+        height: 306
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.03267974}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9464318b6f55e670800000000000000
+      internalID: 8567358781476070555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_11
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 27
+        width: 251
+        height: 311
+      alignment: 9
+      pivot: {x: 0.52988046, y: 0.025723472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a0b779352729820800000000000000
+      internalID: 2923524811466148407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_00
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 748
+        width: 258
+        height: 324
+      alignment: 9
+      pivot: {x: 0.49224806, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30589e02121a3714d8a87eb6d57c2fe4
+      internalID: -1383564358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_01
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 751
+        width: 253
+        height: 323
+      alignment: 9
+      pivot: {x: 0.5059289, y: 0.024767801}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a68a70cf2e6942c4780e666303d7f4b1
+      internalID: 988381163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_02
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 756
+        width: 260
+        height: 317
+      alignment: 9
+      pivot: {x: 0.51153845, y: 0.025236594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f8a1d890be516d41a7f3cd78c5978dd
+      internalID: 56338744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_03
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 752
+        width: 257
+        height: 312
+      alignment: 9
+      pivot: {x: 0.49027237, y: 0.028846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d22d34f3a525b5a419a2c23049195bdc
+      internalID: 982379962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_04
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 391
+        width: 218
+        height: 311
+      alignment: 9
+      pivot: {x: 0.47247708, y: 0.025723472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec2c5bbd6229ba14bb0ca69864b94739
+      internalID: -831700119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_05
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 397
+        width: 235
+        height: 302
+      alignment: 9
+      pivot: {x: 0.506383, y: 0.029801324}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3563d0d4b0b98a42a0c2e577aee6ac6
+      internalID: 1300620104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_06
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 386
+        width: 277
+        height: 316
+      alignment: 9
+      pivot: {x: 0.5234657, y: 0.028481012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd4499c8f147ac9488dce54cacdd088e
+      internalID: 1187191652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_07
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 390
+        width: 314
+        height: 311
+      alignment: 9
+      pivot: {x: 0.51592356, y: 0.028938906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb91c81d83452184eb4db49ec8764c2f
+      internalID: -1638630163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_08
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 25
+        width: 308
+        height: 309
+      alignment: 9
+      pivot: {x: 0.49025974, y: 0.029126214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d14430e474f25247b5427af8079f888
+      internalID: 1361353686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thornkin_09
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 25
+        width: 343
+        height: 309
+      alignment: 9
+      pivot: {x: 0.46355686, y: 0.029126214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71f36ceb368df2448a7bb6db271166e6
+      internalID: -1572801294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0f3334c235e87db4591cb1da5aa66f24
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      thornkin_00: -1383564358
+      thornkin_01: 988381163
+      thornkin_02: 56338744
+      thornkin_03: 982379962
+      thornkin_04: -831700119
+      thornkin_05: 1300620104
+      thornkin_06: 1187191652
+      thornkin_07: -1638630163
+      thornkin_08: 1361353686
+      thornkin_09: -1572801294
+      thornkin_10: 8567358781476070555
+      thornkin_11: 2923524811466148407
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -46,7 +46,14 @@ namespace RGame.RoguelikeKit
 
         public void Hit(int damage)
         {
+            var themed=GetComponentInParent<ThemedEnemyBrain>();
+            HitFrom(damage,themed!=null?themed.PlayerPosition:(Vector2)transform.position);
+        }
+        public void HitFrom(int damage,Vector2 source)
+        {
             if(_isDead||(_boss!=null&&_boss.Entering)) return;
+            var themed=GetComponentInParent<ThemedEnemyBrain>();
+            if(themed!=null)damage=Mathf.RoundToInt(themed.DamageReceived(damage,source));
             
             _selfStat.ModifyValue("HP",damage * -1);
             ShadowgroveAudio.Play(SoundCue.EnemyHit);

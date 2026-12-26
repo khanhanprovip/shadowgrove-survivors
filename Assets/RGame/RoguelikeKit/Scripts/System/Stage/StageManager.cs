@@ -76,6 +76,7 @@ namespace RGame.RoguelikeKit
         private EndlessBossDirector bosses;
         private float runSeconds,spawnTokens=1;
         private int ordinaryStage=1;
+        private int creatureStage=-1;
         public float OrdinarySeconds=>runSeconds;
         private readonly Queue<(SpawnSet set,Vector3 offset)> pendingBursts=new();
         public float CurrentSpawnRate => Mathf.Min(8.5f,SpawnPacing.Rate(runSeconds)*Mathf.Max(1,statRuntime.GetValue("Curse")*.01f));
@@ -126,6 +127,8 @@ namespace RGame.RoguelikeKit
             runSeconds=0;spawnTokens=1;pendingBursts.Clear();
             var round=FindFirstObjectByType<DATN.Trial.TrialController>();
             ordinaryStage=Mathf.Clamp(System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,round?.RunSelection?.SelectLevelSO?.name)+1,1,8);
+            creatureStage=System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,round?.RunSelection?.SelectLevelSO?.name);
+            ThemedEnemyCatalog.Register(poolRuntime);
             SpawnedThisRun=0;
         }
 
@@ -233,11 +236,13 @@ namespace RGame.RoguelikeKit
             var info = PickRandom(set.Entries);
             if (info == null) return;
 
-            var obj = poolRuntime.Request(info.PoolKey);
+            string chosenKey=ThemedEnemyCatalog.SelectKey(creatureStage,runSeconds,info.PoolKey,Random.value);
+            var obj = poolRuntime.Request(chosenKey);
             if (obj == null) return;
             spawnTokens-=1;
             obj.transform.position = position;
             var enemy = obj.GetComponent<BaseEnemy>();
+            enemy.ConfigureContext(globalConfig,poolRuntime);
             enemy.ConfigureOrdinarySpawn(runSeconds,ordinaryStage);
             enemy.Returned += HandleEnemyReturned;
             enemySystem.AddEnemy(enemy);

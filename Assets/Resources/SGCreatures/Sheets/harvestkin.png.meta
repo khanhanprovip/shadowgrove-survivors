@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 79c09f2c3453e124c8d82adc83e93b00
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -649914743388061178
+    second: harvestkin_0
+  - first:
+      213: -1882676666550999888
+    second: harvestkin_1
+  - first:
+      213: 1012745598222076289
+    second: harvestkin_2
+  - first:
+      213: 4521433220681871113
+    second: harvestkin_3
+  - first:
+      213: 3373627563993889137
+    second: harvestkin_4
+  - first:
+      213: -1635239956388463753
+    second: harvestkin_5
+  - first:
+      213: -848589799543647753
+    second: harvestkin_6
+  - first:
+      213: 8206815449584401105
+    second: harvestkin_7
+  - first:
+      213: 4215633585005214878
+    second: harvestkin_8
+  - first:
+      213: 1594635040265638973
+    second: harvestkin_9
+  - first:
+      213: -775365370754352276
+    second: harvestkin_10
+  - first:
+      213: -4909020761093581887
+    second: harvestkin_11
+  - first:
+      213: -7050164304019934957
+    second: harvestkin_12
+  - first:
+      213: -2273116795182839706
+    second: harvestkin_13
+  - first:
+      213: 2309204211212202107
+    second: harvestkin_14
+  - first:
+      213: -1978864833817057107
+    second: harvestkin_15
+  - first:
+      213: 2276006617079181493
+    second: harvestkin_16
+  - first:
+      213: -2072412679146973637
+    second: harvestkin_17
+  - first:
+      213: 7201465364036611722
+    second: harvestkin_18
+  - first:
+      213: -4515462161904664272
+    second: harvestkin_19
+  - first:
+      213: -8029614220705769078
+    second: harvestkin_20
+  - first:
+      213: 8714656245826682994
+    second: harvestkin_21
+  - first:
+      213: -512074039538087122
+    second: harvestkin_22
+  - first:
+      213: -2531936465675034651
+    second: harvestkin_23
+  - first:
+      213: -7887710111415561605
+    second: harvestkin_24
+  - first:
+      213: -2879645364708334579
+    second: harvestkin_25
+  - first:
+      213: 8806604487001007589
+    second: harvestkin_26
+  - first:
+      213: -7762703126852507368
+    second: harvestkin_27
+  - first:
+      213: -5461500058731421324
+    second: harvestkin_28
+  - first:
+      213: -6685875504752586532
+    second: harvestkin_29
+  - first:
+      213: -5849454221742429547
+    second: harvestkin_30
+  - first:
+      213: -975600820220678230
+    second: harvestkin_31
+  - first:
+      213: -1396839740306240124
+    second: harvestkin_32
+  - first:
+      213: 1389542097730504480
+    second: harvestkin_33
+  - first:
+      213: 6840626866372244245
+    second: harvestkin_34
+  - first:
+      213: -223623812990881639
+    second: harvestkin_35
+  - first:
+      213: 6928564735862123847
+    second: harvestkin_36
+  - first:
+      213: 4894873326097869023
+    second: harvestkin_37
+  - first:
+      213: -2633326113388143397
+    second: harvestkin_38
+  - first:
+      213: -1417807354786170338
+    second: harvestkin_39
+  - first:
+      213: -4945330524312882421
+    second: harvestkin_40
+  - first:
+      213: -8639221405532946638
+    second: harvestkin_41
+  - first:
+      213: 3359985906675607268
+    second: harvestkin_42
+  - first:
+      213: 6467863323307272197
+    second: harvestkin_43
+  - first:
+      213: -6787450071342954123
+    second: harvestkin_44
+  - first:
+      213: -5528155963839768545
+    second: harvestkin_45
+  - first:
+      213: 5724402811990613006
+    second: harvestkin_46
+  - first:
+      213: 1583451108649977908
+    second: harvestkin_47
+  - first:
+      213: -1684265765007495591
+    second: harvestkin_48
+  - first:
+      213: 7011895223774710456
+    second: harvestkin_49
+  - first:
+      213: 5444840063919609216
+    second: harvestkin_50
+  - first:
+      213: 8733504297166201871
+    second: harvestkin_51
+  - first:
+      213: -2032679935317020164
+    second: harvestkin_52
+  - first:
+      213: 5947579090701439496
+    second: harvestkin_53
+  - first:
+      213: 8695480546946108570
+    second: harvestkin_54
+  - first:
+      213: -8122353225964540465
+    second: harvestkin_55
+  - first:
+      213: 4916028836155679800
+    second: harvestkin_56
+  - first:
+      213: -3688308197005963645
+    second: harvestkin_57
+  - first:
+      213: 6498433416454127520
+    second: harvestkin_58
+  - first:
+      213: -5747028620731920888
+    second: harvestkin_59
+  - first:
+      213: 3261305314743651876
+    second: harvestkin_60
+  - first:
+      213: 3821231092613722892
+    second: harvestkin_61
+  - first:
+      213: -34885209346668456
+    second: harvestkin_62
+  - first:
+      213: 106635666592272670
+    second: harvestkin_63
+  - first:
+      213: 4401248766912876678
+    second: harvestkin_64
+  - first:
+      213: 3905127992991244
+    second: harvestkin_65
+  - first:
+      213: -637010607189584922
+    second: harvestkin_66
+  - first:
+      213: 4237043127850484666
+    second: harvestkin_67
+  - first:
+      213: 8932348944664116348
+    second: harvestkin_68
+  - first:
+      213: 8096537355457202425
+    second: harvestkin_69
+  - first:
+      213: -5070674971782021501
+    second: harvestkin_70
+  - first:
+      213: 3090796991553461983
+    second: harvestkin_71
+  - first:
+      213: -5788672430380104631
+    second: harvestkin_72
+  - first:
+      213: -1550749799364745232
+    second: harvestkin_73
+  - first:
+      213: 5448852246724701420
+    second: harvestkin_74
+  - first:
+      213: 2133563575193880635
+    second: harvestkin_75
+  - first:
+      213: 3062850574713457408
+    second: harvestkin_76
+  - first:
+      213: 305494849933068998
+    second: harvestkin_77
+  - first:
+      213: 8126352906236756046
+    second: harvestkin_78
+  - first:
+      213: -3539678519678598516
+    second: harvestkin_79
+  - first:
+      213: -7776977765658458564
+    second: harvestkin_80
+  - first:
+      213: 1600548922242703293
+    second: harvestkin_81
+  - first:
+      213: -1804058602996323113
+    second: harvestkin_82
+  - first:
+      213: -6490462095659855474
+    second: harvestkin_83
+  - first:
+      213: -4453247400373968931
+    second: harvestkin_84
+  - first:
+      213: -590382487911469144
+    second: harvestkin_85
+  - first:
+      213: -2878779002260769869
+    second: harvestkin_86
+  - first:
+      213: -5732649402980068582
+    second: harvestkin_87
+  - first:
+      213: -9022102181272705623
+    second: harvestkin_88
+  - first:
+      213: 7438977127284281131
+    second: harvestkin_89
+  - first:
+      213: 5955443119325863307
+    second: harvestkin_90
+  - first:
+      213: 6562713911075869340
+    second: harvestkin_91
+  - first:
+      213: -3927814406078806619
+    second: harvestkin_92
+  - first:
+      213: -2255317157175754947
+    second: harvestkin_93
+  - first:
+      213: -8269186819689818981
+    second: harvestkin_94
+  - first:
+      213: -4217262751570578681
+    second: harvestkin_95
+  - first:
+      213: 6176136913014543514
+    second: harvestkin_96
+  - first:
+      213: -3334301841230797012
+    second: harvestkin_97
+  - first:
+      213: 3574518017765214406
+    second: harvestkin_98
+  - first:
+      213: 8880916041273602906
+    second: harvestkin_99
+  - first:
+      213: -7169485320548554500
+    second: harvestkin_100
+  - first:
+      213: -654021584776465372
+    second: harvestkin_101
+  - first:
+      213: 7777356003689293815
+    second: harvestkin_102
+  - first:
+      213: 127696029845810852
+    second: harvestkin_103
+  - first:
+      213: -3949394732359217966
+    second: harvestkin_104
+  - first:
+      213: 5095410910134830628
+    second: harvestkin_105
+  - first:
+      213: -7534708240375638720
+    second: harvestkin_106
+  - first:
+      213: 1498603911844737514
+    second: harvestkin_107
+  - first:
+      213: 2711385376156551901
+    second: harvestkin_108
+  - first:
+      213: 600823441646864481
+    second: harvestkin_109
+  - first:
+      213: 1287511408437309654
+    second: harvestkin_110
+  - first:
+      213: 717986680069988795
+    second: harvestkin_111
+  - first:
+      213: 3917692702685817909
+    second: harvestkin_112
+  - first:
+      213: 4911767307151100983
+    second: harvestkin_113
+  - first:
+      213: -8246568213646105692
+    second: harvestkin_114
+  - first:
+      213: 4361781014911056495
+    second: harvestkin_115
+  - first:
+      213: -6726510573207990809
+    second: harvestkin_116
+  - first:
+      213: 1328262826278371987
+    second: harvestkin_117
+  - first:
+      213: 3499905883097358461
+    second: harvestkin_118
+  - first:
+      213: 4592530287106128248
+    second: harvestkin_119
+  - first:
+      213: 9071492327829471664
+    second: harvestkin_120
+  - first:
+      213: -474054764844607579
+    second: harvestkin_121
+  - first:
+      213: 5088827946156399449
+    second: harvestkin_122
+  - first:
+      213: 4924326695836221941
+    second: harvestkin_123
+  - first:
+      213: 6159786038264939911
+    second: harvestkin_124
+  - first:
+      213: -4867726667105274111
+    second: harvestkin_125
+  - first:
+      213: 2808599172472764509
+    second: harvestkin_126
+  - first:
+      213: 1244927997613632996
+    second: harvestkin_127
+  - first:
+      213: -325205269154694382
+    second: harvestkin_128
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: harvestkin_10
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 27
+        width: 292
+        height: 299
+      alignment: 9
+      pivot: {x: 0.51369864, y: 0.026755853}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b3c09ad495d35f0800000000000000
+      internalID: -775365370754352276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_11
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 27
+        width: 295
+        height: 302
+      alignment: 9
+      pivot: {x: 0.5016949, y: 0.026490066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3dffb70a7afdbb0800000000000000
+      internalID: -4909020761093581887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_00
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 751
+        width: 293
+        height: 305
+      alignment: 9
+      pivot: {x: 0.50511944, y: 0.029508196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdb0ae3b693b7b74c973a8486c350ed7
+      internalID: 339533759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_01
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 751
+        width: 286
+        height: 301
+      alignment: 9
+      pivot: {x: 0.493007, y: 0.029900333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0211b19ebb67ad4385ebf72c73bcf09
+      internalID: 246577433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_02
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 751
+        width: 289
+        height: 305
+      alignment: 9
+      pivot: {x: 0.4913495, y: 0.029508196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84b0b88c21b431a4aa8c9d4a6e9ac680
+      internalID: 1114192414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_03
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 751
+        width: 286
+        height: 305
+      alignment: 9
+      pivot: {x: 0.48601398, y: 0.029508196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8673c25953aac01478a9b5372c5ba54b
+      internalID: 1849251588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_04
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 396
+        width: 294
+        height: 297
+      alignment: 9
+      pivot: {x: 0.49659863, y: 0.030303031}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3acfea037c01344a967cd0ae220cd8e
+      internalID: -1846662907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_05
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 392
+        width: 285
+        height: 302
+      alignment: 9
+      pivot: {x: 0.49122807, y: 0.026490066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9f9ee3989655da42ab35fe60ee13240
+      internalID: 1682867310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_06
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 392
+        width: 308
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4642857, y: 0.026143791}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a444668638776e4cbfb749e80b80e6c
+      internalID: 1666566962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_07
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 392
+        width: 299
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5083612, y: 0.025}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cca1fe9637bfba04497a00a113ecfebc
+      internalID: -785321798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_08
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 28
+        width: 321
+        height: 302
+      alignment: 9
+      pivot: {x: 0.48909658, y: 0.03311258}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 134da30449a13af46bd01d434d7942e6
+      internalID: 99362899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harvestkin_09
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 27
+        width: 307
+        height: 299
+      alignment: 9
+      pivot: {x: 0.495114, y: 0.026755853}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 673e76ef209d8d2479ad398b2d079414
+      internalID: 117095885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 02092c7d27ec32b4184171e909813f22
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      harvestkin_00: 339533759
+      harvestkin_01: 246577433
+      harvestkin_02: 1114192414
+      harvestkin_03: 1849251588
+      harvestkin_04: -1846662907
+      harvestkin_05: 1682867310
+      harvestkin_06: 1666566962
+      harvestkin_07: -785321798
+      harvestkin_08: 99362899
+      harvestkin_09: 117095885
+      harvestkin_10: -775365370754352276
+      harvestkin_11: -4909020761093581887
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

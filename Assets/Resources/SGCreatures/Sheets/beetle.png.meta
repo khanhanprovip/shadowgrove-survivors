@@ -1,0 +1,996 @@
+fileFormatVersion: 2
+guid: 0a12a244905f85644bc7447099cdfb8b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -170131892086433782
+    second: beetle_0
+  - first:
+      213: 8955630745802493176
+    second: beetle_1
+  - first:
+      213: -850375253287257138
+    second: beetle_2
+  - first:
+      213: 8189239267110657558
+    second: beetle_3
+  - first:
+      213: 1627736798504065725
+    second: beetle_4
+  - first:
+      213: -8794018903637750445
+    second: beetle_5
+  - first:
+      213: -5789281659545866257
+    second: beetle_6
+  - first:
+      213: -2891273373120762599
+    second: beetle_7
+  - first:
+      213: -3671087696481006439
+    second: beetle_8
+  - first:
+      213: 8157625450252038264
+    second: beetle_9
+  - first:
+      213: -4813953923749070017
+    second: beetle_10
+  - first:
+      213: -472771292244068201
+    second: beetle_11
+  - first:
+      213: 3954742628904056213
+    second: beetle_12
+  - first:
+      213: 381264236918563161
+    second: beetle_13
+  - first:
+      213: 8878598929617939999
+    second: beetle_14
+  - first:
+      213: -5962589487667410489
+    second: beetle_15
+  - first:
+      213: 7702922203148633649
+    second: beetle_16
+  - first:
+      213: -6171533912709592254
+    second: beetle_17
+  - first:
+      213: 2694631781003355474
+    second: beetle_18
+  - first:
+      213: 5592038057222877455
+    second: beetle_19
+  - first:
+      213: 2123400494618689776
+    second: beetle_20
+  - first:
+      213: 5456512286034291710
+    second: beetle_21
+  - first:
+      213: 2655109580875084881
+    second: beetle_22
+  - first:
+      213: -3764598153668201116
+    second: beetle_23
+  - first:
+      213: -250396767862165080
+    second: beetle_24
+  - first:
+      213: 2009735391538511633
+    second: beetle_25
+  - first:
+      213: -7466106559510935751
+    second: beetle_26
+  - first:
+      213: -7660521608732128449
+    second: beetle_27
+  - first:
+      213: -7901422125198018122
+    second: beetle_28
+  - first:
+      213: 6336385351079090460
+    second: beetle_29
+  - first:
+      213: 4348149961022321831
+    second: beetle_30
+  - first:
+      213: 4658045638920087454
+    second: beetle_31
+  - first:
+      213: -3458759916490813977
+    second: beetle_32
+  - first:
+      213: -7364373819597912586
+    second: beetle_33
+  - first:
+      213: -5964959261532314678
+    second: beetle_34
+  - first:
+      213: -1594358129605764260
+    second: beetle_35
+  - first:
+      213: -5144805612691222768
+    second: beetle_36
+  - first:
+      213: 5047604563642589051
+    second: beetle_37
+  - first:
+      213: 5136495324302035225
+    second: beetle_38
+  - first:
+      213: -6285956410262063778
+    second: beetle_39
+  - first:
+      213: 3177366367715468803
+    second: beetle_40
+  - first:
+      213: -4572252184171493643
+    second: beetle_41
+  - first:
+      213: 3561505429038241296
+    second: beetle_42
+  - first:
+      213: 5297215763033234800
+    second: beetle_43
+  - first:
+      213: -7669711566742856663
+    second: beetle_44
+  - first:
+      213: 9146807384310753585
+    second: beetle_45
+  - first:
+      213: 6769646653661581888
+    second: beetle_46
+  - first:
+      213: -3532490019973177846
+    second: beetle_47
+  - first:
+      213: 3643456459043151482
+    second: beetle_48
+  - first:
+      213: -2717850716848206630
+    second: beetle_49
+  - first:
+      213: 6407654803805095907
+    second: beetle_50
+  - first:
+      213: 8365783650328541449
+    second: beetle_51
+  - first:
+      213: 6086352239472812662
+    second: beetle_52
+  - first:
+      213: 1549881802139167591
+    second: beetle_53
+  - first:
+      213: 5966340582106186067
+    second: beetle_54
+  - first:
+      213: 2731143251468443101
+    second: beetle_55
+  - first:
+      213: -6884230323485093678
+    second: beetle_56
+  - first:
+      213: 5521365642599180075
+    second: beetle_57
+  - first:
+      213: 4718868239434022393
+    second: beetle_58
+  - first:
+      213: -640824660296987319
+    second: beetle_59
+  - first:
+      213: 4193004568093877706
+    second: beetle_60
+  - first:
+      213: 1206172388262024897
+    second: beetle_61
+  - first:
+      213: -4401036140430123747
+    second: beetle_62
+  - first:
+      213: -4754166057400325090
+    second: beetle_63
+  - first:
+      213: -5669630064807368097
+    second: beetle_64
+  - first:
+      213: 5227649159925516662
+    second: beetle_65
+  - first:
+      213: 5465451971502562326
+    second: beetle_66
+  - first:
+      213: -5303912981021542745
+    second: beetle_67
+  - first:
+      213: -6797850666432130442
+    second: beetle_68
+  - first:
+      213: -6714182752593617304
+    second: beetle_69
+  - first:
+      213: -1412994932360771788
+    second: beetle_70
+  - first:
+      213: -632184646415510071
+    second: beetle_71
+  - first:
+      213: -5419044672478924372
+    second: beetle_72
+  - first:
+      213: 348263136816407793
+    second: beetle_73
+  - first:
+      213: 7650860224522322159
+    second: beetle_74
+  - first:
+      213: -3668119949457495435
+    second: beetle_75
+  - first:
+      213: 7239025881868803765
+    second: beetle_76
+  - first:
+      213: 7239979296998590159
+    second: beetle_77
+  - first:
+      213: 8707337356317010982
+    second: beetle_78
+  - first:
+      213: 1740910435976800691
+    second: beetle_79
+  - first:
+      213: -2329832394789822899
+    second: beetle_80
+  - first:
+      213: 3931690677523367451
+    second: beetle_81
+  - first:
+      213: 3700154941774194745
+    second: beetle_82
+  - first:
+      213: -1509856753667857706
+    second: beetle_83
+  - first:
+      213: -150619472589615352
+    second: beetle_84
+  - first:
+      213: 3120848421746770903
+    second: beetle_85
+  - first:
+      213: -7996980070424588791
+    second: beetle_86
+  - first:
+      213: 8879773470101447726
+    second: beetle_87
+  - first:
+      213: -8802574166298009675
+    second: beetle_88
+  - first:
+      213: -8937695645704262994
+    second: beetle_89
+  - first:
+      213: 5368558721984052112
+    second: beetle_90
+  - first:
+      213: 5811261644175374660
+    second: beetle_91
+  - first:
+      213: 1410479586606358106
+    second: beetle_92
+  - first:
+      213: 6764635453565491736
+    second: beetle_93
+  - first:
+      213: -3886593847564303006
+    second: beetle_94
+  - first:
+      213: 8310671556023834163
+    second: beetle_95
+  - first:
+      213: -15472020262584389
+    second: beetle_96
+  - first:
+      213: 3326967920024116111
+    second: beetle_97
+  - first:
+      213: -6522399887679324466
+    second: beetle_98
+  - first:
+      213: 171828245689459901
+    second: beetle_99
+  - first:
+      213: 241576439783935087
+    second: beetle_100
+  - first:
+      213: 4853202388807956925
+    second: beetle_101
+  - first:
+      213: 7449299536791374558
+    second: beetle_102
+  - first:
+      213: 8503216546176337256
+    second: beetle_103
+  - first:
+      213: -2738466618738617295
+    second: beetle_104
+  - first:
+      213: 1047119832477129716
+    second: beetle_105
+  - first:
+      213: -7087298464185893549
+    second: beetle_106
+  - first:
+      213: 2127104947903853805
+    second: beetle_107
+  - first:
+      213: -8592913932229867362
+    second: beetle_108
+  - first:
+      213: -4886017577748536486
+    second: beetle_109
+  - first:
+      213: -494435360521319679
+    second: beetle_110
+  - first:
+      213: 890168356701750403
+    second: beetle_111
+  - first:
+      213: 2377239503409227716
+    second: beetle_112
+  - first:
+      213: 4778106029800334881
+    second: beetle_113
+  - first:
+      213: -143462729158078038
+    second: beetle_114
+  - first:
+      213: 8261032250468593341
+    second: beetle_115
+  - first:
+      213: -1013261503511140886
+    second: beetle_116
+  - first:
+      213: -8634588628237049761
+    second: beetle_117
+  - first:
+      213: 617083876608732891
+    second: beetle_118
+  - first:
+      213: 1053831884776953529
+    second: beetle_119
+  - first:
+      213: -3048905662629262336
+    second: beetle_120
+  - first:
+      213: -8260962337121787895
+    second: beetle_121
+  - first:
+      213: -2213676659885320689
+    second: beetle_122
+  - first:
+      213: -5326472487630867634
+    second: beetle_123
+  - first:
+      213: -528705900178287262
+    second: beetle_124
+  - first:
+      213: 4729950000319290155
+    second: beetle_125
+  - first:
+      213: -3926981417806427344
+    second: beetle_126
+  - first:
+      213: 4750322189029582890
+    second: beetle_127
+  - first:
+      213: 2484000612263216296
+    second: beetle_128
+  - first:
+      213: 1406843956730407048
+    second: beetle_129
+  - first:
+      213: -5735000387412661260
+    second: beetle_130
+  - first:
+      213: 8352416206754647128
+    second: beetle_131
+  - first:
+      213: -131787987620995159
+    second: beetle_132
+  - first:
+      213: -4603785538725218990
+    second: beetle_133
+  - first:
+      213: -5224310031541427703
+    second: beetle_134
+  - first:
+      213: -712424003698681677
+    second: beetle_135
+  - first:
+      213: -7035366569022239338
+    second: beetle_136
+  - first:
+      213: -1713844800281184266
+    second: beetle_137
+  - first:
+      213: -5587376207874803362
+    second: beetle_138
+  - first:
+      213: -1225672591990334929
+    second: beetle_139
+  - first:
+      213: -7136967675136488484
+    second: beetle_140
+  - first:
+      213: -8172838478250304201
+    second: beetle_141
+  - first:
+      213: 3673799394527541104
+    second: beetle_142
+  - first:
+      213: 1619501373650283252
+    second: beetle_143
+  - first:
+      213: 2334105054643832872
+    second: beetle_144
+  - first:
+      213: -7140020182196835615
+    second: beetle_145
+  - first:
+      213: 6450386136157367260
+    second: beetle_146
+  - first:
+      213: -6200136125499628109
+    second: beetle_147
+  - first:
+      213: 136552619975812674
+    second: beetle_148
+  - first:
+      213: -9099785650734329610
+    second: beetle_149
+  - first:
+      213: -3058087773054993905
+    second: beetle_150
+  - first:
+      213: 110058497982238618
+    second: beetle_151
+  - first:
+      213: 2366043578272020762
+    second: beetle_152
+  - first:
+      213: -5653565245500823295
+    second: beetle_153
+  - first:
+      213: 6458931881766686710
+    second: beetle_154
+  - first:
+      213: 5176285647775428864
+    second: beetle_155
+  - first:
+      213: 5475848036458856729
+    second: beetle_156
+  - first:
+      213: -4061386118240457658
+    second: beetle_157
+  - first:
+      213: -2899401364748898787
+    second: beetle_158
+  - first:
+      213: -17281358435696502
+    second: beetle_159
+  - first:
+      213: 7853542848114988834
+    second: beetle_160
+  - first:
+      213: -3290257198907537140
+    second: beetle_161
+  - first:
+      213: -1216369916471081157
+    second: beetle_162
+  - first:
+      213: -7689553164705717044
+    second: beetle_163
+  - first:
+      213: 8076567611376218576
+    second: beetle_164
+  - first:
+      213: 2194283919903981900
+    second: beetle_165
+  - first:
+      213: 3800590691127052005
+    second: beetle_166
+  - first:
+      213: 7252523071339257779
+    second: beetle_167
+  - first:
+      213: 6166224339597902787
+    second: beetle_168
+  - first:
+      213: -4534622801846161247
+    second: beetle_169
+  - first:
+      213: -160786621852133672
+    second: beetle_170
+  - first:
+      213: 4382312254115674129
+    second: beetle_171
+  - first:
+      213: 7935972264920159354
+    second: beetle_172
+  - first:
+      213: 220500531150170183
+    second: beetle_173
+  - first:
+      213: -2812629171744929043
+    second: beetle_174
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 231.81818
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: beetle_10
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 52
+        width: 299
+        height: 265
+      alignment: 9
+      pivot: {x: 0.50501674, y: 0.03018868}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bb6d96966613db0800000000000000
+      internalID: -4813953923749070017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_11
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 49
+        width: 305
+        height: 268
+      alignment: 9
+      pivot: {x: 0.49508196, y: 0.03358209}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7983ac9b3016079f0800000000000000
+      internalID: -472771292244068201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_00
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 771
+        width: 302
+        height: 273
+      alignment: 9
+      pivot: {x: 0.49337748, y: 0.032967035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d51927dd2ea0fc40aa2301823c2e292
+      internalID: 1850785805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_01
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 775
+        width: 305
+        height: 269
+      alignment: 9
+      pivot: {x: 0.49508196, y: 0.03345725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7448b8782eb0b4892cc2540066f6b5
+      internalID: -1430126901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_02
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 767
+        width: 308
+        height: 277
+      alignment: 9
+      pivot: {x: 0.4935065, y: 0.028880866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62713d2fb57e262469d7819544709433
+      internalID: -953698241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_03
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 766
+        width: 305
+        height: 276
+      alignment: 9
+      pivot: {x: 0.4885246, y: 0.032608695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 581e55320ba577a4aa1debff40613c02
+      internalID: -452088657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_04
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 401
+        width: 304
+        height: 278
+      alignment: 9
+      pivot: {x: 0.48355263, y: 0.0323741}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07375d3db8ed26543b550a3ff4db3c3d
+      internalID: 893102355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_05
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 412
+        width: 303
+        height: 271
+      alignment: 9
+      pivot: {x: 0.49174917, y: 0.029520296}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83f252311c6f7dd438c2456d0518673b
+      internalID: 159952094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_06
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 412
+        width: 305
+        height: 270
+      alignment: 9
+      pivot: {x: 0.50163937, y: 0.033333335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e79236826d080124c9199e68593fc843
+      internalID: -2086985751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_07
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 411
+        width: 311
+        height: 274
+      alignment: 9
+      pivot: {x: 0.49839228, y: 0.02919708}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dbd8b233d37ca84392e77ca793d7238
+      internalID: -925709083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_08
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 47
+        width: 310
+        height: 276
+      alignment: 9
+      pivot: {x: 0.4967742, y: 0.032608695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f577c27bf4ce16428fe29cd6ed29072
+      internalID: -1837658816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: beetle_09
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 47
+        width: 337
+        height: 276
+      alignment: 9
+      pivot: {x: 0.45697328, y: 0.032608695}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3152e47c3e2fff3478b588a55bc8ac5f
+      internalID: -1227941358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 15b46cc5b6a5ceb44ab4e5e8733584e6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      beetle_00: 1850785805
+      beetle_01: -1430126901
+      beetle_02: -953698241
+      beetle_03: -452088657
+      beetle_04: 893102355
+      beetle_05: 159952094
+      beetle_06: -2086985751
+      beetle_07: -925709083
+      beetle_08: -1837658816
+      beetle_09: -1227941358
+      beetle_10: -4813953923749070017
+      beetle_11: -472771292244068201
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -110,6 +110,10 @@ namespace DATN.Trial
             switch (suite)
             {
                 case "actor-hitboxes":yield return CheckActorHitboxes();break;
+                case "creature-hitboxes":yield return CheckCreatureHitboxes();break;
+                case "creatures":yield return CheckCreatures();break;
+                case "creature-save":yield return CheckCreatureSave();break;
+                case "creature-minions":yield return CheckCreatureMinions();break;
                 case "five-minute-migration":yield return CheckFiveMinuteCheckpointMigration();break;
                 case "lyra-gait":yield return CheckLyraGait();break;
                 case "survivor-motion":yield return CheckSurvivorMotion();break;
@@ -285,10 +289,25 @@ namespace DATN.Trial
 
             Canvas.ForceUpdateCanvases();
             scroll.StopMovement();
-            scroll.verticalNormalizedPosition = 1f - index / (Levels.Length - 1f);
-            Canvas.ForceUpdateCanvases();
             yield return null;
-            yield return Wait(() => CanClick(levels[index].GetComponent<Button>()), "Selected level receives clicks after layout");
+            float selectionDeadline=Time.realtimeSinceStartup+20;
+            // The adaptive three-column grid settles in LateUpdate. A normalized
+            // position assigned before then can be clamped back to the top. Seek
+            // the actual card through the same raycast/wheel route as a player.
+            while(!CanClick(levels[index].GetComponent<Button>())&&Time.realtimeSinceStartup<selectionDeadline)
+            {
+                var wheel=PointerAt(scroll.viewport);var hits=Raycast(wheel);
+                wheel.scrollDelta=new Vector2(0,PointerAt(levels[index].transform).position.y<wheel.position.y?-3:3);
+                if(hits.Count>0)ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,wheel,ExecuteEvents.scrollHandler);
+                yield return null;
+            }
+            if(!CanClick(levels[index].GetComponent<Button>()))
+            {
+                var pointer=PointerAt(levels[index].transform);var hits=Raycast(pointer);
+                Record("INFO",$"Stage {index}: unlocked={CampaignProgress.IsUnlocked(Levels[index])}, interactable={levels[index].GetComponent<Button>().IsInteractable()}, pointer={pointer.position}, scroll={scroll.verticalNormalizedPosition}, content={scroll.content.rect}, viewport={scroll.viewport.rect}, top={(hits.Count>0?hits[0].gameObject.name:"none")}");
+                yield return CaptureFrame("stage-click-failure-"+index);
+            }
+            Require(CanClick(levels[index].GetComponent<Button>()),"Selected level receives clicks after layout");
             Click(levels[index].GetComponent<Button>());
             Require(_selection.SelectCharacterSo.CharacterName == hero && _selection.SelectLevelSO.name == Levels[index],
                 $"Selected {hero} → {Levels[index]}");

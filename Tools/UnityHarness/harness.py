@@ -30,6 +30,8 @@ SUITES += ['settings-defaults-write','settings-defaults-read']
 SUITES += ['ordinary-scaling','exp-hud']
 SUITES += ['survivor-motion']
 SUITES += ['result-navigation', 'actor-hitboxes', 'five-minute-migration']
+SUITES += ['creatures','creature-save','creature-minions']
+SUITES += ['creature-hitboxes']
 SUITES += ['permanent-write', 'permanent-read']
 LEGACY = {'Smoke45': 'playtest_smoke45.txt', 'Flow65': 'playtest_flow65.txt',
           'Full100': 'playtest_full100.txt', 'Lose60': 'playtest_lose60.txt',

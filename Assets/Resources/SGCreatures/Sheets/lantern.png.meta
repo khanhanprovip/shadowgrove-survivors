@@ -1,0 +1,555 @@
+fileFormatVersion: 2
+guid: cec4481435dcf2f4580e2a4446de565b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5342801015690890752
+    second: lantern_0
+  - first:
+      213: -64997208930674933
+    second: lantern_1
+  - first:
+      213: 1239194308295441560
+    second: lantern_2
+  - first:
+      213: -3972903413995463838
+    second: lantern_3
+  - first:
+      213: -3483299845337607127
+    second: lantern_4
+  - first:
+      213: 7840709869138886794
+    second: lantern_5
+  - first:
+      213: -7217379972181227031
+    second: lantern_6
+  - first:
+      213: -2883994969289800573
+    second: lantern_7
+  - first:
+      213: -1684374662526627689
+    second: lantern_8
+  - first:
+      213: 3124257771911522207
+    second: lantern_9
+  - first:
+      213: -5133637160993119697
+    second: lantern_10
+  - first:
+      213: 5201348785175416249
+    second: lantern_11
+  - first:
+      213: 358109368568936539
+    second: lantern_12
+  - first:
+      213: 349706808062646942
+    second: lantern_13
+  - first:
+      213: 7541932587694183345
+    second: lantern_14
+  - first:
+      213: 6614875621661768636
+    second: lantern_15
+  - first:
+      213: -254098754462446659
+    second: lantern_16
+  - first:
+      213: -86069035673262672
+    second: lantern_17
+  - first:
+      213: -6843822106939147213
+    second: lantern_18
+  - first:
+      213: 3075363165896146617
+    second: lantern_19
+  - first:
+      213: 7396826929517362448
+    second: lantern_20
+  - first:
+      213: -6915958607086786711
+    second: lantern_21
+  - first:
+      213: -3533956844310435038
+    second: lantern_22
+  - first:
+      213: 5196730003759283542
+    second: lantern_23
+  - first:
+      213: 2901383585459880206
+    second: lantern_24
+  - first:
+      213: -3574618371264593494
+    second: lantern_25
+  - first:
+      213: 8014835207779829060
+    second: lantern_26
+  - first:
+      213: -4529674520534338172
+    second: lantern_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 178
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lantern_10
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 39
+        width: 278
+        height: 282
+      alignment: 9
+      pivot: {x: 0.46043167, y: 0.031914894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22a2458338a1c8b0800000000000000
+      internalID: -5133637160993119697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_11
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 39
+        width: 248
+        height: 282
+      alignment: 9
+      pivot: {x: 0.49596775, y: 0.031914894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd4a458927ee2840800000000000000
+      internalID: 5201348785175416249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_00
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 763
+        width: 230
+        height: 284
+      alignment: 9
+      pivot: {x: 0.47391304, y: 0.03169014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b34f36dc6079b5d499b33c15dfa719a9
+      internalID: -513372175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_01
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 764
+        width: 239
+        height: 287
+      alignment: 9
+      pivot: {x: 0.46861926, y: 0.027874565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e516841255b4dbe47bea6c0fa1d57432
+      internalID: -2073098150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_02
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 769
+        width: 257
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5019455, y: 0.02877698}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20be72f9afce47e4bbdbab321ff2d2e1
+      internalID: 594301038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_03
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 769
+        width: 267
+        height: 282
+      alignment: 9
+      pivot: {x: 0.49438202, y: 0.028368793}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ceb3c6481adbb945a602a3922d6cb0a
+      internalID: -136824866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_04
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 410
+        width: 281
+        height: 277
+      alignment: 9
+      pivot: {x: 0.50889677, y: 0.032490976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 016e468c59cb99442b5b79370ec02984
+      internalID: 2085228919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_05
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 402
+        width: 268
+        height: 285
+      alignment: 9
+      pivot: {x: 0.47761193, y: 0.031578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b7d32d328ee2bf4eac2cf81d1b3ac9e
+      internalID: 1685316753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_06
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 402
+        width: 265
+        height: 285
+      alignment: 9
+      pivot: {x: 0.48679245, y: 0.031578947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9911cda0e9c2dbb44a645d0a91bd9e42
+      internalID: 2030120294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_07
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 402
+        width: 297
+        height: 292
+      alignment: 9
+      pivot: {x: 0.46801347, y: 0.030821918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52d095eed9ccb5f4b984d2d1da07003d
+      internalID: -946603450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_08
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 40
+        width: 319
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45141065, y: 0.02739726}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce9fc21104748744d94c310e126013af
+      internalID: -567079812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lantern_09
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 39
+        width: 316
+        height: 290
+      alignment: 9
+      pivot: {x: 0.45886075, y: 0.031034483}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a221b00e3177bae40a34f878f8a24268
+      internalID: -1543463242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a5f6610b620ca214ea7782bbd74a0bc2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lantern_00: -513372175
+      lantern_01: -2073098150
+      lantern_02: 594301038
+      lantern_03: -136824866
+      lantern_04: 2085228919
+      lantern_05: 1685316753
+      lantern_06: 2030120294
+      lantern_07: -946603450
+      lantern_08: -567079812
+      lantern_09: -1543463242
+      lantern_10: -5133637160993119697
+      lantern_11: 5201348785175416249
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

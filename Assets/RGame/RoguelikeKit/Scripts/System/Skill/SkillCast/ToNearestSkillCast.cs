@@ -51,7 +51,7 @@ namespace RGame.RoguelikeKit
                 foreach (var enemy in enemies)
                 {
                     if (Vector2.Angle(direction, (Vector2)enemy.TargetPoint(origin) - origin) > halfAngle) continue;
-                    enemy.MyHit.Hit(damage);
+                    enemy.MyHit.HitFrom(damage,origin);
                     if (++hitCount >= 2 + amount) break;
                 }
                 return;

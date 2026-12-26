@@ -1,0 +1,768 @@
+fileFormatVersion: 2
+guid: 6f5b75788ff23d84abe55b803dd0b914
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7282116874285091003
+    second: miner_0
+  - first:
+      213: 4432906840098763257
+    second: miner_1
+  - first:
+      213: 3232368857605186787
+    second: miner_2
+  - first:
+      213: 946004913366213272
+    second: miner_3
+  - first:
+      213: 5957870940682892022
+    second: miner_4
+  - first:
+      213: -2820485696817719496
+    second: miner_5
+  - first:
+      213: -8019746251570231264
+    second: miner_6
+  - first:
+      213: -7399621186481481069
+    second: miner_7
+  - first:
+      213: 8752808380627653123
+    second: miner_8
+  - first:
+      213: 3416580858512578740
+    second: miner_9
+  - first:
+      213: 3818011460765443998
+    second: miner_10
+  - first:
+      213: 3774967269702317986
+    second: miner_11
+  - first:
+      213: -5963124111301239925
+    second: miner_12
+  - first:
+      213: 4497690837097335574
+    second: miner_13
+  - first:
+      213: 7451364577656590248
+    second: miner_14
+  - first:
+      213: 5611505713342391315
+    second: miner_15
+  - first:
+      213: -4636844780682003075
+    second: miner_16
+  - first:
+      213: 6143874532097053730
+    second: miner_17
+  - first:
+      213: -5845634348385466344
+    second: miner_18
+  - first:
+      213: -8064696286584550130
+    second: miner_19
+  - first:
+      213: 4507342350376888303
+    second: miner_20
+  - first:
+      213: -502813415752792716
+    second: miner_21
+  - first:
+      213: 2969744325106852307
+    second: miner_22
+  - first:
+      213: 2673642806308173291
+    second: miner_23
+  - first:
+      213: 2497304944860568483
+    second: miner_24
+  - first:
+      213: 5810168326073264239
+    second: miner_25
+  - first:
+      213: 2272369299073229981
+    second: miner_26
+  - first:
+      213: 1069580484655818717
+    second: miner_27
+  - first:
+      213: -3887961795622493268
+    second: miner_28
+  - first:
+      213: 5135446015600697457
+    second: miner_29
+  - first:
+      213: 8605633038574437212
+    second: miner_30
+  - first:
+      213: -4272013346582332542
+    second: miner_31
+  - first:
+      213: -7528987051402217833
+    second: miner_32
+  - first:
+      213: 3178131915222607416
+    second: miner_33
+  - first:
+      213: -3749789889938732598
+    second: miner_34
+  - first:
+      213: -5179709746795829817
+    second: miner_35
+  - first:
+      213: -2429476222134644924
+    second: miner_36
+  - first:
+      213: -6750997724189657778
+    second: miner_37
+  - first:
+      213: 5670073904460033967
+    second: miner_38
+  - first:
+      213: -2368988707829249519
+    second: miner_39
+  - first:
+      213: -23724486022998525
+    second: miner_40
+  - first:
+      213: -2040339680654160553
+    second: miner_41
+  - first:
+      213: 4281812531974416704
+    second: miner_42
+  - first:
+      213: -6289035984009442877
+    second: miner_43
+  - first:
+      213: 7162493946026770323
+    second: miner_44
+  - first:
+      213: 3014731246206575947
+    second: miner_45
+  - first:
+      213: -4966431439899010711
+    second: miner_46
+  - first:
+      213: 4303746153873750193
+    second: miner_47
+  - first:
+      213: -6634484693500336823
+    second: miner_48
+  - first:
+      213: 358731989705649056
+    second: miner_49
+  - first:
+      213: -6403973139375451200
+    second: miner_50
+  - first:
+      213: 5141688400733098331
+    second: miner_51
+  - first:
+      213: -2381719604245233838
+    second: miner_52
+  - first:
+      213: -5661242923255174384
+    second: miner_53
+  - first:
+      213: 61379996352607225
+    second: miner_54
+  - first:
+      213: 2697617233018362895
+    second: miner_55
+  - first:
+      213: 1470552140557849983
+    second: miner_56
+  - first:
+      213: 3428327717349933324
+    second: miner_57
+  - first:
+      213: 894748147573518539
+    second: miner_58
+  - first:
+      213: -8247242546364106269
+    second: miner_59
+  - first:
+      213: -4321515005400090189
+    second: miner_60
+  - first:
+      213: -4531358546268914077
+    second: miner_61
+  - first:
+      213: 9198064258138651868
+    second: miner_62
+  - first:
+      213: -2904906419849289806
+    second: miner_63
+  - first:
+      213: 627189570661970794
+    second: miner_64
+  - first:
+      213: -172368272009206670
+    second: miner_65
+  - first:
+      213: 4136209879362982532
+    second: miner_66
+  - first:
+      213: 2602596777251358332
+    second: miner_67
+  - first:
+      213: -6883464735234926022
+    second: miner_68
+  - first:
+      213: 1969204908029293207
+    second: miner_69
+  - first:
+      213: -5141386521366438041
+    second: miner_70
+  - first:
+      213: 3151081015795790253
+    second: miner_71
+  - first:
+      213: -4416484828764537416
+    second: miner_72
+  - first:
+      213: 2623832071611917103
+    second: miner_73
+  - first:
+      213: -2747162251181107989
+    second: miner_74
+  - first:
+      213: 8176724207243081137
+    second: miner_75
+  - first:
+      213: -6207824553801079820
+    second: miner_76
+  - first:
+      213: -6850235598634672544
+    second: miner_77
+  - first:
+      213: -6915823162567251628
+    second: miner_78
+  - first:
+      213: -3002571150633066371
+    second: miner_79
+  - first:
+      213: -1838510660130797100
+    second: miner_80
+  - first:
+      213: -42669054465612499
+    second: miner_81
+  - first:
+      213: 8980616542370037840
+    second: miner_82
+  - first:
+      213: -8113560126975941177
+    second: miner_83
+  - first:
+      213: 4645519859929395081
+    second: miner_84
+  - first:
+      213: -1406477122063529998
+    second: miner_85
+  - first:
+      213: 5388803198462555302
+    second: miner_86
+  - first:
+      213: -1025842715559747069
+    second: miner_87
+  - first:
+      213: -9002527276775554399
+    second: miner_88
+  - first:
+      213: 3234963728807153323
+    second: miner_89
+  - first:
+      213: 2567904629648331225
+    second: miner_90
+  - first:
+      213: -2965000079719805979
+    second: miner_91
+  - first:
+      213: 8775639824569809085
+    second: miner_92
+  - first:
+      213: -7893566245702887305
+    second: miner_93
+  - first:
+      213: 6994647172280279139
+    second: miner_94
+  - first:
+      213: 1003763923568797185
+    second: miner_95
+  - first:
+      213: 8696457409941410422
+    second: miner_96
+  - first:
+      213: -4147396306688649403
+    second: miner_97
+  - first:
+      213: 7148689767936930432
+    second: miner_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 168.125
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: miner_10
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 27
+        width: 275
+        height: 287
+      alignment: 9
+      pivot: {x: 0.47272727, y: 0.031358887}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e976b43e13d4cf430800000000000000
+      internalID: 3818011460765443998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_11
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 27
+        width: 244
+        height: 291
+      alignment: 9
+      pivot: {x: 0.45491803, y: 0.02749141}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7355d2bb0636430800000000000000
+      internalID: 3774967269702317986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_00
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 753
+        width: 245
+        height: 286
+      alignment: 9
+      pivot: {x: 0.4612245, y: 0.031468533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a8b0faf79608a941aa4e5c52aec6ef5
+      internalID: -1068010048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_01
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 753
+        width: 241
+        height: 296
+      alignment: 9
+      pivot: {x: 0.47302905, y: 0.030405406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f74503850a0e74fad9b384be9ca2ea
+      internalID: 1248990762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_02
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 753
+        width: 264
+        height: 293
+      alignment: 9
+      pivot: {x: 0.49242425, y: 0.030716723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dabde2fe651b63a4ca4c9bf4d31207e7
+      internalID: -490301682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_03
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 756
+        width: 259
+        height: 293
+      alignment: 9
+      pivot: {x: 0.45945945, y: 0.030716723}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ae08d9c1e0a4b14e866fc294980653c
+      internalID: -944714306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_04
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 393
+        width: 260
+        height: 296
+      alignment: 9
+      pivot: {x: 0.44615385, y: 0.030405406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8240b76921932e44897d54109dbf27ce
+      internalID: -1779850597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_05
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 385
+        width: 248
+        height: 301
+      alignment: 9
+      pivot: {x: 0.45967743, y: 0.036544852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 704fcd69edd8123478f6a941609d3f22
+      internalID: -1976565624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_06
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 389
+        width: 259
+        height: 300
+      alignment: 9
+      pivot: {x: 0.49420848, y: 0.026666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34c5e661542c1ee4aa47afb55d17ff60
+      internalID: -1661982075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_07
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 384
+        width: 249
+        height: 335
+      alignment: 9
+      pivot: {x: 0.51004016, y: 0.035820894}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d310e3181e070024595fb874fe227296
+      internalID: 1267659846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_08
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 27
+        width: 288
+        height: 286
+      alignment: 9
+      pivot: {x: 0.48958334, y: 0.031468533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a712c833c9c28fe4aa9b19c317bed80b
+      internalID: 555487549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: miner_09
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 27
+        width: 287
+        height: 267
+      alignment: 9
+      pivot: {x: 0.5087108, y: 0.033707865}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 571e0b5bb59b7634dbf6089a586046a1
+      internalID: -1632403690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5d7c0e294157d5447a7b50ba1ca120d2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      miner_00: -1068010048
+      miner_01: 1248990762
+      miner_02: -490301682
+      miner_03: -944714306
+      miner_04: -1779850597
+      miner_05: -1976565624
+      miner_06: -1661982075
+      miner_07: 1267659846
+      miner_08: 555487549
+      miner_09: -1632403690
+      miner_10: 3818011460765443998
+      miner_11: 3774967269702317986
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

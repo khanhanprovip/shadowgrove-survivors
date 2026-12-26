@@ -25,6 +25,8 @@ namespace RGame.RoguelikeKit
         public UnityAction<BaseEnemy> OnDeath { get; set; }
         public event Action<BaseEnemy> Returned;
         public CommonStatRuntimeSO StatRuntime => _stat;
+        public GlobalConfigSO ContextGlobal=>_globalConfig;
+        public PoolRuntimeSO ContextPool=>_poolRuntime;
         public string Key { get; set; }
         public Vector3 AimPoint => MyHit!=null&&MyHit.TryGetComponent<Collider2D>(out var hurtbox)&&hurtbox.enabled
             ? hurtbox.bounds.center : transform.position;
@@ -72,6 +74,7 @@ namespace RGame.RoguelikeKit
         
         protected virtual void Awake()
         {
+            if(GetComponent<EnemyFormationFollower>()==null)gameObject.AddComponent<EnemyFormationFollower>();
             MyRigidbody2D = GetComponentInChildren<Rigidbody2D>();
             MySpriteRenderer = GetComponentInChildren<SpriteRenderer>();
             MyHit = GetComponentInChildren<EnemyHit>();
@@ -142,7 +145,10 @@ namespace RGame.RoguelikeKit
 
         private void HandleDeathEnd()
         {
-            if (!_isDead || !isActiveAndEnabled) return;
+            // The themed controller disables this legacy movement component, but
+            // its registered death callback must still finish drops/count/pooling.
+            var themed=GetComponent<ThemedEnemyBrain>();
+            if (!_isDead || !gameObject.activeInHierarchy || (!enabled&&(themed==null||!themed.isActiveAndEnabled))) return;
             OnDeath?.Invoke(this);
             _poolRuntime.Return(gameObject);
             _globalConfig.RegisterEnemyDefeat();

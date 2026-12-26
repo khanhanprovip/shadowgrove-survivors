@@ -1,0 +1,519 @@
+fileFormatVersion: 2
+guid: cc30bb18108f0604e9b867ae29c00abe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6658670927973994472
+    second: toad_0
+  - first:
+      213: 8749834531531191090
+    second: toad_1
+  - first:
+      213: -7127506884551172785
+    second: toad_2
+  - first:
+      213: -7248314166662462761
+    second: toad_3
+  - first:
+      213: -3990915084209543641
+    second: toad_4
+  - first:
+      213: -5009534745173653282
+    second: toad_5
+  - first:
+      213: 6415725938320554164
+    second: toad_6
+  - first:
+      213: 1194206506391298694
+    second: toad_7
+  - first:
+      213: -8042024264894255057
+    second: toad_8
+  - first:
+      213: -7272856397684172285
+    second: toad_9
+  - first:
+      213: -5979131419040485538
+    second: toad_10
+  - first:
+      213: 8920782030850045481
+    second: toad_11
+  - first:
+      213: -4751795746916259045
+    second: toad_12
+  - first:
+      213: 3389085878736622548
+    second: toad_13
+  - first:
+      213: 418688861234741532
+    second: toad_14
+  - first:
+      213: -2127599613554328179
+    second: toad_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 203.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: toad_10
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 44
+        width: 315
+        height: 262
+      alignment: 9
+      pivot: {x: 0.4888889, y: 0.034351144}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5fe6b637abd50da0800000000000000
+      internalID: -5979131419040485538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_11
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 39
+        width: 318
+        height: 267
+      alignment: 9
+      pivot: {x: 0.4937107, y: 0.033707865}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92631832efbfccb70800000000000000
+      internalID: 8920782030850045481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_00
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 767
+        width: 311
+        height: 270
+      alignment: 9
+      pivot: {x: 0.50482315, y: 0.02962963}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf370f593bebc2b4dac69c59fff54cc4
+      internalID: 1989614210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_01
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 763
+        width: 307
+        height: 284
+      alignment: 9
+      pivot: {x: 0.50162864, y: 0.03169014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fb5ebbbbfc0ac940b86e0e765bc8586
+      internalID: -1463092952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_02
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 767
+        width: 323
+        height: 263
+      alignment: 9
+      pivot: {x: 0.49226007, y: 0.03422053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe11e1f81d08934c9ffff95f5028e25
+      internalID: 1434084181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_03
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 763
+        width: 334
+        height: 259
+      alignment: 9
+      pivot: {x: 0.51796407, y: 0.034749035}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52842087ffcdee848bab214a5b402d52
+      internalID: -966013421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_04
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 401
+        width: 323
+        height: 264
+      alignment: 9
+      pivot: {x: 0.4860681, y: 0.03409091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 271f8cfc0663fc74bbdfa380e9e60f75
+      internalID: 960539483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_05
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 401
+        width: 298
+        height: 271
+      alignment: 9
+      pivot: {x: 0.46644294, y: 0.036900368}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef90ac4fde718c4d840f8c4bed9ebbb
+      internalID: -456609297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_06
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 398
+        width: 300
+        height: 277
+      alignment: 9
+      pivot: {x: 0.51666665, y: 0.032490976}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ee6fd21b24e4344a886a26cf7720e29
+      internalID: -257932051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_07
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 398
+        width: 321
+        height: 281
+      alignment: 9
+      pivot: {x: 0.49844238, y: 0.03202847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e91d66488bd2734386db3888d5bced9
+      internalID: -1133272100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_08
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 54
+        width: 352
+        height: 294
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.027210884}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9525cefd987226e4c9a0434283bc9611
+      internalID: -73264200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toad_09
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 33
+        width: 349
+        height: 263
+      alignment: 9
+      pivot: {x: 0.49283668, y: 0.03422053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34bf0c4308545f841bdeeecf616efd3f
+      internalID: -138037100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3576942f74992934d9f4dcef35f9db7a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      toad_00: 1989614210
+      toad_01: -1463092952
+      toad_02: 1434084181
+      toad_03: -966013421
+      toad_04: 960539483
+      toad_05: -456609297
+      toad_06: -257932051
+      toad_07: -1133272100
+      toad_08: -73264200
+      toad_09: -138037100
+      toad_10: -5979131419040485538
+      toad_11: 8920782030850045481
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

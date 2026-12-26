@@ -236,7 +236,7 @@ namespace DATN.Trial
             foreach(var timer in expected.timers)Require(actual.timers.Any(t=>t.key==timer.key&&Mathf.Abs(t.elapsed-timer.elapsed)<.001f),"Attack timer resumes at the saved position: "+timer.key);
         }
         static System.Collections.Generic.IEnumerable<RunComponent> TrackedComponents(RunEntity entity)=>entity.components.Where(c=>c.fields!=null&&
-            (c.type.EndsWith("BossBrain")||c.type.EndsWith("BossEntrance")||c.type.EndsWith("BossHazard")||c.type.EndsWith("Skill")||c.type.EndsWith("EnemyMagic")||c.type.EndsWith("EnemyWeapon")));
+            (c.type.EndsWith("BossBrain")||c.type.EndsWith("BossEntrance")||c.type.EndsWith("BossHazard")||c.type.EndsWith("Skill")||c.type.EndsWith("EnemyMagic")||c.type.EndsWith("EnemyWeapon")||c.type.EndsWith("ThemedEnemyBrain")||c.type.EndsWith("ThemedEnemyHazard")||c.type.EndsWith("EnemyFormationFollower")||c.type.EndsWith("CreatureSlowReceiver")));
         static bool PlainFieldsEqual(RunComponent expected,RunComponent actual)
         {
             foreach(var field in expected.fields)

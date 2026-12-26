@@ -25,7 +25,7 @@ namespace RGame.RoguelikeKit
         {"CrossBolt","EclipseBolt","Impact","RootLash","SpiritBloom","ThornFan","ThornOrbit","WardenHalo","WildMagic"};
         public RunCheckpointWorld(TrialController round)
         {this.round=round;stage=Object.FindFirstObjectByType<StageManager>();skills=Object.FindFirstObjectByType<SkillManager>();}
-        static bool Functional(GameObject go)=>go.GetComponent<BaseEnemy>()!=null||go.GetComponent<SkillBase>()!=null||go.GetComponent<EnemyMagic>()!=null||go.GetComponent<IDropOut>()!=null||go.GetComponent<TreasureBox>()!=null||go.GetComponent<BossHazard>()!=null;
+        static bool Functional(GameObject go)=>go.GetComponent<BaseEnemy>()!=null||go.GetComponent<SkillBase>()!=null||go.GetComponent<EnemyMagic>()!=null||go.GetComponent<IDropOut>()!=null||go.GetComponent<TreasureBox>()!=null||go.GetComponent<BossHazard>()!=null||go.GetComponent<ThemedEnemyHazard>()!=null;
         static bool Script(Component c)=>c is MonoBehaviour&&c is not SoftContactShadow&&c is not BossSkillVfx&&c is not BossCastingVfx&&c.GetType().Namespace=="RGame.RoguelikeKit";
         static string Path(Transform root,Transform child)
         {if(root==child)return "";return Path(root,child.parent)+"/"+child.GetSiblingIndex();}
@@ -156,6 +156,7 @@ namespace RGame.RoguelikeKit
         }
         public IEnumerator Restore(RunCheckpoint state)
         {
+            if(state.entities.Any(e=>e.key==ThemedEnemyCatalog.HazardKey))Resources.LoadAll<Sprite>("SGCreatures/Effects");
             keepAuthoredActorColliders=state.actorColliderRevision<1;
             state=RunPresentationMigration.Upgrade(state);bool migrated=RunCampaignMigration.Upgrade(state);
             int discarded=state.entities.RemoveAll(e=>e.id.StartsWith("hazard:")&&!e.components.Any(c=>c.type==typeof(BossHazard).FullName&&c.fields!=null&&c.fields.Any(f=>f.name=="shape")));
@@ -181,6 +182,7 @@ namespace RGame.RoguelikeKit
                     if(prefab==null)throw new ArgumentException("Missing saved boss prefab");stage.RunPool.Register(new PoolDefinition(entity.key,new SolePool(prefab,1)));
                 }
                 if(stage.RunPool.GetPrefab(entity.key)==null&&entity.key.StartsWith("BossMinion_")&&int.TryParse(entity.key.Substring("BossMinion_".Length),out int minionKind))BossSummoner.Register(stage.RunPool,minionKind);
+                if(stage.RunPool.GetPrefab(entity.key)==null&&(entity.key.StartsWith("SGCreature_")||entity.key==ThemedEnemyCatalog.HazardKey))ThemedEnemyCatalog.Register(stage.RunPool);
                 if(stage.RunPool.GetPrefab(entity.key)==null)throw new ArgumentException("Missing saved pool: "+entity.key);
                 var go=stage.RunPool.Request(entity.key);entities.Add(entity.id,go);go.transform.SetPositionAndRotation(entity.position,entity.rotation);
                 if(go.TryGetComponent<BaseEnemy>(out var enemy))
@@ -218,6 +220,8 @@ namespace RGame.RoguelikeKit
             {
                 var go=entities[entity.id];if(go.TryGetComponent<BaseEnemy>(out var enemy))enemy.MyHit.ResumeDeathProgress(entity.deathProgress);
                 if(go.TryGetComponent<BossHazard>(out var hazard))hazard.RestoreVisual();
+                if(go.TryGetComponent<ThemedEnemyHazard>(out var creatureHazard))creatureHazard.RebuildVisual();
+                if(go.TryGetComponent<ThemedEnemyBrain>(out var creatureBrain))creatureBrain.RestoreVisual();
                 go.GetComponent<BossEntrance>()?.RestoreFrozenVisual();go.GetComponent<BossCastingVfx>()?.RestoreFrozenVisual();
             }
             if(Camera.main!=null){Camera.main.transform.position=state.cameraPosition;Camera.main.orthographicSize=state.cameraSize;CameraFollow.SetLogicalSize(Camera.main,state.logicalCameraSize>0?state.logicalCameraSize:CameraFollow.ToLogicalOrthographicSize(state.cameraSize,Camera.main));}
@@ -254,10 +258,13 @@ namespace RGame.RoguelikeKit
                     if(!keepAuthoredActorColliders||!actor)
                     {collider.offset=saved.velocity;if(c is CircleCollider2D circle)circle.radius=saved.angularVelocity;if(c is BoxCollider2D box)box.size=new Vector2(saved.color.r,saved.color.g);}
                 }
-                if(c is Animator a&&saved.animationHash!=0){a.Play(saved.animationHash,0,saved.animationTime);a.Update(0);}
+                if(c is Animator a&&saved.animationHash!=0)
+                {if(a.HasState(0,saved.animationHash)||go.GetComponent<ThemedEnemyBrain>()==null){a.Play(saved.animationHash,0,saved.animationTime);a.Update(0);}}
                 if(c is SpriteRenderer sprite)
                 {
-                    var image=FindSprite(saved.sprite);if(!string.IsNullOrEmpty(saved.sprite)&&image==null)throw new ArgumentException("Missing saved sprite "+saved.sprite);
+                    var image=FindSprite(saved.sprite);
+                    if(image==null&&go.GetComponent<BossMinion>()!=null&&go.GetComponent<ThemedEnemyBrain>()!=null)image=sprite.sprite;
+                    if(!string.IsNullOrEmpty(saved.sprite)&&image==null)throw new ArgumentException("Missing saved sprite "+saved.sprite);
                     sprite.sprite=image;sprite.color=saved.color;sprite.flipX=saved.flipX;sprite.flipY=saved.flipY;
                     if(saved.material!=null)foreach(var value in saved.material)
                     {

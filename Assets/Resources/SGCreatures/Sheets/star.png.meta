@@ -1,0 +1,555 @@
+fileFormatVersion: 2
+guid: c6032995e75308042a113a822785cac5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4815476061570213978
+    second: star_0
+  - first:
+      213: 3999761062471549324
+    second: star_1
+  - first:
+      213: -3497892727927865473
+    second: star_2
+  - first:
+      213: 6504763747683324272
+    second: star_3
+  - first:
+      213: -4570688628630608616
+    second: star_4
+  - first:
+      213: -2421095534358572595
+    second: star_5
+  - first:
+      213: 7502820030017634684
+    second: star_6
+  - first:
+      213: -7635506848463661964
+    second: star_7
+  - first:
+      213: 2727262029204247388
+    second: star_8
+  - first:
+      213: 833913586904043743
+    second: star_9
+  - first:
+      213: 6061701880611319068
+    second: star_10
+  - first:
+      213: -2853548015814847213
+    second: star_11
+  - first:
+      213: 6148300447891027083
+    second: star_12
+  - first:
+      213: -3221424289153692423
+    second: star_13
+  - first:
+      213: -2951765207825061589
+    second: star_14
+  - first:
+      213: -7581519450832361279
+    second: star_15
+  - first:
+      213: -4328488141546138488
+    second: star_16
+  - first:
+      213: 9053422819891689083
+    second: star_17
+  - first:
+      213: 4444531326882616941
+    second: star_18
+  - first:
+      213: -8335555716954547294
+    second: star_19
+  - first:
+      213: 4056338156000880278
+    second: star_20
+  - first:
+      213: 7098989594414221102
+    second: star_21
+  - first:
+      213: -5417750542613855481
+    second: star_22
+  - first:
+      213: 8772976812304712416
+    second: star_23
+  - first:
+      213: 5812487685679027941
+    second: star_24
+  - first:
+      213: -6429923049584193523
+    second: star_25
+  - first:
+      213: -6241988142447370248
+    second: star_26
+  - first:
+      213: 7383961253054767135
+    second: star_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 145
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: star_10
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 17
+        width: 329
+        height: 341
+      alignment: 9
+      pivot: {x: 0.49848023, y: 0.02346041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1da7208ebd7f1450800000000000000
+      internalID: 6061701880611319068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_11
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 20
+        width: 318
+        height: 335
+      alignment: 9
+      pivot: {x: 0.4937107, y: 0.023880597}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315d5d7c2392668d0800000000000000
+      internalID: -2853548015814847213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_00
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 741
+        width: 302
+        height: 337
+      alignment: 9
+      pivot: {x: 0.47350994, y: 0.029673591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81e389de2cfe20c45acd3f217994abfb
+      internalID: 1492220732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_01
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 742
+        width: 313
+        height: 336
+      alignment: 9
+      pivot: {x: 0.485623, y: 0.026785715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b0d91a260b84f642949f95935584356
+      internalID: 82474732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_02
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 759
+        width: 317
+        height: 323
+      alignment: 9
+      pivot: {x: 0.47949526, y: 0.027863776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91e24a3222ce22d42bbf40154babf96e
+      internalID: -279279679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_03
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 759
+        width: 309
+        height: 323
+      alignment: 9
+      pivot: {x: 0.47249192, y: 0.027863776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 291af1c6ce793034bb205cf89d4da87b
+      internalID: -850943320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_04
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 392
+        width: 305
+        height: 333
+      alignment: 9
+      pivot: {x: 0.4622951, y: 0.027027028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00ed44fc9efdac049af9f76df0ce91e1
+      internalID: 925724611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_05
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 395
+        width: 306
+        height: 324
+      alignment: 9
+      pivot: {x: 0.4738562, y: 0.024691358}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f574907e8f765f248939703b7a436369
+      internalID: 89509996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_06
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 378
+        width: 328
+        height: 348
+      alignment: 9
+      pivot: {x: 0.49695122, y: 0.022988506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b007d978142666d4895026bcdea825de
+      internalID: -1442900357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_07
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 377
+        width: 355
+        height: 358
+      alignment: 9
+      pivot: {x: 0.5042254, y: 0.025139665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52d95a2efb39634d9b170a175afa4f3
+      internalID: 1653739706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_08
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 11
+        width: 359
+        height: 351
+      alignment: 9
+      pivot: {x: 0.4958217, y: 0.025641026}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec9d755279762444ca86206a59f63b59
+      internalID: 1477565528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: star_09
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 12
+        width: 362
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22e02d20c00f90f48ac3604a04c44ecb
+      internalID: 806204638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cef05d0cc11664843b9705bb9791bacb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      star_00: 1492220732
+      star_01: 82474732
+      star_02: -279279679
+      star_03: -850943320
+      star_04: 925724611
+      star_05: 89509996
+      star_06: -1442900357
+      star_07: 1653739706
+      star_08: 1477565528
+      star_09: 806204638
+      star_10: 6061701880611319068
+      star_11: -2853548015814847213
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

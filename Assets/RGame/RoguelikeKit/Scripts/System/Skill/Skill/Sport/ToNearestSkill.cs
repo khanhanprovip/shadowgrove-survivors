@@ -83,7 +83,7 @@ namespace RGame.RoguelikeKit
                 if (!float.IsPositiveInfinity(_maxRange) &&
                     Vector2.Distance(_origin, other.ClosestPoint(_origin)) > _maxRange) return;
                 Attack(other.transform.parent.GetComponent<BaseEnemy>());
-                other.GetComponent<EnemyHit>().Hit(GetDamage());
+                other.GetComponent<EnemyHit>().HitFrom(GetDamage(),_origin);
                 Expire();
             }
         }

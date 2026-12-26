@@ -1,0 +1,699 @@
+fileFormatVersion: 2
+guid: b753cd553e42403498dea4348bac850f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -827016883341640748
+    second: priest_0
+  - first:
+      213: -1407740466742159478
+    second: priest_1
+  - first:
+      213: 7889166183931746039
+    second: priest_2
+  - first:
+      213: 6141820003364508550
+    second: priest_3
+  - first:
+      213: 7356090961924228830
+    second: priest_4
+  - first:
+      213: 5337461728843491537
+    second: priest_5
+  - first:
+      213: -7343607077127920915
+    second: priest_6
+  - first:
+      213: -6168828800178652670
+    second: priest_7
+  - first:
+      213: -4508363900237311134
+    second: priest_8
+  - first:
+      213: 250408994595588157
+    second: priest_9
+  - first:
+      213: -6279638435660452500
+    second: priest_10
+  - first:
+      213: 231390908634772466
+    second: priest_11
+  - first:
+      213: -7857467935323919786
+    second: priest_12
+  - first:
+      213: 5847837101247508456
+    second: priest_13
+  - first:
+      213: -2027469984871360905
+    second: priest_14
+  - first:
+      213: 3115131956765092285
+    second: priest_15
+  - first:
+      213: 5009794788524554850
+    second: priest_16
+  - first:
+      213: -1702528508642168190
+    second: priest_17
+  - first:
+      213: 5906042434576765769
+    second: priest_18
+  - first:
+      213: -688471384077685986
+    second: priest_19
+  - first:
+      213: -2046966665007264178
+    second: priest_20
+  - first:
+      213: -6370899170444519500
+    second: priest_21
+  - first:
+      213: 7329242259027196089
+    second: priest_22
+  - first:
+      213: 8183161072771492697
+    second: priest_23
+  - first:
+      213: -8204504829414533061
+    second: priest_24
+  - first:
+      213: 5732099561815372523
+    second: priest_25
+  - first:
+      213: 2877403418408567474
+    second: priest_26
+  - first:
+      213: 7387777677093435168
+    second: priest_27
+  - first:
+      213: 5749511889023296446
+    second: priest_28
+  - first:
+      213: -5396403996451515585
+    second: priest_29
+  - first:
+      213: -5041782600301426266
+    second: priest_30
+  - first:
+      213: 6581593661152523593
+    second: priest_31
+  - first:
+      213: 3622869792021775502
+    second: priest_32
+  - first:
+      213: 3410343389113385808
+    second: priest_33
+  - first:
+      213: -766055426319831651
+    second: priest_34
+  - first:
+      213: -1402311871344582922
+    second: priest_35
+  - first:
+      213: -4830678094475437592
+    second: priest_36
+  - first:
+      213: -4660802281968766946
+    second: priest_37
+  - first:
+      213: -9071664494681677295
+    second: priest_38
+  - first:
+      213: 5740240831187012693
+    second: priest_39
+  - first:
+      213: -8324992983458678154
+    second: priest_40
+  - first:
+      213: -5681930045165371543
+    second: priest_41
+  - first:
+      213: -4963280354906055370
+    second: priest_42
+  - first:
+      213: 7689772494854682258
+    second: priest_43
+  - first:
+      213: -4245782900930665645
+    second: priest_44
+  - first:
+      213: 3347901301078343783
+    second: priest_45
+  - first:
+      213: -7850136010483863455
+    second: priest_46
+  - first:
+      213: -6904581522040129752
+    second: priest_47
+  - first:
+      213: 4333546421357774851
+    second: priest_48
+  - first:
+      213: 6515092730814131142
+    second: priest_49
+  - first:
+      213: 1207745120477167703
+    second: priest_50
+  - first:
+      213: -3681514260755333738
+    second: priest_51
+  - first:
+      213: -7068011142133241865
+    second: priest_52
+  - first:
+      213: 4420038225877549507
+    second: priest_53
+  - first:
+      213: -4261637252816955273
+    second: priest_54
+  - first:
+      213: -111704215940979974
+    second: priest_55
+  - first:
+      213: -1154237758559936574
+    second: priest_56
+  - first:
+      213: -746268948151970265
+    second: priest_57
+  - first:
+      213: 5217308912704055294
+    second: priest_58
+  - first:
+      213: 4952831154780632686
+    second: priest_59
+  - first:
+      213: 3210879653067476894
+    second: priest_60
+  - first:
+      213: -8988810416332679954
+    second: priest_61
+  - first:
+      213: 8251814187586770797
+    second: priest_62
+  - first:
+      213: -6166119160858502408
+    second: priest_63
+  - first:
+      213: -3656046043074493678
+    second: priest_64
+  - first:
+      213: -6776390549280643886
+    second: priest_65
+  - first:
+      213: -8777929411595732550
+    second: priest_66
+  - first:
+      213: -2065678404157536374
+    second: priest_67
+  - first:
+      213: -5311544627418799848
+    second: priest_68
+  - first:
+      213: 7633693891600662195
+    second: priest_69
+  - first:
+      213: -3550441023616147240
+    second: priest_70
+  - first:
+      213: 2812218069171948900
+    second: priest_71
+  - first:
+      213: -6147391294018050242
+    second: priest_72
+  - first:
+      213: 6966095022722981735
+    second: priest_73
+  - first:
+      213: 2235296365262927491
+    second: priest_74
+  - first:
+      213: 8158956141782666233
+    second: priest_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192.72728
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: priest_10
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 21
+        width: 253
+        height: 316
+      alignment: 9
+      pivot: {x: 0.45849803, y: 0.025316456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6da19c1d1e3ad8a0800000000000000
+      internalID: -6279638435660452500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_11
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 19
+        width: 232
+        height: 328
+      alignment: 9
+      pivot: {x: 0.46120688, y: 0.027439024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f33e613ec0163300800000000000000
+      internalID: 231390908634772466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_00
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 743
+        width: 228
+        height: 335
+      alignment: 9
+      pivot: {x: 0.4649123, y: 0.026865672}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f9a958b6ebc00d44acd2002f869029c
+      internalID: 229301642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_01
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 743
+        width: 239
+        height: 331
+      alignment: 9
+      pivot: {x: 0.48117155, y: 0.027190333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b55da3505bc8604880361d0ae533859
+      internalID: -1073916564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_02
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 743
+        width: 240
+        height: 331
+      alignment: 9
+      pivot: {x: 0.49166667, y: 0.027190333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dff37d38c0a8aaf4480c2dec8bafd478
+      internalID: 1230420329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_03
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 749
+        width: 253
+        height: 316
+      alignment: 9
+      pivot: {x: 0.51778656, y: 0.028481012}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f32de9585ab19048b9a4ae721dc17a7
+      internalID: -1502365876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_04
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 380
+        width: 250
+        height: 319
+      alignment: 9
+      pivot: {x: 0.476, y: 0.028213166}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e9c23adb79070429d435375365b930
+      internalID: 1006319056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_05
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 383
+        width: 246
+        height: 321
+      alignment: 9
+      pivot: {x: 0.46747968, y: 0.024922118}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93047d7fb43e0cd4687ac4d04b307224
+      internalID: -1183257564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_06
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 384
+        width: 244
+        height: 306
+      alignment: 9
+      pivot: {x: 0.47131148, y: 0.029411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c7964a59e3dd734fb7da0255c81b8e8
+      internalID: -564497845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_07
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 384
+        width: 263
+        height: 304
+      alignment: 9
+      pivot: {x: 0.46007603, y: 0.029605264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7cf6ac95ba60cc4f93427ccab04bef0
+      internalID: 1056394685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_08
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 23
+        width: 306
+        height: 303
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.026402641}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e3ef5edfb8fbe4bb4a5fbecaa8a118
+      internalID: 1538467099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: priest_09
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 22
+        width: 359
+        height: 310
+      alignment: 9
+      pivot: {x: 0.45961002, y: 0.025806451}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5369b15ea6730a241b542c1e9de75f8e
+      internalID: -624859121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1782bc927fd778642976ee8023e1520e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      priest_00: 229301642
+      priest_01: -1073916564
+      priest_02: 1230420329
+      priest_03: -1502365876
+      priest_04: 1006319056
+      priest_05: -1183257564
+      priest_06: -564497845
+      priest_07: 1056394685
+      priest_08: 1538467099
+      priest_09: -624859121
+      priest_10: -6279638435660452500
+      priest_11: 231390908634772466
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

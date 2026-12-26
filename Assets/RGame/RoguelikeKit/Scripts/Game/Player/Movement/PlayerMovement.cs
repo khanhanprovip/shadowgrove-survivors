@@ -22,6 +22,7 @@ namespace RGame.RoguelikeKit
         private Vector2 _inputMove;
         private Rigidbody2D _myRigidbody;
         private bool _isDie;
+        private CreatureSlowReceiver _creatureSlow;
 
         public bool IsDead => _isDie;
         public bool GameplayInputAllowed => inputReader == null || inputReader.GameplayInputEnabled;
@@ -49,6 +50,7 @@ namespace RGame.RoguelikeKit
 
         private void Awake()
         {
+            _creatureSlow=GetComponent<CreatureSlowReceiver>();if(_creatureSlow==null)_creatureSlow=gameObject.AddComponent<CreatureSlowReceiver>();
             _myRigidbody = GetComponent<Rigidbody2D>();
             _playerHit = GetComponentInChildren<PlayerHit>();
             _player = GetComponentInChildren<Player>();
@@ -88,7 +90,7 @@ namespace RGame.RoguelikeKit
 
             Vector2 velocity = _survivorDash != null && _survivorDash.IsDashing
                 ? _survivorDash.DashVelocity
-                : move * (stat.GetValue("MoveSpeed") * globalConfigSO.MoveSpeedBalanceFactor * 0.5f);
+                : move * (stat.GetValue("MoveSpeed") * globalConfigSO.MoveSpeedBalanceFactor * 0.5f * (_creatureSlow!=null?_creatureSlow.Multiplier:1f));
             velocity = DATN.World.StageLayout.Constrain(_myRigidbody.position, velocity);
             if (_survivorDash != null && _survivorDash.IsDashing)
                 velocity = _survivorDash.ClampDashVelocity(velocity, Time.fixedDeltaTime);

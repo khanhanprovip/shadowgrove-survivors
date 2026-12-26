@@ -1,0 +1,699 @@
+fileFormatVersion: 2
+guid: 7023c042799861448a9c6ffab56e2289
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7444046612802208997
+    second: wolf_0
+  - first:
+      213: -6836296053957781073
+    second: wolf_1
+  - first:
+      213: 8955941877185701628
+    second: wolf_2
+  - first:
+      213: 8725252868083873810
+    second: wolf_3
+  - first:
+      213: -130435296094828817
+    second: wolf_4
+  - first:
+      213: 341809711022862023
+    second: wolf_5
+  - first:
+      213: -6867248659564942541
+    second: wolf_6
+  - first:
+      213: 3803076867598882718
+    second: wolf_7
+  - first:
+      213: 1914954141795869858
+    second: wolf_8
+  - first:
+      213: 4215041585107827238
+    second: wolf_9
+  - first:
+      213: -6896256503865849178
+    second: wolf_10
+  - first:
+      213: -2078714079113573684
+    second: wolf_11
+  - first:
+      213: 7776552957502355661
+    second: wolf_12
+  - first:
+      213: 6313525587761937531
+    second: wolf_13
+  - first:
+      213: -488504495203071587
+    second: wolf_14
+  - first:
+      213: -6516300716939948511
+    second: wolf_15
+  - first:
+      213: -3376001349240545897
+    second: wolf_16
+  - first:
+      213: 1374034999203688758
+    second: wolf_17
+  - first:
+      213: -6609160197918323945
+    second: wolf_18
+  - first:
+      213: -4120327096425636747
+    second: wolf_19
+  - first:
+      213: 9048044315458523422
+    second: wolf_20
+  - first:
+      213: -1080312473331906668
+    second: wolf_21
+  - first:
+      213: 7657980355020301945
+    second: wolf_22
+  - first:
+      213: 7900120815982643967
+    second: wolf_23
+  - first:
+      213: -2348842733351918827
+    second: wolf_24
+  - first:
+      213: -7184675665006696354
+    second: wolf_25
+  - first:
+      213: 235875665030727856
+    second: wolf_26
+  - first:
+      213: 1714003552044144556
+    second: wolf_27
+  - first:
+      213: 5747615619936293942
+    second: wolf_28
+  - first:
+      213: 9073056041608245484
+    second: wolf_29
+  - first:
+      213: -5174658076148286673
+    second: wolf_30
+  - first:
+      213: 6059867545161052140
+    second: wolf_31
+  - first:
+      213: -6144602757822598777
+    second: wolf_32
+  - first:
+      213: 8869458652111653792
+    second: wolf_33
+  - first:
+      213: 1675193723749547626
+    second: wolf_34
+  - first:
+      213: -4803847317713867547
+    second: wolf_35
+  - first:
+      213: -367008290652759306
+    second: wolf_36
+  - first:
+      213: -10290848114125130
+    second: wolf_37
+  - first:
+      213: -4360530604600184182
+    second: wolf_38
+  - first:
+      213: 7233400000974725110
+    second: wolf_39
+  - first:
+      213: -8589830454500458186
+    second: wolf_40
+  - first:
+      213: 8753989098086674352
+    second: wolf_41
+  - first:
+      213: 5255875356411255892
+    second: wolf_42
+  - first:
+      213: -6932521919268460690
+    second: wolf_43
+  - first:
+      213: -623394614588861913
+    second: wolf_44
+  - first:
+      213: 3185797515060587834
+    second: wolf_45
+  - first:
+      213: 6745844547640355227
+    second: wolf_46
+  - first:
+      213: -4253886795713088921
+    second: wolf_47
+  - first:
+      213: 825666686192397185
+    second: wolf_48
+  - first:
+      213: 4642353278042919127
+    second: wolf_49
+  - first:
+      213: -1651435010809971645
+    second: wolf_50
+  - first:
+      213: 5130138155957038645
+    second: wolf_51
+  - first:
+      213: -7870151783346541690
+    second: wolf_52
+  - first:
+      213: -3618024392183500995
+    second: wolf_53
+  - first:
+      213: -2517812084279177898
+    second: wolf_54
+  - first:
+      213: 981122486553752238
+    second: wolf_55
+  - first:
+      213: 7692875405361806261
+    second: wolf_56
+  - first:
+      213: -296593260534397358
+    second: wolf_57
+  - first:
+      213: 4953058168046814297
+    second: wolf_58
+  - first:
+      213: -5747354106240707702
+    second: wolf_59
+  - first:
+      213: -9030674433857689510
+    second: wolf_60
+  - first:
+      213: -5558486252700545961
+    second: wolf_61
+  - first:
+      213: -6995747485727365342
+    second: wolf_62
+  - first:
+      213: -6438146632158869846
+    second: wolf_63
+  - first:
+      213: 3172049769152498065
+    second: wolf_64
+  - first:
+      213: -8462040823827159916
+    second: wolf_65
+  - first:
+      213: 7619768960075317433
+    second: wolf_66
+  - first:
+      213: -4471303006650053414
+    second: wolf_67
+  - first:
+      213: 5439945381991094847
+    second: wolf_68
+  - first:
+      213: -1063950874669369364
+    second: wolf_69
+  - first:
+      213: -1814162000200734337
+    second: wolf_70
+  - first:
+      213: 4422990373386859801
+    second: wolf_71
+  - first:
+      213: 7012986739609081329
+    second: wolf_72
+  - first:
+      213: 4210481794392785913
+    second: wolf_73
+  - first:
+      213: 3095248934571136231
+    second: wolf_74
+  - first:
+      213: -2779090225416303196
+    second: wolf_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 161.66666
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: wolf_10
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 82
+        width: 310
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5064516, y: 0.051136363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa49176f339b40a0800000000000000
+      internalID: -6896256503865849178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_11
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 73
+        width: 317
+        height: 191
+      alignment: 9
+      pivot: {x: 0.50157726, y: 0.041884817}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca05dcfe8ce623e0800000000000000
+      internalID: -2078714079113573684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_00
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 785
+        width: 306
+        height: 211
+      alignment: 9
+      pivot: {x: 0.50980395, y: 0.037914693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b1395679cbb0b499d88b8ba3c39400
+      internalID: 223645490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_01
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 785
+        width: 300
+        height: 212
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c937ad8476851468fae855c0bedfbe
+      internalID: -766249071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_02
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 787
+        width: 303
+        height: 207
+      alignment: 9
+      pivot: {x: 0.4950495, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42972f99c58dbd740859cac68871bcda
+      internalID: 639274944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_03
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 785
+        width: 304
+        height: 205
+      alignment: 9
+      pivot: {x: 0.48355263, y: 0.03902439}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af959bc63abf8a9449ad726769b524f4
+      internalID: -772719325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_04
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 426
+        width: 311
+        height: 198
+      alignment: 9
+      pivot: {x: 0.49196142, y: 0.045454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1861b1c0a494c4c489d1be528e10e2bf
+      internalID: -1021696305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_05
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 429
+        width: 313
+        height: 198
+      alignment: 9
+      pivot: {x: 0.49520767, y: 0.045454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80ee1dc284259eb46b6d97de8e4eef0f
+      internalID: -1387492874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_06
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 435
+        width: 303
+        height: 181
+      alignment: 9
+      pivot: {x: 0.50825083, y: 0.055248618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf858c74e18bb704f80bfe957fc88ace
+      internalID: -2037439539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_07
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 429
+        width: 290
+        height: 195
+      alignment: 9
+      pivot: {x: 0.50344825, y: 0.046153847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 221b5e67c81d3e248a4e17d0955ea5a9
+      internalID: 63662151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_08
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 92
+        width: 333
+        height: 185
+      alignment: 9
+      pivot: {x: 0.46846846, y: 0.043243244}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7326ff6cc5cffb344ad58c99aef3511d
+      internalID: 2050387369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf_09
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 103
+        width: 331
+        height: 180
+      alignment: 9
+      pivot: {x: 0.48036253, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 364ce6ea17da0fc4c8e8da87d35e6a70
+      internalID: 70749047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3475ea990962cda489d114eedfe13437
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      wolf_00: 223645490
+      wolf_01: -766249071
+      wolf_02: 639274944
+      wolf_03: -772719325
+      wolf_04: -1021696305
+      wolf_05: -1387492874
+      wolf_06: -2037439539
+      wolf_07: 63662151
+      wolf_08: 2050387369
+      wolf_09: 70749047
+      wolf_10: -6896256503865849178
+      wolf_11: -2078714079113573684
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

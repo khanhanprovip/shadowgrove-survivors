@@ -1,0 +1,513 @@
+fileFormatVersion: 2
+guid: fa4de8f93bd99614d8026620abae7ad0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5632821140356901969
+    second: mirror_0
+  - first:
+      213: -3159197706776709228
+    second: mirror_1
+  - first:
+      213: -2897641192257433596
+    second: mirror_2
+  - first:
+      213: 7514723708981738730
+    second: mirror_3
+  - first:
+      213: -1512646765486763753
+    second: mirror_4
+  - first:
+      213: -1622585199689968317
+    second: mirror_5
+  - first:
+      213: 4290083673204103741
+    second: mirror_6
+  - first:
+      213: -956793784036011876
+    second: mirror_7
+  - first:
+      213: -8429817415407954578
+    second: mirror_8
+  - first:
+      213: 140767579018027224
+    second: mirror_9
+  - first:
+      213: -9120743116379923776
+    second: mirror_10
+  - first:
+      213: 7690354417068600040
+    second: mirror_11
+  - first:
+      213: -7399598277367193066
+    second: mirror_12
+  - first:
+      213: -5758245139215773614
+    second: mirror_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 180.58823
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: VisionOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: tvOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mirror_10
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 21
+        width: 269
+        height: 326
+      alignment: 9
+      pivot: {x: 0.4795539, y: 0.027607363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cad59c957c9c6180800000000000000
+      internalID: -9120743116379923776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_11
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 24
+        width: 255
+        height: 323
+      alignment: 9
+      pivot: {x: 0.5137255, y: 0.024767801}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eaea3ad890a9ba60800000000000000
+      internalID: 7690354417068600040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_00
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 748
+        width: 248
+        height: 324
+      alignment: 9
+      pivot: {x: 0.46774194, y: 0.027777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32b317a16a8afe347a6013fa581bcd96
+      internalID: -2051696569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_01
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 748
+        width: 252
+        height: 326
+      alignment: 9
+      pivot: {x: 0.4563492, y: 0.027607363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c3e88773cbbbd9499a1333b8fc2fead
+      internalID: -673682923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_02
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 748
+        width: 264
+        height: 323
+      alignment: 9
+      pivot: {x: 0.48863637, y: 0.027863776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6499792941540541a26035f278a78c1
+      internalID: 1284648213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_03
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 748
+        width: 260
+        height: 323
+      alignment: 9
+      pivot: {x: 0.4730769, y: 0.027863776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05633d4fb1e1fae428297f1781b06ac2
+      internalID: -1557958991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_04
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 379
+        width: 256
+        height: 327
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.027522936}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3644d796396bee440817603b9f1a83a5
+      internalID: -292729267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_05
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 382
+        width: 257
+        height: 321
+      alignment: 9
+      pivot: {x: 0.46303502, y: 0.028037382}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15b1ca8ced3d8e042af3d05a01e53256
+      internalID: -1958305263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 383
+        width: 286
+        height: 324
+      alignment: 9
+      pivot: {x: 0.47902098, y: 0.024691358}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d00c809c265a1194b904568fdbc6c167
+      internalID: 1009084793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_07
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 382
+        width: 279
+        height: 340
+      alignment: 9
+      pivot: {x: 0.50537634, y: 0.026470589}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8cc71e051e6b0f4b8a698854d10a283
+      internalID: -2062498289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_08
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 21
+        width: 308
+        height: 330
+      alignment: 9
+      pivot: {x: 0.5032467, y: 0.027272727}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 320fdba6c78423e40a3105a04bc56cd8
+      internalID: -1009201305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mirror_09
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 21
+        width: 326
+        height: 325
+      alignment: 9
+      pivot: {x: 0.46625766, y: 0.027692307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b84a6087070db2647a8b39b47e5a473c
+      internalID: 374978339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ce6e2ca22bf6acd46aba5e77e79a001d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mirror_00: -2051696569
+      mirror_01: -673682923
+      mirror_02: 1284648213
+      mirror_03: -1557958991
+      mirror_04: -292729267
+      mirror_05: -1958305263
+      mirror_06: 1009084793
+      mirror_07: -2062498289
+      mirror_08: -1009201305
+      mirror_09: 374978339
+      mirror_10: -9120743116379923776
+      mirror_11: 7690354417068600040
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
