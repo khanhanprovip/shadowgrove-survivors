@@ -86,8 +86,8 @@ namespace RGame.RoguelikeKit
                 typeof(CanvasRenderer), typeof(Image));
             _uiRoot = backgroundObject.GetComponent<RectTransform>();
             _uiRoot.SetParent(_canvas.transform, false);
-            _uiRoot.anchorMin = new Vector2(0.025f, 0.855f);
-            _uiRoot.anchorMax = new Vector2(0.225f, 0.881f);
+            _uiRoot.anchorMin = new Vector2(0.077f, 0.858f);
+            _uiRoot.anchorMax = new Vector2(0.238f, 0.882f);
             _uiRoot.offsetMin = Vector2.zero;
             _uiRoot.offsetMax = Vector2.zero;
             _uiRoot.pivot = new Vector2(0.5f, 0.5f);
@@ -147,6 +147,10 @@ namespace RGame.RoguelikeKit
                               Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
             }
             _label.fontSize = 18f;
+            _label.enableAutoSizing = true;
+            _label.fontSizeMin = 14f;
+            _label.fontSizeMax = 18f;
+            _label.textWrappingMode = TextWrappingModes.NoWrap;
             _label.color = new Color(0.96f, 0.97f, 0.95f, 1f);
             _label.alignment = TextAlignmentOptions.MidlineLeft;
             _label.raycastTarget = false;

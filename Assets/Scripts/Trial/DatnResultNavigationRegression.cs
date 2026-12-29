@@ -21,6 +21,16 @@ namespace DATN.Trial
             Require(plate!=null,"Run result contains a separate earned-gold summary");
             Require(plate.Find("Value").GetComponent<TMP_Text>().text==expected.ToString(),"Result gold is the actual full run earnings, including banked boss rewards");
             Require(plate.Find("Coin").GetComponent<Image>().sprite==DATN.UI.ForestUI.Art("CurrencyCoin"),"Result uses the shared game currency icon");
+            Canvas.ForceUpdateCanvases();
+            var card=(RectTransform)plate.parent;
+            var result=GameObject.Find(Visible("GameWin")?"GameWin":"GameOver");
+            foreach(var action in result.GetComponentsInChildren<Button>())
+            {
+                PanelContains((RectTransform)action.transform,card,"Result action stays inside its summary frame: "+action.name);
+                var buttonCorners=new Vector3[4];var goldCorners=new Vector3[4];
+                ((RectTransform)action.transform).GetWorldCorners(buttonCorners);((RectTransform)plate).GetWorldCorners(goldCorners);
+                Require(buttonCorners[1].y<goldCorners[0].y,"Result action leaves a clear gap below the gold summary: "+action.name);
+            }
         }
         private Mouse _resultNavigationMouse;
 
@@ -269,6 +279,12 @@ namespace DATN.Trial
                 "Cancelling Restart preserves the existing result and player");
             yield return MouseClick(ButtonIn(GameObject.Find(resultPanel).transform,"RestartBtn"),"Mouse reopens result Restart");
             yield return Wait(()=>DATN.UI.ConfirmationDialog.IsOpen,"Result Restart confirmation reopens");
+            var confirm=ButtonIn(GameObject.Find("ConfirmationDialog").transform,"ConfirmButton");
+            yield return WaitForUiButton(confirm,"Result confirmation layout and its real pointer target are ready before capture");
+            // New overlay canvases and TMP glyphs need a completed render before
+            // their screenshot can be evidence of the visible dialog.
+            yield return null;yield return null;
+            Canvas.ForceUpdateCanvases();
             yield return CaptureFrame("restart-confirmation-"+resultPanel+"-"+Time.frameCount);
             yield return MouseClick(ButtonIn(GameObject.Find("ConfirmationDialog").transform,"ConfirmButton"),"Mouse confirms result Restart");
         }

@@ -362,6 +362,26 @@ namespace DATN.Trial
             yield return null;
             Canvas.ForceUpdateCanvases();
             var pointer = PointerAt(behind);
+            // A new menu layout can put a modal's Cancel over New Game's centre.
+            // Probe a point on the actual underlying button covered by modal
+            // chrome, rather than accidentally accepting/cancelling the dialog.
+            var corners=new Vector3[4];((RectTransform)behind.transform).GetWorldCorners(corners);
+            var canvas=behind.GetComponentInParent<Canvas>();
+            Camera camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay?null:canvas.worldCamera;
+            bool probePointFound=false;
+            foreach(float x in new[]{.5f,.95f,.05f})
+            {
+                foreach(float y in new[]{.5f,.95f,.05f})
+                {
+                    pointer.position=RectTransformUtility.WorldToScreenPoint(camera,
+                        new Vector3(Mathf.Lerp(corners[0].x,corners[2].x,x),Mathf.Lerp(corners[0].y,corners[2].y,y),corners[0].z));
+                    var candidates=Raycast(pointer);var candidate=candidates.Count>0?candidates[0].gameObject:null;
+                    if(candidate!=null&&(candidate.transform==modal.transform||candidate.transform.IsChildOf(modal.transform))&&
+                        ExecuteEvents.GetEventHandler<IPointerClickHandler>(candidate)==null){probePointFound=true;break;}
+                }
+                if(probePointFound)break;
+            }
+            Require(probePointFound,label+" exposes a modal-chrome probe over the underlying New Game button");
             var hits = Raycast(pointer);
             var top = hits.Count > 0 ? hits[0].gameObject : null;
             var topHandler = top != null ? ExecuteEvents.GetEventHandler<IPointerClickHandler>(top) : null;
@@ -410,77 +430,73 @@ namespace DATN.Trial
 
             var panel = FindFirstObjectByType<SettingPanel>();
             var settings = Resources.FindObjectsOfTypeAll<SettingsSO>().Single(asset => asset.name == "Settings");
-            int[] originalValues =
-            {
-                Mathf.RoundToInt(settings.MasterVolume * 10f),
-                Mathf.RoundToInt(settings.MusicVolume * 10f),
-                Mathf.RoundToInt(settings.SfxVolume * 10f)
-            };
+            float[] originalValues = { settings.MasterVolume, settings.MusicVolume, settings.SfxVolume };
             var items = panel.GetComponentsInChildren<SettingItem>();
             var rows = new[] { "Setting_Item", "Setting_Item (1)", "Setting_Item (2)" };
+            var sliders = rows.Select(row => items.Single(candidate => candidate.name == row)
+                .GetComponentInChildren<Slider>(true)).ToArray();
             for (int channel = 0; channel < rows.Length; channel++)
             {
                 var item = items.Single(candidate => candidate.name == rows[channel]);
-                var slider = item.GetComponentInChildren<Slider>(true);
-                var previous = ButtonIn(item, "ButtonPrevious");
-                var next = ButtonIn(item, "ButtonNext");
+                var slider = sliders[channel];
                 Canvas.ForceUpdateCanvases();
                 yield return null;
-                yield return Wait(() => CanClick(previous) && CanClick(next),
-                    item.name + " volume arrows receive live pointer input");
                 CheckUiInteraction(slider != null && Mathf.Approximately(slider.minValue, 0f) &&
                                    Mathf.Approximately(slider.maxValue, 10f) && slider.wholeNumbers,
                     item.name + " volume slider exposes whole-number steps from 0 through 10", failures);
+                int originalStep = Mathf.RoundToInt(originalValues[channel] * 10f);
+                float initialStored = channel == 0 ? settings.MasterVolume : channel == 1 ? settings.MusicVolume : settings.SfxVolume;
+                CheckUiInteraction(ReadDisplayedSettingValue(item) == originalStep && slider != null &&
+                                   Mathf.RoundToInt(slider.value) == originalStep &&
+                                   Mathf.Abs(initialStored - originalValues[channel]) < .0001f,
+                    item.name + " initial percentage label, slider and saved setting agree", failures);
 
-                for (int n = 0; n < 11 && ReadDisplayedSettingValue(item) != 0; n++)
-                {
-                    Click(previous);
-                    yield return null;
-                }
-                CheckVolumeValue(item, slider, settings, channel, 0, failures);
-
-                Click(previous);
+                DragUiVolumeSlider(slider, .5f, item.name + " slider receives a real pointer drag to midpoint", failures);
+                yield return null;
+                CheckVolumeValue(item, slider, settings, channel, 5, failures);
+                DragUiVolumeSlider(slider, 0f, item.name + " slider receives a real pointer drag to zero", failures);
                 yield return null;
                 CheckVolumeValue(item, slider, settings, channel, 0, failures);
-
-                for (int value = 1; value <= 10; value++)
-                {
-                    Click(next);
-                    yield return null;
-                    CheckVolumeValue(item, slider, settings, channel, value, failures);
-                }
-
-                Click(next);
+                DragUiVolumeSlider(slider, -.25f, item.name + " slider clamps a pointer drag below zero", failures);
+                yield return null;
+                CheckVolumeValue(item, slider, settings, channel, 0, failures);
+                DragUiVolumeSlider(slider, 1f, item.name + " slider receives a real pointer drag to ten", failures);
                 yield return null;
                 CheckVolumeValue(item, slider, settings, channel, 10, failures);
-
-                for (int value = 9; value >= 0; value--)
-                {
-                    Click(previous);
-                    yield return null;
-                    CheckVolumeValue(item, slider, settings, channel, value, failures);
-                }
-
-                Click(previous);
+                DragUiVolumeSlider(slider, 1.25f, item.name + " slider clamps a pointer drag above ten", failures);
                 yield return null;
-                CheckVolumeValue(item, slider, settings, channel, 0, failures);
+                CheckVolumeValue(item, slider, settings, channel, 10, failures);
             }
 
             for (int channel = 0; channel < rows.Length; channel++)
             {
                 var item = items.Single(candidate => candidate.name == rows[channel]);
-                var slider = item.GetComponentInChildren<Slider>(true);
-                var previous = ButtonIn(item, "ButtonPrevious");
-                var next = ButtonIn(item, "ButtonNext");
-                int target = originalValues[channel];
-                for (int step = 0; step < 10 && ReadDisplayedSettingValue(item) != target; step++)
-                {
-                    var arrow = ReadDisplayedSettingValue(item) > target ? previous : next;
-                    yield return WaitForUiButton(arrow, item.name + " volume arrow receives pointer input while restoring its original value");
-                    Click(arrow);
-                    yield return null;
-                }
-                CheckVolumeValue(item, slider, settings, channel, target, failures);
+                int target = Mathf.RoundToInt(originalValues[channel] * 10f);
+                DragUiVolumeSlider(sliders[channel], target / 10f,
+                    item.name + " slider receives a real pointer drag to restore its original step", failures);
+                yield return null;
+                CheckVolumeValue(item, sliders[channel], settings, channel, target, failures);
+            }
+
+            if (Mathf.Abs(settings.MasterVolume - originalValues[0]) > .0001f ||
+                Mathf.Abs(settings.MusicVolume - originalValues[1]) > .0001f ||
+                Mathf.Abs(settings.SfxVolume - originalValues[2]) > .0001f)
+            {
+                settings.SaveSettings(originalValues[1], originalValues[2], originalValues[0],
+                    settings.ResolutionsIndex, settings.IsFullscreen, settings.IsShowDamage);
+                for (int channel = 0; channel < rows.Length; channel++)
+                    items.Single(candidate => candidate.name == rows[channel])
+                        .SetValueWithoutNotify(Mathf.RoundToInt(originalValues[channel] * 10f));
+            }
+
+            for (int channel = 0; channel < rows.Length; channel++)
+            {
+                var item = items.Single(candidate => candidate.name == rows[channel]);
+                int step = Mathf.RoundToInt(originalValues[channel] * 10f);
+                float stored = channel == 0 ? settings.MasterVolume : channel == 1 ? settings.MusicVolume : settings.SfxVolume;
+                CheckUiInteraction(Mathf.Abs(stored - originalValues[channel]) < .0001f &&
+                                   ReadDisplayedSettingValue(item) == step,
+                    item.name + " exact saved volume and displayed slider step are restored", failures);
             }
 
             var close = ButtonIn(panel, "Button Close");
@@ -488,6 +504,44 @@ namespace DATN.Trial
             Click(close);
             yield return Wait(() => FindFirstObjectByType<SettingPanel>() == null,
                 "Settings closes after the volume boundary checks");
+        }
+
+        private bool DragUiVolumeSlider(Slider slider, float normalizedPosition, string detail,
+            List<string> failures)
+        {
+            if (slider == null || !slider.isActiveAndEnabled)
+            {
+                CheckUiInteraction(false, detail + " (slider is unavailable)", failures);
+                return false;
+            }
+
+            Canvas.ForceUpdateCanvases();
+            var pointer = PointerAt(slider.transform);
+            var hits = Raycast(pointer);
+            bool receivesPointer = hits.Count > 0 &&
+                                   ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject) == slider.gameObject &&
+                                   ExecuteEvents.GetEventHandler<IDragHandler>(hits[0].gameObject) == slider.gameObject;
+            CheckUiInteraction(receivesPointer, detail + " (top raycast reaches the Slider)", failures);
+            if (!receivesPointer) return false;
+
+            var rect = (RectTransform)slider.transform;
+            var canvas = slider.GetComponentInParent<Canvas>().rootCanvas;
+            Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            var localTarget = new Vector3(rect.rect.xMin + rect.rect.width * normalizedPosition,
+                rect.rect.center.y, 0f);
+            pointer.pressPosition = pointer.position;
+            pointer.pointerPressRaycast = hits[0];
+            pointer.pointerCurrentRaycast = hits[0];
+            ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.initializePotentialDrag);
+            ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerDownHandler);
+            Vector2 target = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(localTarget));
+            pointer.delta = target - pointer.position;
+            pointer.position = target;
+            ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.beginDragHandler);
+            ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.dragHandler);
+            ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.endDragHandler);
+            ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.pointerUpHandler);
+            return true;
         }
 
         private void CheckVolumeValue(SettingItem item, Slider slider, SettingsSO settings, int channel,
@@ -503,9 +557,15 @@ namespace DATN.Trial
 
         private static int ReadDisplayedSettingValue(SettingItem item)
         {
-            foreach (var label in item.GetComponentsInChildren<TMP_Text>(true))
-                if (int.TryParse(label.text.Trim(), out int value)) return value;
-            return -1;
+            string text = ReadDisplayedSettingText(item);
+            if (string.IsNullOrWhiteSpace(text)) return -1;
+            text = text.Trim();
+            if (!text.EndsWith("%", StringComparison.Ordinal))
+                return int.TryParse(text, out int value) ? value : -1;
+
+            string percentageText = text.Substring(0, text.Length - 1).Trim();
+            return int.TryParse(percentageText, out int percentage) && percentage >= 0 &&
+                   percentage <= 100 && percentage % 10 == 0 ? percentage / 10 : -1;
         }
 
         private static string ReadDisplayedSettingText(SettingItem item) =>
@@ -526,137 +586,156 @@ namespace DATN.Trial
             var resolutionRow = ConfiguredSettingItem(panel, "resolutionItem");
             var fullscreenRow = ConfiguredSettingItem(panel, "fullscreenItem");
             var showDamageRow = ConfiguredSettingItem(panel, "showDamageItem");
+            var languageRow = ConfiguredSettingItem(panel, "languageItem");
+            var resolutionDropdown = resolutionRow?.GetComponentInChildren<TMP_Dropdown>(true);
+            var fullscreenDropdown = fullscreenRow?.GetComponentInChildren<TMP_Dropdown>(true);
+            var showDamageDropdown = showDamageRow?.GetComponentInChildren<TMP_Dropdown>(true);
+            var languageDropdown = languageRow?.GetComponentInChildren<TMP_Dropdown>(true);
+            var dropdowns = panel.GetComponentsInChildren<TMP_Dropdown>(true);
             int originalResolutionIndex = settings.ResolutionsIndex;
             bool originalFullscreenSetting = settings.IsFullscreen;
             bool originalShowDamage = settings.IsShowDamage;
+            bool originalRecommendedDisplay = settings.UseRecommendedDisplay;
             float originalMasterVolume = settings.MasterVolume;
             float originalMusicVolume = settings.MusicVolume;
             float originalSfxVolume = settings.SfxVolume;
             int originalScreenWidth = Screen.width;
             int originalScreenHeight = Screen.height;
             FullScreenMode originalScreenMode = Screen.fullScreenMode;
-            Resolution[] resolutions = Screen.resolutions;
+            string originalLanguage = LanguageManager.GetCurrentCode();
+            Resolution[] resolutions = RecommendedSettings.DisplayModes();
 
             try
             {
-                CheckUiInteraction(resolutionRow != null && fullscreenRow != null,
-                    "Settings exposes its configured Resolution and Full Screen rows", failures);
+                bool controlsReady = dropdowns.Length == 4 && resolutionDropdown != null &&
+                                     fullscreenDropdown != null && showDamageDropdown != null && languageDropdown != null;
+                CheckUiInteraction(controlsReady,
+                    "Settings exposes four live Resolution, Full Screen, Show Damage and Language dropdowns", failures);
+                if (!controlsReady)
+                    yield break;
 
-                if (showDamageRow == null)
+                bool validIndex = resolutionDropdown != null && resolutions.Length == resolutionDropdown.options.Count &&
+                                  originalResolutionIndex >= 0 && originalResolutionIndex < resolutions.Length;
+                CheckUiInteraction(validIndex && resolutionDropdown.value == originalResolutionIndex &&
+                                   ReadDisplayedSettingText(resolutionRow) == DisplayResolution(resolutions[originalResolutionIndex]),
+                    "Resolution dropdown displays the configured SettingsSO mode, including a custom recommended mode", failures);
+                CheckUiInteraction(fullscreenDropdown.value == (originalFullscreenSetting ? 1 : 0) &&
+                                   ReadDisplayedSettingText(fullscreenRow) == BooleanSettingText(originalFullscreenSetting),
+                    "Full Screen dropdown displays its configured SettingsSO value", failures);
+                CheckUiInteraction(showDamageDropdown.value == (originalShowDamage ? 1 : 0) &&
+                                   ReadDisplayedSettingText(showDamageRow) == BooleanSettingText(originalShowDamage),
+                    "Show Damage dropdown displays its configured SettingsSO value", failures);
+                int originalLanguageIndex = LanguageDropdownIndex(languageDropdown, originalLanguage);
+                CheckUiInteraction(originalLanguageIndex >= 0 && languageDropdown.value == originalLanguageIndex &&
+                                   LanguageDropdownTextMatches(ReadDisplayedSettingText(languageRow), originalLanguage),
+                    "Language dropdown displays the currently selected VI/EN locale", failures);
+
+                if (!settings.IsFullscreen && Screen.fullScreen)
                 {
-                    Record("INFO", "Show Damage row is not configured on this Settings panel; row check skipped.");
+                    yield return SelectExpansionDropdown(fullscreenDropdown, 1);
+                    yield return Wait(() => settings.IsFullscreen && Screen.fullScreen,
+                        "Full Screen dropdown can enter fullscreen before returning to windowed mode");
                 }
+                if (settings.IsFullscreen || Screen.fullScreen)
+                {
+                    yield return SelectExpansionDropdown(fullscreenDropdown, 0);
+                    yield return Wait(() => !settings.IsFullscreen && !Screen.fullScreen,
+                        "Full Screen dropdown puts the resolution test in windowed mode");
+                }
+
+                int testIndex = FindSafeWindowedResolutionIndex(
+                    resolutions, originalResolutionIndex, originalScreenWidth, originalScreenHeight);
+                if (validIndex && !settings.IsFullscreen && !Screen.fullScreen && testIndex >= 0)
+                {
+                    var target = resolutions[testIndex];
+                    CheckUiInteraction(target.width <= originalScreenWidth && target.height <= originalScreenHeight,
+                        "Resolution test mode does not exceed the starting window dimensions", failures);
+                    yield return SelectExpansionDropdown(resolutionDropdown, testIndex);
+                    yield return Wait(() => settings.ResolutionsIndex == testIndex &&
+                                            Screen.width == target.width && Screen.height == target.height && !Screen.fullScreen,
+                        "Resolution dropdown applies a safe mode in windowed display");
+                    CheckUiInteraction(resolutionDropdown.value == testIndex &&
+                                       ReadDisplayedSettingText(resolutionRow) == DisplayResolution(target) &&
+                                       settings.ResolutionsIndex == testIndex && Screen.width == target.width &&
+                                       Screen.height == target.height && !Screen.fullScreen,
+                        "Resolution dropdown, SettingsSO and live Screen agree after pointer selection", failures);
+                    yield return SelectExpansionDropdown(resolutionDropdown, originalResolutionIndex);
+                    yield return Wait(() => settings.ResolutionsIndex == originalResolutionIndex &&
+                                            resolutionDropdown.value == originalResolutionIndex,
+                        "Resolution dropdown restores its original SettingsSO index");
+                }
+                else if (!validIndex)
+                    Record("INFO", "Resolution mode change skipped because the dropdown options do not match the saved mode index.");
                 else
-                {
-                    CheckUiInteraction(true, "Settings exposes its configured Show Damage row", failures);
-                }
+                    Record("INFO", "Resolution mode change skipped because no alternate windowed mode fits within the starting dimensions.");
 
-                if (resolutionRow != null)
-                {
-                    var previous = ButtonIn(resolutionRow, "ButtonPrevious");
-                    var next = ButtonIn(resolutionRow, "ButtonNext");
-                    yield return Wait(() => CanClick(previous) && CanClick(next),
-                        "Resolution arrows receive live pointer input");
-                    bool validIndex = originalResolutionIndex >= 0 && originalResolutionIndex < resolutions.Length;
-                    if (validIndex)
-                    {
-                        string expected = DisplayResolution(resolutions[originalResolutionIndex]);
-                        CheckUiInteraction(ReadDisplayedSettingText(resolutionRow) == expected,
-                            "Resolution row displays the configured SettingsSO resolution index", failures);
-                    }
+                yield return CheckUiBooleanDropdown(fullscreenDropdown, fullscreenRow, () => settings.IsFullscreen,
+                    settings.IsFullscreen, "Full Screen", true, failures);
+                yield return CheckUiBooleanDropdown(showDamageDropdown, showDamageRow, () => settings.IsShowDamage,
+                    originalShowDamage, "Show Damage", false, failures);
 
-                    int testIndex = -1;
-                    if (validIndex && !originalFullscreenSetting && !Screen.fullScreen)
-                    {
-                        foreach (int candidate in new[] { originalResolutionIndex - 1, originalResolutionIndex + 1 })
-                        {
-                            if (candidate >= 0 && candidate < resolutions.Length &&
-                                resolutions[candidate].width <= originalScreenWidth &&
-                                resolutions[candidate].height <= originalScreenHeight)
-                            {
-                                testIndex = candidate;
-                                break;
-                            }
-                        }
-                    }
+                string alternateLanguage = originalLanguage == "vi" ? "en" : "vi";
+                int alternateLanguageIndex = LanguageDropdownIndex(languageDropdown, alternateLanguage);
+                CheckUiInteraction(alternateLanguageIndex >= 0,
+                    "Language dropdown contains both Vietnamese and English options", failures);
+                yield return SelectExpansionDropdown(languageDropdown, alternateLanguageIndex);
+                yield return Wait(() => LanguageManager.GetCurrentCode() == alternateLanguage &&
+                                        LanguageDropdownIndex(languageDropdown, alternateLanguage) == languageDropdown.value &&
+                                        LanguageDropdownTextMatches(ReadDisplayedSettingText(languageRow), alternateLanguage),
+                    alternateLanguage.ToUpperInvariant() + " dropdown selection updates the locale and caption");
+                CheckUiInteraction(LanguageManager.GetCurrentCode() == alternateLanguage &&
+                                   LanguageDropdownTextMatches(ReadDisplayedSettingText(languageRow), alternateLanguage),
+                    alternateLanguage.ToUpperInvariant() + " language option applies the correct locale", failures);
 
-                    if (testIndex >= 0)
-                    {
-                        var arrow = testIndex < originalResolutionIndex ? previous : next;
-                        yield return WaitForUiButton(arrow, "Resolution arrow receives the live pointer for a safe windowed mode");
-                        Click(arrow);
-                        yield return Wait(() => settings.ResolutionsIndex == testIndex,
-                            "Resolution pointer click updates SettingsSO index");
-                        var targetResolution = resolutions[testIndex];
-                        yield return Wait(() => Screen.width == targetResolution.width &&
-                                                Screen.height == targetResolution.height &&
-                                                !Screen.fullScreen,
-                            "Resolution pointer click applies its safe windowed size");
-                        CheckUiInteraction(ReadDisplayedSettingText(resolutionRow) == DisplayResolution(targetResolution) &&
-                                           settings.ResolutionsIndex == testIndex &&
-                                           Screen.width == targetResolution.width && Screen.height == targetResolution.height,
-                            "Resolution row, SettingsSO and Screen agree after pointer input", failures);
+                int restoreLanguageIndex = LanguageDropdownIndex(languageDropdown, originalLanguage);
+                yield return SelectExpansionDropdown(languageDropdown, restoreLanguageIndex);
+                yield return Wait(() => LanguageManager.GetCurrentCode() == originalLanguage &&
+                                        LanguageDropdownIndex(languageDropdown, originalLanguage) == languageDropdown.value &&
+                                        LanguageDropdownTextMatches(ReadDisplayedSettingText(languageRow), originalLanguage),
+                    originalLanguage.ToUpperInvariant() + " dropdown selection restores the original locale");
 
-                        arrow = originalResolutionIndex < testIndex ? previous : next;
-                        for (int index = testIndex; index != originalResolutionIndex;
-                             index += originalResolutionIndex < testIndex ? -1 : 1)
-                        {
-                            yield return WaitForUiButton(arrow, "Resolution arrow receives the live pointer while restoring its original index");
-                            Click(arrow);
-                            yield return null;
-                        }
-                        yield return Wait(() => settings.ResolutionsIndex == originalResolutionIndex,
-                            "Resolution row restores its original SettingsSO index");
-                    }
-                    else
-                    {
-                        string reason = !validIndex ? "the saved resolution index is outside the available modes" :
-                            originalFullscreenSetting || Screen.fullScreen ? "the app is currently fullscreen" :
-                            "no neighboring mode fits within the starting window dimensions";
-                        Record("INFO", "Resolution mode change skipped because " + reason + ".");
-                    }
-                }
-
-                if (fullscreenRow != null)
-                    yield return CheckUiBooleanSetting(fullscreenRow, () => settings.IsFullscreen,
-                        originalFullscreenSetting, "Full Screen", true, failures);
-
-                if (showDamageRow != null)
-                    yield return CheckUiBooleanSetting(showDamageRow, () => settings.IsShowDamage,
-                        originalShowDamage, "Show Damage", false, failures);
+                if (settings.IsFullscreen != originalFullscreenSetting)
+                    yield return SelectExpansionDropdown(fullscreenDropdown, originalFullscreenSetting ? 1 : 0);
             }
             finally
             {
-                try
+                if (settings.ResolutionsIndex != originalResolutionIndex ||
+                    settings.IsFullscreen != originalFullscreenSetting ||
+                    settings.IsShowDamage != originalShowDamage ||
+                    Mathf.Abs(settings.MasterVolume - originalMasterVolume) > .0001f ||
+                    Mathf.Abs(settings.MusicVolume - originalMusicVolume) > .0001f ||
+                    Mathf.Abs(settings.SfxVolume - originalSfxVolume) > .0001f)
                 {
-                    RestoreUiSettingsRows(settings, resolutionRow, fullscreenRow, showDamageRow,
+                    settings.SaveSettings(originalMusicVolume, originalSfxVolume, originalMasterVolume,
                         originalResolutionIndex, originalFullscreenSetting, originalShowDamage);
                 }
-                finally
-                {
-                    Screen.SetResolution(originalScreenWidth, originalScreenHeight, originalScreenMode);
-                    if (settings != null &&
-                        (settings.ResolutionsIndex != originalResolutionIndex ||
-                         settings.IsFullscreen != originalFullscreenSetting || settings.IsShowDamage != originalShowDamage))
-                    {
-                        settings.SaveSettings(originalMusicVolume, originalSfxVolume, originalMasterVolume,
-                            originalResolutionIndex, originalFullscreenSetting, originalShowDamage);
-                    }
-                }
+                RestoreRecommendedDisplayFlag(settings, originalRecommendedDisplay);
+                RestoreUiLanguageImmediately(originalLanguage);
+                Screen.SetResolution(originalScreenWidth, originalScreenHeight, originalScreenMode);
             }
 
             yield return Wait(() => settings.ResolutionsIndex == originalResolutionIndex &&
                                     settings.IsFullscreen == originalFullscreenSetting &&
                                     settings.IsShowDamage == originalShowDamage &&
+                                    settings.UseRecommendedDisplay == originalRecommendedDisplay &&
+                                    Mathf.Abs(settings.MasterVolume - originalMasterVolume) < .0001f &&
+                                    Mathf.Abs(settings.MusicVolume - originalMusicVolume) < .0001f &&
+                                    Mathf.Abs(settings.SfxVolume - originalSfxVolume) < .0001f &&
+                                    LanguageManager.GetCurrentCode() == originalLanguage &&
                                     Screen.width == originalScreenWidth && Screen.height == originalScreenHeight &&
                                     Screen.fullScreenMode == originalScreenMode,
-                "Settings rows and the original screen mode are restored");
+                "Settings values, language and the original screen mode are restored");
             CheckUiInteraction(settings.ResolutionsIndex == originalResolutionIndex &&
                                settings.IsFullscreen == originalFullscreenSetting &&
                                settings.IsShowDamage == originalShowDamage &&
+                               settings.UseRecommendedDisplay == originalRecommendedDisplay &&
+                               Mathf.Abs(settings.MasterVolume - originalMasterVolume) < .0001f &&
+                               Mathf.Abs(settings.MusicVolume - originalMusicVolume) < .0001f &&
+                               Mathf.Abs(settings.SfxVolume - originalSfxVolume) < .0001f &&
+                               LanguageManager.GetCurrentCode() == originalLanguage &&
                                Screen.width == originalScreenWidth && Screen.height == originalScreenHeight &&
                                Screen.fullScreenMode == originalScreenMode,
-                "Resolution, Full Screen, Show Damage and original app display settings are restored", failures);
+                "Resolution, Full Screen, Show Damage, Language and exact original settings are restored", failures);
 
             var close = ButtonIn(panel, "Button Close");
             yield return WaitForUiButton(close, "Settings Close receives the live pointer after other-setting checks");
@@ -665,61 +744,33 @@ namespace DATN.Trial
                 "Settings closes after other-setting checks");
         }
 
-        private IEnumerator CheckUiBooleanSetting(SettingItem item, Func<bool> read, bool original,
-            string label, bool checkScreenFullscreen, List<string> failures)
+        private IEnumerator CheckUiBooleanDropdown(TMP_Dropdown dropdown, SettingItem item, Func<bool> read,
+            bool original, string label, bool checkScreenFullscreen, List<string> failures)
         {
-            var previous = ButtonIn(item, "ButtonPrevious");
-            var next = ButtonIn(item, "ButtonNext");
-            yield return Wait(() => CanClick(previous) && CanClick(next),
-                label + " arrows receive live pointer input");
-            string originalText = BooleanSettingText(original);
-            CheckUiInteraction(ReadDisplayedSettingText(item) == originalText,
-                label + " row displays its original SettingsSO value", failures);
+            int originalIndex = original ? 1 : 0;
+            int changedIndex = original ? 0 : 1;
+            CheckUiInteraction(dropdown.value == originalIndex &&
+                               ReadDisplayedSettingText(item) == BooleanSettingText(original),
+                label + " dropdown displays its original SettingsSO value", failures);
 
+            yield return SelectExpansionDropdown(dropdown, changedIndex);
             bool changed = !original;
-            var changeButton = changed ? next : previous;
-            yield return WaitForUiButton(changeButton, label + " arrow receives the live pointer to change its value");
-            Click(changeButton);
-            yield return Wait(() => read() == changed,
-                label + " pointer click updates SettingsSO");
-            if (checkScreenFullscreen)
-                yield return Wait(() => Screen.fullScreen == changed,
-                    label + " pointer click updates Screen.fullScreen");
-            CheckUiInteraction(read() == changed && ReadDisplayedSettingText(item) == BooleanSettingText(changed) &&
+            yield return Wait(() => read() == changed && dropdown.value == changedIndex &&
+                                    (!checkScreenFullscreen || Screen.fullScreen == changed),
+                label + " dropdown pointer selection updates SettingsSO and applicable Screen state");
+            CheckUiInteraction(read() == changed && dropdown.value == changedIndex &&
+                               ReadDisplayedSettingText(item) == BooleanSettingText(changed) &&
                                (!checkScreenFullscreen || Screen.fullScreen == changed),
-                label + " row, SettingsSO and applicable Screen state agree after pointer input", failures);
+                label + " dropdown, SettingsSO and applicable Screen state agree after pointer input", failures);
 
-            var restoreButton = original ? next : previous;
-            yield return WaitForUiButton(restoreButton, label + " arrow receives the live pointer to restore its value");
-            Click(restoreButton);
-            yield return Wait(() => read() == original,
-                label + " pointer click restores the original SettingsSO value");
-            if (checkScreenFullscreen)
-                yield return Wait(() => Screen.fullScreen == original,
-                    label + " pointer click restores the original Screen.fullScreen state");
-            CheckUiInteraction(read() == original && ReadDisplayedSettingText(item) == originalText &&
+            yield return SelectExpansionDropdown(dropdown, originalIndex);
+            yield return Wait(() => read() == original && dropdown.value == originalIndex &&
+                                    (!checkScreenFullscreen || Screen.fullScreen == original),
+                label + " dropdown pointer selection restores its original value");
+            CheckUiInteraction(read() == original && dropdown.value == originalIndex &&
+                               ReadDisplayedSettingText(item) == BooleanSettingText(original) &&
                                (!checkScreenFullscreen || Screen.fullScreen == original),
-                label + " row and SettingsSO return to their original value", failures);
-        }
-
-        private static void RestoreUiSettingsRows(SettingsSO settings, SettingItem resolutionRow,
-            SettingItem fullscreenRow, SettingItem showDamageRow, int originalResolutionIndex,
-            bool originalFullscreen, bool originalShowDamage)
-        {
-            if (settings == null) return;
-            if (resolutionRow != null && originalResolutionIndex >= 0 &&
-                originalResolutionIndex < Screen.resolutions.Length)
-            {
-                var previous = ButtonIn(resolutionRow, "ButtonPrevious");
-                var next = ButtonIn(resolutionRow, "ButtonNext");
-                for (int step = 0; settings.ResolutionsIndex != originalResolutionIndex &&
-                     step < Screen.resolutions.Length + 1; step++)
-                    Click(settings.ResolutionsIndex > originalResolutionIndex ? previous : next);
-            }
-            if (fullscreenRow != null && settings.IsFullscreen != originalFullscreen)
-                Click(ButtonIn(fullscreenRow, originalFullscreen ? "ButtonNext" : "ButtonPrevious"));
-            if (showDamageRow != null && settings.IsShowDamage != originalShowDamage)
-                Click(ButtonIn(showDamageRow, originalShowDamage ? "ButtonNext" : "ButtonPrevious"));
+                label + " dropdown and SettingsSO return to their original value", failures);
         }
 
         private static SettingItem ConfiguredSettingItem(SettingPanel panel, string fieldName)
@@ -727,6 +778,64 @@ namespace DATN.Trial
             var field = typeof(SettingPanel).GetField(fieldName,
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             return field?.GetValue(panel) as SettingItem;
+        }
+
+        private static int FindSafeWindowedResolutionIndex(Resolution[] modes, int originalIndex,
+            int startingWidth, int startingHeight)
+        {
+            int result = -1;
+            long largestSafeArea = -1;
+            for (int index = 0; index < modes.Length; index++)
+            {
+                var mode = modes[index];
+                if (index == originalIndex || mode.width <= 0 || mode.height <= 0 ||
+                    mode.width > startingWidth || mode.height > startingHeight)
+                    continue;
+                long area = (long)mode.width * mode.height;
+                if (area > largestSafeArea)
+                {
+                    result = index;
+                    largestSafeArea = area;
+                }
+            }
+            return result;
+        }
+
+        private static int LanguageDropdownIndex(TMP_Dropdown dropdown, string language)
+        {
+            if (dropdown == null) return -1;
+            for (int index = 0; index < dropdown.options.Count; index++)
+                if (LanguageDropdownTextMatches(dropdown.options[index].text, language)) return index;
+            return -1;
+        }
+
+        private static bool LanguageDropdownTextMatches(string text, string language)
+        {
+            if (string.IsNullOrWhiteSpace(text) || string.IsNullOrWhiteSpace(language)) return false;
+            string value = text.Trim();
+            return language.Equals("vi", StringComparison.OrdinalIgnoreCase)
+                ? value.IndexOf("Vietnamese", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                  value.IndexOf("Tiếng Việt", StringComparison.OrdinalIgnoreCase) >= 0
+                : language.Equals("en", StringComparison.OrdinalIgnoreCase) &&
+                  (value.Equals("English", StringComparison.OrdinalIgnoreCase) ||
+                   value.IndexOf("Tiếng Anh", StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        private static void RestoreRecommendedDisplayFlag(SettingsSO settings, bool originalValue)
+        {
+            if (settings == null || settings.UseRecommendedDisplay == originalValue) return;
+            var configField = typeof(SettingsSO).GetField("mSettingConfig",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var config = configField?.GetValue(settings);
+            config?.GetType().GetField("UseRecommendedDisplay")?.SetValue(config, originalValue);
+        }
+
+        private static void RestoreUiLanguageImmediately(string language)
+        {
+            if (LanguageManager.GetCurrentCode() == language) return;
+            var locale = UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales?.Locales?
+                .FirstOrDefault(candidate => candidate.Identifier.Code.Equals(language, StringComparison.OrdinalIgnoreCase));
+            if (locale != null) LanguageManager.Instance?.SetLanguage(locale);
         }
 
         private static string BooleanSettingText(bool value) =>

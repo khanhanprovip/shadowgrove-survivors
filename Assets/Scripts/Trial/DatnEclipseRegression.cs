@@ -34,7 +34,7 @@ namespace DATN.Trial
             yield return new WaitForSecondsRealtime(.5f);
             yield return CaptureFrame("eclipse-characters-en");
             var characters=FindFirstObjectByType<CharacterSelectPanel>();
-            Require(characters.transform.Find("Forest_HeroDetail/Forest_HeroPreviewPortrait")?.GetComponent<Image>()?.sprite!=null,"Large selected hero portrait is populated");
+            Require(characters.GetComponentsInChildren<CharacterItem>().Length==3 && characters.GetComponentsInChildren<CharacterItem>().All(item=>item.transform.Find("CharacterImage")?.GetComponent<Image>()?.sprite!=null),"Approved Oath roster renders all three real hero portraits");
             Click(ButtonIn(characters,"ButtonBack"));
             yield return WaitForMenu();
             yield return EnterRound(0,"Rowan",true);

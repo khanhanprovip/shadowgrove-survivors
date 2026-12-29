@@ -110,7 +110,7 @@ namespace DATN.Trial
                 Require(Mathf.Abs(first[1].y-second[1].y)<2&&Mathf.Abs(first[1].y-third[1].y)<2&&first[2].x<second[0].x&&second[2].x<third[0].x,"Stage atlas renders three separate columns on the first row");
                 foreach(var item in items)PanelContains((RectTransform)item.transform,scroll.viewport,"Stage card has no horizontal clipping",horizontalOnly:true);
                 var bar=scroll.verticalScrollbar;
-                Require(bar!=null&&((RectTransform)bar.transform).rect.width<=12,"Scrollbar is slim");
+                Require(bar!=null&&((RectTransform)bar.transform).rect.width<=24,"Oath scrollbar stays within its 24-reference-pixel interaction gutter");
                 var v=new Vector3[4];var b=new Vector3[4];scroll.viewport.GetWorldCorners(v);((RectTransform)bar.transform).GetWorldCorners(b);
                 Require(v[2].x<b[0].x,"Scrollbar has its own gutter outside the cards");
                 scroll.verticalNormalizedPosition=1;yield return null;

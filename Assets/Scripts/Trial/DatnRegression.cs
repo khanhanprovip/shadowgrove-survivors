@@ -137,6 +137,7 @@ namespace DATN.Trial
                 case "panel-layout":yield return CheckPanelLayout();break;
                 case "readability":yield return CheckReadability();break;
                 case "eclipse-ui":yield return CheckEclipseUi();break;
+                case "oath-ui":yield return CheckOathUi();break;
                 case "campaign-bosses":yield return CheckCampaignBosses();break;
                 case "boss-rush":yield return CheckBossRush();break;
                 case "level-heal":yield return CheckLevelHeal();break;
@@ -807,7 +808,7 @@ namespace DATN.Trial
                     foreach (var attribute in panel.GetComponentsInChildren<PowerUpAttributeUpgrade>())
                     {
                         var rect = (RectTransform)attribute.transform;
-                        Require(rect.rect.width >= 250 && rect.rect.height >= 100, "Permanent-upgrade tile keeps usable dimensions");
+                        Require(rect.rect.width >= 250 && rect.rect.height * panel.GetComponentInParent<Canvas>().scaleFactor >= 44, "Oath permanent-upgrade tile retains a 44-pixel minimum pointer target");
                         var pointer = PointerAt(attribute.transform);
                         var hits = Raycast(pointer);
                         Require(hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerDownHandler>(hits[0].gameObject) == attribute.gameObject,
@@ -829,6 +830,11 @@ namespace DATN.Trial
                 var settings = FindFirstObjectByType<SettingPanel>();
                 Require(settings != null && settings.GetComponentsInChildren<Slider>().Length == 3, "Three real volume sliders exist");
                 var optionLabels = settings.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray();
+                var readableTitles=language=="vi"
+                    ?new[]{"Âm lượng chung","Âm lượng nhạc","Âm lượng hiệu ứng","Độ phân giải","Toàn màn hình","Hiện số sát thương","Ngôn ngữ"}
+                    :new[]{"Master volume","Music volume","Sound effects","Resolution","Fullscreen","Show damage","Language"};
+                Require(readableTitles.All(title=>optionLabels.Contains(title)),
+                    language+": settings use readable localized labels rather than internal PascalCase keys");
                 Require(optionLabels.Contains(language == "vi" ? "Tiếng Việt" : "English"),
                     language + ": language option uses a localized display name");
                 Require(language != "vi" || (!optionLabels.Contains("OFF") && !optionLabels.Contains("ON") &&
@@ -892,6 +898,10 @@ namespace DATN.Trial
             yield return new WaitForSecondsRealtime(0.2f);
             Canvas.ForceUpdateCanvases();
             var panelRect = (RectTransform)FindFirstObjectByType<UpgradeSkillPanel>().transform;
+            var dimmer=panelRect.GetComponent<Image>();
+            Require(dimmer!=null && Mathf.Approximately(dimmer.color.a,1f) &&
+                    dimmer.type==Image.Type.Simple && dimmer.sprite==DATN.UI.ForestUI.WhiteSprite,
+                "Skill selection fully covers pause copy behind the cards with an opaque dimmer");
             foreach (var card in FindObjectsByType<UpgradeSkillItem>(FindObjectsSortMode.None))
             {
                 var cardRect = (RectTransform)card.transform;

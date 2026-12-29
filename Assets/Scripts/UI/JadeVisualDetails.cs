@@ -29,7 +29,7 @@ namespace DATN.UI
             var timer = GameObject.Find("TrialTimeHud");
             if (timer != null && Mark(timer.transform))
             {
-                ForestUI.Place(timer.transform, .385f, .885f, .615f, .98f);
+                ForestUI.Place(timer.transform, .415f, .868f, .585f, .956f);
                 var label = timer.GetComponent<TMP_Text>();
                 if (label != null) { label.color=ForestUI.Ink; label.fontSize=39; label.enableAutoSizing=true; label.fontSizeMin=28; label.fontSizeMax=39; }
             }

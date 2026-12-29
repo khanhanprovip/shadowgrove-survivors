@@ -98,7 +98,7 @@ namespace DATN.Trial
                 Require(((RectTransform)hud).rect.height>=30,"EXP bar has a readable height in reference pixels");
                 Require(((RectTransform)hud).anchorMin.y>=.78f&&((RectTransform)hud).anchorMax.y<=.85f,"EXP is inside the upper-left status area instead of the bottom screen edge");
                 Require(!label.isTextOverflowing,"EXP label stays inside its bar");
-                yield return CaptureFrame("exp-"+Mathf.RoundToInt(fraction*100));
+                yield return CaptureExpGameplay("exp-"+Mathf.RoundToInt(fraction*100));
             }
             stats.ModifyValue("Exp",cost-stats.GetValue("Exp"));yield return null;yield return null;
             Require(stats.GetValue("Level")==level+1,"Crossing the EXP threshold advances the level");
@@ -114,6 +114,16 @@ namespace DATN.Trial
             stats.ModifyValue("Exp",27-stats.GetValue("Exp"));yield return null;
             yield return RoundTripCurrentRun("exp-checkpoint-restored");yield return null;yield return null;
             Require(_round.PlayerStat.GetValue("Exp")==27&&FindFirstObjectByType<MainPanel>().transform.Find("Level").GetComponentInChildren<TMP_Text>().text.Contains("27 /"),"Checkpoint restores remaining EXP and its visible readout");
+            yield return CaptureExpGameplay("exp-checkpoint-hud-restored");
+        }
+
+        private IEnumerator CaptureExpGameplay(string name)
+        {
+            bool paused=_round.IsPaused;
+            if(paused)_round.Resume();
+            yield return CaptureFrame(name);
+            if(paused&&!_round.IsPaused)_round.Pause();
+            yield return null;
         }
     }
 }

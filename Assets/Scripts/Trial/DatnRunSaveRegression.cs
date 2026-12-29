@@ -155,7 +155,10 @@ namespace DATN.Trial
             boss.SetEncounterHealth(100000); // QA durability, not a product balance change.
             yield return Wait(()=>boss.GetComponent<BossBrain>().CastAge>1.2f&&FindObjectsByType<BossHazard>(FindObjectsSortMode.None).Length>0,"Boss cast is in flight before saving");
             var starter=manager.OwnedSkills.Single(s=>s.Key=="ToNearestSkill");
-            boss.transform.position=_round.GlobalConfig.GlobalPlayer.transform.position+Vector3.right*4;
+            // Keep the target inside Lyra's range while leaving time for the
+            // signature projectile to remain in flight before it reaches the
+            // boss's oversized hurtbox.
+            boss.transform.position=_round.GlobalConfig.GlobalPlayer.transform.position+Vector3.right*6;
             var cast=FindObjectsByType<ToNearestSkillCast>(FindObjectsSortMode.None).Single();cast.Cast(starter);
             var pool=FindFirstObjectByType<StageManager>().RunPool;
             var incoming=pool.Request("BlueMagic");incoming.transform.position=_round.GlobalConfig.GlobalPlayer.transform.position+new Vector3(-5,2,0);incoming.GetComponent<EnemyMagic>().Init(8,Vector3.right);
@@ -164,7 +167,7 @@ namespace DATN.Trial
             yield return new WaitForSeconds(.14f);
             _round.GlobalConfig.CurrentGetGold+=37;
             _round.Pause();yield return null;yield return null;
-            Require(FindObjectsByType<SkillBase>(FindObjectsSortMode.None).Length>0,"Player missiles are present at save time");
+            Require(FindObjectsByType<ToNearestSkill>(FindObjectsSortMode.None).Length>0,"ToNearest starter projectile is present at save time");
             var button=GameObject.Find("SaveRunBtn").GetComponent<Button>();yield return Wait(()=>CanClick(button),"Save button can be clicked");Click(button);
             yield return Wait(()=>ConfirmationDialog.IsOpen,"Save confirmation opens after clicking Save & Main Menu");
             var confirmation=GameObject.Find("ConfirmationDialog");

@@ -264,7 +264,7 @@ namespace DATN.UI
             var plate = GetComponent<Image>() ?? gameObject.AddComponent<Image>();
             plate.sprite = ForestUI.Art("Panel");
             plate.type = plate.sprite != null && plate.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
-            plate.color = new Color(0.025f, 0.07f, 0.075f, 0.96f);
+            plate.color = ForestUI.Surface;
             plate.raycastTarget = false;
             ForestUI.Place(transform, 0.825f, 0.58f, 0.975f, 0.82f);
 
@@ -321,6 +321,9 @@ namespace DATN.UI
 
         private void Update()
         {
+            // Localized copy follows the same frame as the other HUD labels;
+            // expensive topology/actor updates keep their existing 10 Hz cadence.
+            RefreshLegendLanguage();
             if(UnityEngine.InputSystem.Keyboard.current?.mKey.wasPressedThisFrame==true)ToggleExpanded();
         }
 
@@ -502,7 +505,7 @@ namespace DATN.UI
             var background = _statsPanel.GetComponent<Image>();
             background.sprite = ForestUI.Art("Panel");
             background.type = background.sprite != null && background.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
-            background.color = new Color(0.01f, 0.04f, 0.05f, 0.98f);
+            background.color = ForestUI.Surface;
             background.raycastTarget = false;
 
             var title = ForestUI.Label(_statsPanel.transform, "PauseStatsTitle", "CHỈ SỐ TRONG TRẬN", "RUN STATS", 29f,
