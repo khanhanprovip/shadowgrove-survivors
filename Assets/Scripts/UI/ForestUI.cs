@@ -87,6 +87,7 @@ namespace DATN.UI
             b.transition=Selectable.Transition.ColorTint;
             var c=b.colors;c.normalColor=Color.white;c.selectedColor=new Color(1.12f,1.10f,.94f);c.highlightedColor=new Color(1.22f,1.18f,1.02f);c.pressedColor=new Color(.75f,.67f,.46f);c.disabledColor=primary?new Color(.80f,.80f,.80f,1f):new Color(.48f,.47f,.40f,.72f);c.fadeDuration=.12f;b.colors=c;
             var effect=b.transform.Find("SelectEffect");if(effect!=null)effect.gameObject.SetActive(false);
+            OathInteractionFeedback.Bind(b.gameObject);
             foreach(var l in b.GetComponentsInChildren<TMP_Text>(true)){EclipseTypography.Apply(l);l.color=primary?Dark:Ink;l.enableAutoSizing=true;l.fontSizeMin=20;l.fontSizeMax=28;l.alignment=TextAlignmentOptions.Center;l.raycastTarget=false;Place(l.transform,.04f,.05f,.96f,.95f);}
             foreach(var l in b.GetComponentsInChildren<Text>(true)){l.color=primary?Dark:Ink;l.resizeTextForBestFit=true;l.resizeTextMinSize=20;l.resizeTextMaxSize=28;l.alignment=TextAnchor.MiddleCenter;l.raycastTarget=false;Place(l.transform,.04f,.05f,.96f,.95f);}
         }
@@ -494,15 +495,14 @@ namespace DATN.UI
         }
         public void Set(bool selected){if(strip!=null)strip.gameObject.SetActive(selected);if(check!=null)check.gameObject.SetActive(selected);}
     }
-    public sealed class EclipseCharacterRow:MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
+    public sealed class EclipseCharacterRow:MonoBehaviour
     {
-        public CharacterItem Item;private EclipseSelectionMarker marker;private bool hovering;
-        public void OnPointerEnter(PointerEventData eventData){hovering=true;}
-        public void OnPointerExit(PointerEventData eventData){hovering=false;}
+        public CharacterItem Item;private EclipseSelectionMarker marker;
         private void LateUpdate()
         {
             if(Item==null)return;if(marker==null){marker=GetComponent<EclipseSelectionMarker>()??gameObject.AddComponent<EclipseSelectionMarker>();marker.Bind(transform,.006f,.90f,.98f,.93f,.97f);}
-            if(Item.BackgroundImage!=null)Item.BackgroundImage.color=hovering?new Color(1.05f,1.09f,1.08f,1f):Color.white;marker.Set(Item.IsSelected);
+            if(Item.BackgroundImage!=null)Item.BackgroundImage.color=Color.white;marker.Set(Item.IsSelected);
+            OathInteractionFeedback.Bind(gameObject).SetCardSelected(Item.IsSelected);
         }
     }
     public sealed class EclipseCharacterLayout:MonoBehaviour
@@ -533,30 +533,27 @@ namespace DATN.UI
             _=>vi?"Xạ thủ cơ động":"Mobile ranger"
         };
     }
-    public sealed class EclipseLevelTile:MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
+    public sealed class EclipseLevelTile:MonoBehaviour
     {
-        public LevelItem Item;private EclipseSelectionMarker marker;private bool hovering;
-        public void OnPointerEnter(PointerEventData eventData){hovering=true;}
-        public void OnPointerExit(PointerEventData eventData){hovering=false;}
+        public LevelItem Item;private EclipseSelectionMarker marker;
         private void LateUpdate()
         {
             if(Item==null)return;if(marker==null){marker=GetComponent<EclipseSelectionMarker>()??gameObject.AddComponent<EclipseSelectionMarker>();marker.Bind(transform,.012f,.90f,.98f,.58f,.91f);}
-            if(Item.BackgroundImage!=null)Item.BackgroundImage.color=hovering?new Color(1.05f,1.09f,1.08f,1f):Color.white;marker.Set(Item.IsSelected);
+            if(Item.BackgroundImage!=null)Item.BackgroundImage.color=Color.white;marker.Set(Item.IsSelected);
+            OathInteractionFeedback.Bind(gameObject).SetCardSelected(Item.IsSelected);
         }
     }
-    public sealed class EclipsePermanentTile:MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
+    public sealed class EclipsePermanentTile:MonoBehaviour
     {
-        private Image surface;private EclipseSelectionMarker marker;private PowerUpAttributeUpgrade item;private bool hovering;
-        public void OnPointerEnter(PointerEventData eventData){hovering=true;}
-        public void OnPointerExit(PointerEventData eventData){hovering=false;}
+        private Image surface;private EclipseSelectionMarker marker;private PowerUpAttributeUpgrade item;
         public void Initialize(PowerUpAttributeUpgrade upgrade,Image hitSurface)
         {
             if(item==upgrade&&surface==hitSurface&&marker!=null)return;item=upgrade;surface=hitSurface;
             marker=GetComponent<EclipseSelectionMarker>()??gameObject.AddComponent<EclipseSelectionMarker>();marker.Bind(transform,.012f,.86f,.97f,.60f,.94f);
             marker.Set(false);
         }
-        public void SetSelected(bool selected){if(marker!=null)marker.Set(selected);}
-        private void LateUpdate(){if(surface!=null)surface.color=hovering?new Color(1.05f,1.09f,1.08f,1f):Color.white;}
+        public void SetSelected(bool selected){if(marker!=null)marker.Set(selected);OathInteractionFeedback.Bind(gameObject).SetCardSelected(selected);}
+        private void LateUpdate(){if(surface!=null)surface.color=Color.white;}
     }
     public sealed class EclipsePermanentLayout:MonoBehaviour
     {

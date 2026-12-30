@@ -25,13 +25,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9188030397007347074}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9188030397007347068
 MonoBehaviour:
@@ -64,17 +64,18 @@ MonoBehaviour:
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: 384ebb0d4982e334381026d0b38b0621, type: 3}
-  m_PointAction: {fileID: 0}
-  m_MoveAction: {fileID: -6051538590082338457, guid: 384ebb0d4982e334381026d0b38b0621, type: 3}
-  m_SubmitAction: {fileID: -1876787423063650946, guid: 384ebb0d4982e334381026d0b38b0621, type: 3}
-  m_CancelAction: {fileID: 6380988589866200652, guid: 384ebb0d4982e334381026d0b38b0621, type: 3}
-  m_LeftClickAction: {fileID: 8159624000241312163, guid: 384ebb0d4982e334381026d0b38b0621, type: 3}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: a88ab0a605b729b44869c8032f353103, type: 3}
+  m_PointAction: {fileID: 4657195613605186234, guid: a88ab0a605b729b44869c8032f353103, type: 3}
+  m_MoveAction: {fileID: -2153057896115842802, guid: a88ab0a605b729b44869c8032f353103, type: 3}
+  m_SubmitAction: {fileID: -1876787423063650946, guid: a88ab0a605b729b44869c8032f353103, type: 3}
+  m_CancelAction: {fileID: 6380988589866200652, guid: a88ab0a605b729b44869c8032f353103, type: 3}
+  m_LeftClickAction: {fileID: 8159624000241312163, guid: a88ab0a605b729b44869c8032f353103, type: 3}
   m_MiddleClickAction: {fileID: 0}
-  m_RightClickAction: {fileID: -4250891401435834712, guid: 384ebb0d4982e334381026d0b38b0621, type: 3}
-  m_ScrollWheelAction: {fileID: 0}
+  m_RightClickAction: {fileID: -4250891401435834712, guid: a88ab0a605b729b44869c8032f353103, type: 3}
+  m_ScrollWheelAction: {fileID: 7538113828735133343, guid: a88ab0a605b729b44869c8032f353103, type: 3}
   m_TrackedDevicePositionAction: {fileID: 0}
   m_TrackedDeviceOrientationAction: {fileID: 0}
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6

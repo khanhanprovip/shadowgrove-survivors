@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "run": "20261230-140535-verify-34852",
+      "case": "01-hover-feedback-1280x800",
+      "suite": "hover-feedback",
+      "assertions": 103,
+      "status": "PASS"
+    },
+    {
+      "run": "20261230-140535-verify-34852",
+      "case": "02-ui-interactions-1280x800",
+      "suite": "ui-interactions",
+      "assertions": 158,
+      "status": "PASS"
+    },
+    {
+      "run": "20261230-140535-verify-34852",
+      "case": "03-oath-ui-1280x800",
+      "suite": "oath-ui",
+      "assertions": 95,
+      "status": "PASS"
+    },
+    {
+      "run": "20261230-140535-verify-34852",
+      "case": "04-pause-lock-layout-1280x800",
+      "suite": "pause-lock-layout",
+      "assertions": 78,
+      "status": "PASS"
+    },
+    {
+      "run": "20261230-140535-verify-34852",
+      "case": "05-expansion-ui-1280x800",
+      "suite": "expansion-ui",
+      "assertions": 148,
+      "status": "PASS"
+    },
+    {
+      "run": "20261230-140535-verify-34852",
+      "case": "06-expansion-settings-read-1280x800",
+      "suite": "expansion-settings-read",
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "run": "20261230-140911-test-19020",
+      "case": "01-hover-feedback-1280x720",
+      "suite": "hover-feedback",
+      "assertions": 103,
+      "status": "PASS"
+    },
+    {
+      "run": "20261230-140958-test-43492",
+      "case": "01-hover-feedback-1920x1080",
+      "suite": "hover-feedback",
+      "assertions": 103,
+      "status": "PASS"
+    }
+  ],
+  "suiteRuns": 8,
+  "assertions": 793,
+  "resolutions": [
+    "1280x720",
+    "1280x800",
+    "1920x1080"
+  ],
+  "buildAssemblySha256": "6ab3ec0170f08e5fa9b66d855bc5e0bbe7151cc9ecbaeb447a6a3ca23fae3a4b",
+  "buildInputFilesVerified": 3330,
+  "runtimeFiles": 193,
+  "originalInputActionsPreserved": true,
+  "limits": [
+    "Wheel/content-drag/scrollbar-drag were driven through the Input System on the stage list; pause/settings use existing regression suites.",
+    "No long-duration performance benchmark or additional-GPU test.",
+    "Existing ComputeBuffer disposal warning at Player shutdown remains documented."
+  ],
+  "fixedBugs": [
+    "Near-black multiplicative hover tint was barely visible; added nonblocking whole-card gold illumination and selection frame.",
+    "Missing ScrollWheel action/binding prevented native wheel input; added Menus/ScrollWheel and repaired shared EventSystem action references.",
+    "Departure briefing separated portrait, name and skills; regrouped them inside a hero card and a separate stage briefing."
+  ]
+}

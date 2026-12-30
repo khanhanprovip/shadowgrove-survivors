@@ -102,7 +102,7 @@ namespace DATN.Trial
             _selection = Resources.FindObjectsOfTypeAll<LevelAndCharacterSO>().Single(
                 asset => asset.name == "LevelAndCharacterSO");
 
-            if(suite!="expansion-campaign"&&suite!="expansion-endless"&&suite!="expansion-progress-read"&&suite!="pause-lock-layout")
+            if(suite!="expansion-campaign"&&suite!="expansion-endless"&&suite!="expansion-progress-read"&&suite!="pause-lock-layout"&&suite!="hover-feedback"&&suite!="scroll-input")
             {
                 Require(!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DATN_TEST_PROFILE_DIR")),"Stage inspection uses an isolated QA profile");
                 Require(CampaignProgress.UnlockThrough(9),"QA fixture unlocks stages for unrelated stage/UI inspection");
@@ -138,6 +138,8 @@ namespace DATN.Trial
                 case "readability":yield return CheckReadability();break;
                 case "eclipse-ui":yield return CheckEclipseUi();break;
                 case "oath-ui":yield return CheckOathUi();break;
+                case "hover-feedback":yield return CheckHoverFeedback();break;
+                case "scroll-input":yield return CheckHoverFeedback(true);break;
                 case "campaign-bosses":yield return CheckCampaignBosses();break;
                 case "boss-rush":yield return CheckBossRush();break;
                 case "level-heal":yield return CheckLevelHeal();break;
