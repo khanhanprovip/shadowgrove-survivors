@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "run": "20261231-000041-verify-16840",
+      "case": "01-panel-layout-1280x800",
+      "suite": "panel-layout",
+      "assertions": 370,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000041-verify-16840",
+      "case": "02-hover-feedback-1280x800",
+      "suite": "hover-feedback",
+      "assertions": 153,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000041-verify-16840",
+      "case": "03-roster-expansion-1280x800",
+      "suite": "roster-expansion",
+      "assertions": 52,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000041-verify-16840",
+      "case": "04-oath-ui-1280x800",
+      "suite": "oath-ui",
+      "assertions": 95,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000041-verify-16840",
+      "case": "05-ui-interactions-1280x800",
+      "suite": "ui-interactions",
+      "assertions": 158,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000041-verify-16840",
+      "case": "06-confirmations-1280x800",
+      "suite": "confirmations",
+      "assertions": 63,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000420-test-29244",
+      "case": "01-roster-expansion-1280x720",
+      "suite": "roster-expansion",
+      "assertions": 52,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000420-test-29244",
+      "case": "02-hover-feedback-1280x720",
+      "suite": "hover-feedback",
+      "assertions": 153,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000523-test-22596",
+      "case": "01-roster-expansion-1920x1080",
+      "suite": "roster-expansion",
+      "assertions": 52,
+      "status": "PASS"
+    },
+    {
+      "run": "20261231-000523-test-22596",
+      "case": "02-hover-feedback-1920x1080",
+      "suite": "hover-feedback",
+      "assertions": 153,
+      "status": "PASS"
+    }
+  ],
+  "suiteRuns": 10,
+  "assertions": 1301,
+  "buildAssemblySha256": "b29230174080838651dd0c62177082e36de1d61104f6a0fe8b4c996800064725",
+  "buildInputFilesVerified": 3338,
+  "runtimeFiles": 193,
+  "background": "Assets/Resources/SGOath/Camp.png",
+  "originalBackgroundRetained": true,
+  "productHeroes": [
+    "Rowan",
+    "Lyra",
+    "Kael"
+  ],
+  "qaRosterEntries": 12,
+  "changes": [
+    "Shared neutral idle buttons including confirmations; legacy square hover decoration suppressed.",
+    "New restrained pixel-style Camp menu background, original Sanctuary retained.",
+    "Expandable two-column scrolling character roster and separate localized detail panel.",
+    "Optional per-character UI copy fields and config-based portrait fallback; no new product heroes added.",
+    "Corrected rotated selection marker bounds on compact cards."
+  ],
+  "limits": [
+    "Twelve-entry roster uses temporary runtime QA configs and reused real portraits; these are not product heroes.",
+    "New character gameplay, art, balance and save compatibility require their own work and tests.",
+    "No long-duration performance or additional-machine testing; existing ComputeBuffer shutdown warning remains."
+  ]
+}

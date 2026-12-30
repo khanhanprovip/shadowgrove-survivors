@@ -11,7 +11,7 @@ namespace DATN.UI
         {
             bool available=RunCheckpointSession.HasSavedRun;
             var button=GetComponent<Button>();button.interactable=available;
-            ForestUI.ButtonStyle(button,available);
+            ForestUI.ButtonStyle(button);
             var label=button.GetComponentInChildren<TMP_Text>(true);
             if(label!=null)
             {
@@ -23,7 +23,7 @@ namespace DATN.UI
             }
             var menu=GetComponentInParent<UIMainMenu>();
             if(menu!=null)foreach(var action in menu.GetComponentsInChildren<Button>(true))
-                if(action.name=="ButtonNewGame")ForestUI.ButtonStyle(action,!available);
+                if(action.name=="ButtonNewGame")ForestUI.ButtonStyle(action);
             if(!string.IsNullOrEmpty(RunCheckpointSession.LastError))ForestUI.Label(transform.parent,"Load status","Chưa tải được trận đã lưu. Bản lưu vẫn được giữ.","The run could not be loaded. Your checkpoint is retained.",23,.58f,.15f,.95f,.23f,color:ForestUI.Gold);
         }
     }

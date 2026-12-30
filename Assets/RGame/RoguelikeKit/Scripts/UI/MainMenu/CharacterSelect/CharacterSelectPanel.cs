@@ -37,16 +37,25 @@ namespace RGame.RoguelikeKit
             // do an nen mo khoa toan bo — bo co che khoa slot theo save cua kit.
             for (int i = 0; i < mCharacterSos.Count; i++)
             {
-                bool isUnlocked = true;
-                var characterItem = Instantiate(mCharacterPrefab, mSelectList.transform);
-                characterItem.Initialization(mCharacterSos[i], isUnlocked);
-                characterItem.BackgroundImage.color = NormalColor;
-                characterItem.OnPointerEnterAction += PointerEnterAction;
-                characterItem.OnPointerExitAction += PointerExitAction;
-                characterItem.OnPointerDownAction += PointerDownAction;
-                _characterItems.Add(characterItem);
-                characterItem.CharacterID = i;
+                AddCharacter(mCharacterSos[i]);
             }
+        }
+
+        // The inspector list and future additions use the same card/event wiring.
+        public CharacterItem AddCharacter(CharacterSelectConfigSO config)
+        {
+            if(config==null)throw new ArgumentNullException(nameof(config));
+            var existing=_characterItems.Find(item=>item!=null&&item.Config==config);
+            if(existing!=null)return existing;
+            var item=Instantiate(mCharacterPrefab,mSelectList.transform);
+            item.Initialization(config,true);
+            item.BackgroundImage.color=NormalColor;
+            item.OnPointerEnterAction+=PointerEnterAction;
+            item.OnPointerExitAction+=PointerExitAction;
+            item.OnPointerDownAction+=PointerDownAction;
+            item.CharacterID=_characterItems.Count;
+            _characterItems.Add(item);
+            return item;
         }
 
         public void ClosedButton()

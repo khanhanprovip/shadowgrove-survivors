@@ -29,8 +29,10 @@ namespace RGame.RoguelikeKit
         public bool IsUnlocked;
         public int SellPrice;
         public int CharacterID;
+        public CharacterSelectConfigSO Config { get; private set; }
         public void Initialization(CharacterSelectConfigSO _configSo, bool isUnlocked)
         {
+            Config = _configSo;
             mTitle.text = _configSo.CharacterName;
             mCharacterImage.sprite = _configSo.CharacterImage;
             mSkillImage.sprite = _configSo.BeginSkillImage;

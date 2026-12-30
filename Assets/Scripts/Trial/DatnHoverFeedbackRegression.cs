@@ -24,7 +24,37 @@ namespace DATN.Trial
                 var menu = FindFirstObjectByType<UIMainMenu>();
                 var actions = menu.GetComponentsInChildren<Button>().Where(b => b.GetComponent<OathInteractionFeedback>() != null).ToArray();
                 Require(actions.Length >= 4, "Menu actions share the Oath interaction feedback");
+                yield return HoverMove(new Vector2(Screen.width - 2, 2));
+                foreach(var action in actions)
+                    Require(action.GetComponent<Image>().sprite==ForestUI.Art("Button"),"Menu idle action uses the shared neutral surface: "+action.name);
+                yield return CaptureFrame("menu-neutral");
                 if(!onlyScroll) foreach (var button in actions) yield return ProbeHoverFeedback(button, "menu-" + button.name);
+                if(!onlyScroll)
+                {
+                    yield return MouseClick(ButtonIn(menu,"ButtonExit"),"Mouse opens the exit confirmation");
+                    yield return Wait(()=>ConfirmationDialog.IsOpen,"Exit confirmation is open");
+                    var dialog=GameObject.Find("ConfirmationDialog").transform;
+                    foreach(string name in new[]{"CancelButton","ConfirmButton"})
+                    {
+                        var action=ButtonIn(dialog,name);
+                        Require(action.GetComponent<Image>().sprite==ForestUI.Art("Button"),"Dialog uses the shared neutral surface: "+name);
+                        yield return ProbeHoverFeedback(action,"dialog-"+name);
+                    }
+                    yield return CaptureFrame("dialog-neutral");
+                    yield return MouseClick(ButtonIn(dialog,"CancelButton"),"Mouse cancels exit after hover checks");
+                    Require(!ConfirmationDialog.IsOpen,"Hover testing never confirms game exit");
+                    var exit=ButtonIn(menu,"ButtonExit");
+                    EventSystem.current.SetSelectedGameObject(exit.gameObject);
+                    InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.LeftArrow));
+                    yield return new WaitForSecondsRealtime(.2f);
+                    InputSystem.QueueStateEvent(_keyboard,new KeyboardState());
+                    yield return new WaitForSecondsRealtime(.1f);
+                    var focused=EventSystem.current.currentSelectedGameObject;
+                    Require(focused!=null&&focused!=exit.gameObject,"Arrow input moves keyboard selection to another menu action");
+                    Require(GlowAlpha(focused.GetComponentInChildren<OathInteractionGlow>())>.9f,"Keyboard-selected action gets the same prominent frame");
+                    yield return CaptureFrame("menu-keyboard-focus");
+                    yield return HoverMove(new Vector2(Screen.width-2,2));
+                }
                 yield return MouseClick(ButtonIn(menu, "ButtonNewGame"), "Real mouse opens character selection");
                 yield return Wait(() => FindFirstObjectByType<CharacterSelectPanel>() != null, "Hover character cards loaded");
                 var characters = FindFirstObjectByType<CharacterSelectPanel>();
@@ -98,27 +128,29 @@ namespace DATN.Trial
             yield return HoverMove(position);
             InputSystem.QueueStateEvent(_resultNavigationMouse, new MouseState {position=position}.WithButton(MouseButton.Left));
             yield return new WaitForSecondsRealtime(.08f);
+            float contentDrag=Mathf.Max(144,UiBounds(scroll.viewport).height*.55f);
             for(int n=1;n<=8;n++)
             {
-                InputSystem.QueueStateEvent(_resultNavigationMouse, new MouseState {position=position+Vector2.up*(n*18)}.WithButton(MouseButton.Left));
+                InputSystem.QueueStateEvent(_resultNavigationMouse, new MouseState {position=position+Vector2.up*(n*contentDrag/8)}.WithButton(MouseButton.Left));
                 yield return new WaitForSecondsRealtime(.04f);
             }
-            InputSystem.QueueStateEvent(_resultNavigationMouse,new MouseState {position=position+Vector2.up*144});
+            InputSystem.QueueStateEvent(_resultNavigationMouse,new MouseState {position=position+Vector2.up*contentDrag});
             yield return new WaitForSecondsRealtime(.15f);
             Require(scroll.verticalNormalizedPosition < .8f, "Real mouse drag scrolls the stage list down");
             scroll.StopMovement(); scroll.verticalNormalizedPosition = 1;
             yield return null;
             var handle=scroll.verticalScrollbar.handleRect;
             var from=RectTransformUtility.WorldToScreenPoint(null,handle.TransformPoint(handle.rect.center));
+            var to=new Vector2(from.x,UiBounds(scroll.verticalScrollbar.transform).yMin+8);
             yield return HoverMove(from);
             InputSystem.QueueStateEvent(_resultNavigationMouse,new MouseState{position=from}.WithButton(MouseButton.Left));
             yield return new WaitForSecondsRealtime(.08f);
             for(int n=1;n<=8;n++)
             {
-                InputSystem.QueueStateEvent(_resultNavigationMouse,new MouseState{position=from-Vector2.up*(n*22)}.WithButton(MouseButton.Left));
+                InputSystem.QueueStateEvent(_resultNavigationMouse,new MouseState{position=Vector2.Lerp(from,to,n/8f)}.WithButton(MouseButton.Left));
                 yield return new WaitForSecondsRealtime(.04f);
             }
-            InputSystem.QueueStateEvent(_resultNavigationMouse,new MouseState{position=from-Vector2.up*176});
+            InputSystem.QueueStateEvent(_resultNavigationMouse,new MouseState{position=to});
             yield return new WaitForSecondsRealtime(.15f);
             Require(scroll.verticalNormalizedPosition < .3f, "Real mouse drags the scrollbar down to the final stage");
             yield return CaptureFrame("scroll-handle-bottom");
@@ -146,6 +178,9 @@ namespace DATN.Trial
             Require(hit != null && (hit == button.gameObject || hit.transform.IsChildOf(button.transform)), label + " actual mouse raycast reaches the card");
             bool interactive = button.IsInteractable() || lockedCard;
             float highlighted = GlowAlpha(glow);
+            var legacyEffect=button.transform.Find("SelectEffect");
+            Require(legacyEffect==null||!legacyEffect.gameObject.activeInHierarchy,label+" legacy square decoration stays hidden during actual hover");
+            Require(button.GetComponentsInChildren<UIHoverTrigger>(true).All(t=>!t.enabled),label+" legacy hover triggers cannot reactivate square decorations");
             Require(interactive ? highlighted > idle + .15f : highlighted == 0,
                 label + (interactive ? " hover visibly strengthens the full surface and border" : " disabled action stays visually disabled"));
             yield return CaptureFrame("hover-" + label + "-active");

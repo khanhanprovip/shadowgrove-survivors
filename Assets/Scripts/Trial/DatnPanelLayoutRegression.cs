@@ -91,7 +91,7 @@ namespace DATN.Trial
                 var heroes=FindFirstObjectByType<CharacterSelectPanel>();
                 foreach(var hero in heroes.GetComponentsInChildren<CharacterItem>())
                 {
-                    PanelContains((RectTransform)hero.transform,(RectTransform)heroes.transform.Find("CharacterList"),"Hero row fits its container");
+                    PanelContains((RectTransform)hero.transform,(RectTransform)heroes.GetComponentInChildren<OathHeroGrid>().transform,"Hero row fits its container");
                     Click(hero.GetComponent<Button>());yield return null;yield return null;
                     var mark=hero.transform.Find("Eclipse_SelectedCheck") as RectTransform;
                     Require(mark!=null&&mark.gameObject.activeInHierarchy,"Selected hero has a visible selection seal");

@@ -15,5 +15,12 @@ namespace RGame.RoguelikeKit
         public Sprite BeginSkillImage;
         public GameObject CharacterPrefab;
         public int SellingPrice;
+        [Header("Optional roster copy (VI / EN)")]
+        public string RoleVietnamese;
+        public string RoleEnglish;
+        [TextArea] public string PassiveVietnamese;
+        [TextArea] public string PassiveEnglish;
+        [TextArea] public string SignatureVietnamese;
+        [TextArea] public string SignatureEnglish;
     }
 }

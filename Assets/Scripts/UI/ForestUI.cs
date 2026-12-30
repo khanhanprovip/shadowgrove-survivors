@@ -30,7 +30,7 @@ namespace DATN.UI
             if(Cache.TryGetValue(key,out var s))return s;
             if(key=="Forest"||key=="Panel"||key=="Button"||key=="Primary"||key=="Card")
             {
-                s=Resources.Load<Sprite>("SGOath/"+(key=="Forest"?"Sanctuary":key));
+                s=key=="Forest"?(Resources.Load<Sprite>("SGOath/Camp")??Resources.Load<Sprite>("SGOath/Sanctuary")):Resources.Load<Sprite>("SGOath/"+key);
                 if(s!=null){Cache.Add(key,s);return s;}
             }
             s=Resources.Load<Sprite>("SGJade/"+key);
@@ -83,13 +83,18 @@ namespace DATN.UI
         public static void ButtonStyle(Button b,bool primary=false)
         {
             if(b==null)return;
-            if(b.TryGetComponent<Image>(out var i)){i.sprite=Art(primary?"Primary":"Button");i.type=Image.Type.Sliced;i.preserveAspect=false;i.color=Color.white;}
+            // Keep the legacy primary argument for existing callers. All idle
+            // actions now share a surface; only interaction supplies emphasis.
+            if(b.TryGetComponent<Image>(out var i)){i.sprite=Art("Button");i.type=Image.Type.Sliced;i.preserveAspect=false;i.color=Color.white;}
             b.transition=Selectable.Transition.ColorTint;
-            var c=b.colors;c.normalColor=Color.white;c.selectedColor=new Color(1.12f,1.10f,.94f);c.highlightedColor=new Color(1.22f,1.18f,1.02f);c.pressedColor=new Color(.75f,.67f,.46f);c.disabledColor=primary?new Color(.80f,.80f,.80f,1f):new Color(.48f,.47f,.40f,.72f);c.fadeDuration=.12f;b.colors=c;
+            var c=b.colors;c.normalColor=Color.white;c.selectedColor=new Color(1.12f,1.10f,.94f);c.highlightedColor=new Color(1.22f,1.18f,1.02f);c.pressedColor=new Color(.75f,.67f,.46f);c.disabledColor=new Color(.48f,.47f,.40f,.72f);c.fadeDuration=.12f;b.colors=c;
+            // The kit's pointer trigger otherwise re-enables its rotating square
+            // decorations after styling. Oath feedback owns styled button states.
+            foreach(var legacy in b.GetComponentsInChildren<UIHoverTrigger>(true))legacy.enabled=false;
             var effect=b.transform.Find("SelectEffect");if(effect!=null)effect.gameObject.SetActive(false);
             OathInteractionFeedback.Bind(b.gameObject);
-            foreach(var l in b.GetComponentsInChildren<TMP_Text>(true)){EclipseTypography.Apply(l);l.color=primary?Dark:Ink;l.enableAutoSizing=true;l.fontSizeMin=20;l.fontSizeMax=28;l.alignment=TextAlignmentOptions.Center;l.raycastTarget=false;Place(l.transform,.04f,.05f,.96f,.95f);}
-            foreach(var l in b.GetComponentsInChildren<Text>(true)){l.color=primary?Dark:Ink;l.resizeTextForBestFit=true;l.resizeTextMinSize=20;l.resizeTextMaxSize=28;l.alignment=TextAnchor.MiddleCenter;l.raycastTarget=false;Place(l.transform,.04f,.05f,.96f,.95f);}
+            foreach(var l in b.GetComponentsInChildren<TMP_Text>(true)){EclipseTypography.Apply(l);l.color=Ink;l.enableAutoSizing=true;l.fontSizeMin=20;l.fontSizeMax=28;l.alignment=TextAlignmentOptions.Center;l.raycastTarget=false;Place(l.transform,.04f,.05f,.96f,.95f);}
+            foreach(var l in b.GetComponentsInChildren<Text>(true)){l.color=Ink;l.resizeTextForBestFit=true;l.resizeTextMinSize=20;l.resizeTextMaxSize=28;l.alignment=TextAnchor.MiddleCenter;l.raycastTarget=false;Place(l.transform,.04f,.05f,.96f,.95f);}
         }
         public static Button NewButton(Transform p,string name,string vi,string en,UnityAction action,float x0,float y0,float x1,float y1,bool primary=false)
         {
@@ -160,7 +165,7 @@ namespace DATN.UI
             Label(p.transform,"Forest_Copy","Bước vào rừng cổ. Viết tiếp cuộc sinh tồn.","Enter the ancient forest. Survive what wakes within.",23,.22f,.525f,.78f,.575f,TextAlignmentOptions.Center,Muted);
             var continueObject=new GameObject("ButtonContinueRun",typeof(RectTransform),typeof(Image),typeof(Button),typeof(RunContinueButton));continueObject.transform.SetParent(p.transform,false);
             var continueButton=continueObject.GetComponent<Button>();continueButton.targetGraphic=continueObject.GetComponent<Image>();
-            Existing(continueButton,"TIẾP TỤC HÀNH TRÌNH","CONTINUE JOURNEY",.31f,.425f,.69f,.50f,true);
+            Existing(continueButton,"TIẾP TỤC HÀNH TRÌNH","CONTINUE JOURNEY",.31f,.425f,.69f,.50f);
             continueButton.onClick.AddListener(()=>UnityEngine.Object.FindFirstObjectByType<UIMenuManager>()?.ContinueSavedRun());
             var group=p.transform.Find("PanelButtons");if(group!=null){StopLayout(group);Place(group,0,0,1,1);}
             foreach(var b in p.GetComponentsInChildren<Button>(true)){
@@ -174,34 +179,13 @@ namespace DATN.UI
 
         private static void Characters(CharacterSelectPanel p)
         {
-            Background(p.transform);Header(p.transform,"Chọn người kề vai","Choose your companion","Ba kẻ lữ hành. Một khu rừng chưa có lối về.","Three wanderers. One forest without a way home.");Footer(p);
-            var list=p.transform.Find("CharacterList");if(list==null)return;StopLayout(list);Place(list,.085f,.15f,.915f,.735f);
-            // Stretch cells across the actual canvas: equal portrait cards at every supported aspect ratio.
-            var grid=list.GetComponent<GridLayoutGroup>()??list.gameObject.AddComponent<GridLayoutGroup>();grid.enabled=true;grid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;grid.constraintCount=3;grid.spacing=new Vector2(28,0);grid.padding=new RectOffset();grid.childAlignment=TextAnchor.UpperCenter;
-            var fit=list.GetComponent<OathHeroGrid>()??list.gameObject.AddComponent<OathHeroGrid>();
-            var adaptive=list.GetComponent<EclipseAdaptiveGrid>();if(adaptive!=null)adaptive.enabled=false;
-            var details=p.GetComponent<EclipseCharacterLayout>()??p.gameObject.AddComponent<EclipseCharacterLayout>();details.Detail=null;
-            var detail=p.transform.Find("Forest_HeroDetail");if(detail!=null)detail.gameObject.SetActive(false);
+            Background(p.transform);Header(p.transform,"Chọn người kề vai","Choose your companion","Mỗi người đồng hành mang một sức mạnh riêng.","Every companion brings a different strength.");Footer(p);
+            HeroRosterLayout.Apply(p);
         }
 
         private static void CharacterCard(CharacterItem i)
         {
-            var button=i.GetComponent<Button>();if(button!=null){button.targetGraphic=i.BackgroundImage;ButtonStyle(button);}
-            i.BackgroundImage.sprite=Art("Card");i.BackgroundImage.type=Image.Type.Sliced;i.BackgroundImage.color=Color.white;i.BackgroundImage.raycastTarget=true;
-            var deco=i.transform.Find("Image");if(deco!=null)deco.gameObject.SetActive(false);
-            var title=i.transform.Find("CharacterName");string hero=title.GetComponent<TMP_Text>().text;
-            Place(i.transform.Find("CharacterImage"),.12f,.45f,.88f,.91f);
-            var portrait=i.transform.Find("CharacterImage")?.GetComponent<Image>();if(portrait!=null){portrait.preserveAspect=true;portrait.sprite=HeroArt(hero);portrait.raycastTarget=false;}
-            Place(title,.06f,.365f,.94f,.465f);var text=title.GetComponent<TMP_Text>();EclipseTypography.Apply(text,true);text.fontSize=42;text.enableAutoSizing=true;text.fontSizeMin=30;text.fontSizeMax=42;text.color=Ink;text.alignment=TextAlignmentOptions.Center;text.raycastTarget=false;
-            var skill=i.transform.Find("Skill");Place(skill,.13f,.235f,.25f,.32f);if(skill!=null){var image=skill.GetComponent<Image>();if(image!=null){image.preserveAspect=true;image.raycastTarget=false;}}
-            bool rowan=hero=="Rowan",lyra=hero=="Lyra";
-            Label(i.transform,"Oath_HeroRole",rowan?"CẬN CHIẾN":lyra?"PHÁP THUẬT":"TẦM XA",rowan?"MELEE":lyra?"MAGIC":"RANGED",19,.08f,.91f,.92f,.97f,TextAlignmentOptions.Center,Gold);
-            Label(i.transform,"Forest_Role",rowan?"Chiến binh rừng cổ":lyra?"Pháp sư nhật thực":"Xạ thủ cơ động",rowan?"Old-growth warden":lyra?"Eclipse arcanist":"Mobile ranger",20,.05f,.315f,.95f,.37f,TextAlignmentOptions.Center,Muted);
-            Label(i.transform,"Oath_StarterName",rowan?"Nhát Chém Gai":lyra?"Cầu Bóng Đêm":"Tên Tàn Lửa",rowan?"Thorn Cleave":lyra?"Dark Orb":"Ember Arrow",22,.28f,.23f,.94f,.32f,color:Ink);
-            var passive=Label(i.transform,"Forest_HeroPassive",HeroLocalization.SelectionPassiveCopy(hero,true),HeroLocalization.SelectionPassiveCopy(hero,false),20,.07f,.10f,.93f,.225f,TextAlignmentOptions.Center,Muted);passive.gameObject.SetActive(true);
-            var signature=i.transform.Find("Forest_HeroSignature");if(signature!=null)signature.gameObject.SetActive(false);
-            Label(i.transform,"Oath_HeroRange",rowan?"TẦM ĐÁNH 2,2":lyra?"TẦM ĐÁNH 7":"TẦM ĐÁNH 10,5",rowan?"RANGE 2.2":lyra?"RANGE 7":"RANGE 10.5",17,.07f,.025f,.93f,.09f,TextAlignmentOptions.Center,Gold);
-            var row=i.GetComponent<EclipseCharacterRow>()??i.gameObject.AddComponent<EclipseCharacterRow>();row.Item=i;
+            HeroRosterLayout.StyleCard(i);
         }
 
         private static void Levels(LevelSelectPanel p)
@@ -500,38 +484,31 @@ namespace DATN.UI
         public CharacterItem Item;private EclipseSelectionMarker marker;
         private void LateUpdate()
         {
-            if(Item==null)return;if(marker==null){marker=GetComponent<EclipseSelectionMarker>()??gameObject.AddComponent<EclipseSelectionMarker>();marker.Bind(transform,.006f,.90f,.98f,.93f,.97f);}
+            if(Item==null)return;if(marker==null){marker=GetComponent<EclipseSelectionMarker>()??gameObject.AddComponent<EclipseSelectionMarker>();marker.Bind(transform,.006f,.90f,.98f,.85f,.93f);}
             if(Item.BackgroundImage!=null)Item.BackgroundImage.color=Color.white;marker.Set(Item.IsSelected);
             OathInteractionFeedback.Bind(gameObject).SetCardSelected(Item.IsSelected);
         }
     }
     public sealed class EclipseCharacterLayout:MonoBehaviour
     {
-        public Transform Detail;private CharacterSelectPanel panel;private LevelAndCharacterSO selection;private string shownHero,shownLanguage;
+        public Transform Detail;private CharacterSelectPanel panel;private LevelAndCharacterSO selection;private string shownLanguage;private CharacterSelectConfigSO shownConfig;
         private void Update()
         {
             if(panel==null)panel=GetComponent<CharacterSelectPanel>();if(panel==null)return;
             var items=panel.GetComponentsInChildren<CharacterItem>(true);if(items.Length==0)return;
             if(selection==null)selection=Resources.FindObjectsOfTypeAll<LevelAndCharacterSO>().FirstOrDefault(x=>x.name=="LevelAndCharacterSO");
-            string selectedName=selection!=null&&selection.SelectCharacterSo!=null?selection.SelectCharacterSo.CharacterName:"";
-            var active=!string.IsNullOrEmpty(selectedName)?items.FirstOrDefault(x=>x.transform.Find("CharacterName")?.GetComponent<TMP_Text>()?.text==selectedName):null;
+            var active=selection!=null?items.FirstOrDefault(x=>x.Config==selection.SelectCharacterSo):null;
             active??=items.FirstOrDefault(x=>x.IsSelected)??items[0];
             foreach(var item in items)item.IsSelected=item==active;
             if(Detail==null)return;
             string hero=active.transform.Find("CharacterName")?.GetComponent<TMP_Text>()?.text;if(string.IsNullOrEmpty(hero))return;
-            string code=LanguageManager.GetCurrentCode();if(shownHero==hero&&shownLanguage==code)return;shownHero=hero;shownLanguage=code;
-            var portrait=Detail.Find("Forest_HeroPreviewPortrait")?.GetComponent<Image>();if(portrait!=null)portrait.sprite=ForestUI.HeroArt(hero);
+            string code=LanguageManager.GetCurrentCode();if(shownConfig==active.Config&&shownLanguage==code)return;shownLanguage=code;shownConfig=active.Config;
+            var portrait=Detail.Find("Forest_HeroPreviewPortrait")?.GetComponent<Image>();if(portrait!=null)portrait.sprite=HeroRosterPresentation.Portrait(active.Config);
             var title=Detail.Find("Forest_HeroPreviewName")?.GetComponent<TMP_Text>();if(title!=null){var bind=title.GetComponent<ForestText>();if(bind!=null)bind.enabled=false;title.text=hero;}
-            var role=Detail.Find("Forest_HeroPreviewRole")?.GetComponent<TMP_Text>();if(role!=null){var bind=role.GetComponent<ForestText>();if(bind!=null)bind.enabled=false;role.text=HeroRole(hero,code=="vi");}
-            var passive=Detail.Find("Forest_HeroPreviewPassive")?.GetComponent<TMP_Text>();if(passive!=null){var bind=passive.GetComponent<ForestText>();if(bind!=null)bind.enabled=false;passive.text=HeroLocalization.SelectionPassiveCopy(hero,code=="vi");}
-            var signature=Detail.Find("Forest_HeroPreviewSignature")?.GetComponent<TMP_Text>();if(signature!=null){var bind=signature.GetComponent<ForestText>();if(bind!=null)bind.enabled=false;signature.text=HeroLocalization.SelectionSignatureCopy(hero,code=="vi");}
+            var role=Detail.Find("Forest_HeroPreviewRole")?.GetComponent<TMP_Text>();if(role!=null){var bind=role.GetComponent<ForestText>();if(bind!=null)bind.enabled=false;role.text=HeroRosterPresentation.Role(active.Config,code=="vi");}
+            var passive=Detail.Find("Forest_HeroPreviewPassive")?.GetComponent<TMP_Text>();if(passive!=null){var bind=passive.GetComponent<ForestText>();if(bind!=null)bind.enabled=false;passive.text=HeroRosterPresentation.Passive(active.Config,code=="vi");}
+            var signature=Detail.Find("Forest_HeroPreviewSignature")?.GetComponent<TMP_Text>();if(signature!=null){var bind=signature.GetComponent<ForestText>();if(bind!=null)bind.enabled=false;signature.text=HeroRosterPresentation.Signature(active.Config,code=="vi");}
         }
-        private static string HeroRole(string hero,bool vi)=>hero switch
-        {
-            "Rowan"=>vi?"Chiến binh rừng cổ":"Old-growth warden",
-            "Lyra"=>vi?"Pháp sư nhật thực":"Eclipse arcanist",
-            _=>vi?"Xạ thủ cơ động":"Mobile ranger"
-        };
     }
     public sealed class EclipseLevelTile:MonoBehaviour
     {

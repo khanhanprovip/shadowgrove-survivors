@@ -31,7 +31,7 @@ namespace DATN.Trial
                     out System.Collections.Generic.List<char> missing), "Be Vietnam Pro contains Vietnamese glyphs: " + missing);
             }
 
-            var sanctuary = Resources.Load<Sprite>("SGOath/Sanctuary");
+            var sanctuary = Resources.Load<Sprite>("SGOath/Camp");
             var panelArt = Resources.Load<Sprite>("SGOath/Panel");
             var buttonArt = Resources.Load<Sprite>("SGOath/Button");
             var cardArt = Resources.Load<Sprite>("SGOath/Card");
@@ -56,10 +56,12 @@ namespace DATN.Trial
             Require(CanClick(newJourney) && CanClick(shopButton) && CanClick(settingsButton),
                 "Main-menu journey, permanent-upgrade and settings buttons receive real pointer raycasts");
             bool hasCheckpoint=RunCheckpointSession.HasSavedRun;
-            Require(ButtonIn(menu, "ButtonContinueRun").GetComponent<Image>().sprite == (hasCheckpoint?primaryArt:buttonArt),
-                "Continue action has a clear available/disabled Oath surface");
-            Require(newJourney.GetComponent<Image>().sprite==(hasCheckpoint?buttonArt:primaryArt),
-                "New journey is the primary action when no checkpoint exists");
+            Require(ButtonIn(menu, "ButtonContinueRun").GetComponent<Image>().sprite == buttonArt &&
+                    ButtonIn(menu, "ButtonContinueRun").interactable == hasCheckpoint,
+                "Continue uses the shared menu surface while preserving checkpoint availability");
+            Require(newJourney.GetComponent<Image>().sprite==buttonArt && shopButton.GetComponent<Image>().sprite==buttonArt &&
+                    settingsButton.GetComponent<Image>().sprite==buttonArt && ButtonIn(menu,"ButtonExit").GetComponent<Image>().sprite==buttonArt,
+                "All menu actions share one neutral surface; hover/focus supplies the emphasis");
             for(int stage=0;stage<8;stage++)
                 Require(LanguageManager.GetLevelObjective(Levels[stage]).Contains("5 phút") &&
                         !LanguageManager.GetLevelObjective(Levels[stage]).Contains("15 phút"),
@@ -78,20 +80,20 @@ namespace DATN.Trial
             yield return Wait(() => FindFirstObjectByType<CharacterSelectPanel>()?.GetComponentsInChildren<CharacterItem>().Length == 3,
                 "Oath hero selection creates three survivor cards");
             var characters = FindFirstObjectByType<CharacterSelectPanel>();
-            var heroList = characters.transform.Find("CharacterList");
+            var heroList = characters.GetComponentInChildren<OathHeroGrid>().transform;
             Require(heroList != null, "Hero selection exposes its live card list");
             var heroGrid = heroList.GetComponent<GridLayoutGroup>();
             var adaptiveHeroGrid = heroList.GetComponent<OathHeroGrid>();
             Require(heroGrid != null && heroGrid.enabled && heroGrid.constraint == GridLayoutGroup.Constraint.FixedColumnCount &&
-                    heroGrid.constraintCount == 3 && adaptiveHeroGrid != null,
-                "Three portrait cards have one responsive, three-column Oath grid owner");
+                    heroGrid.constraintCount == 2 && adaptiveHeroGrid != null,
+                "The expandable portrait roster has one responsive, two-column grid owner");
             var oldAdaptive = heroList.GetComponent<EclipseAdaptiveGrid>();
             Require(oldAdaptive == null || !oldAdaptive.enabled, "The retired adaptive grid cannot overwrite the Oath hero grid");
             Canvas.ForceUpdateCanvases();
             yield return null;
-            float expectedHeroWidth = (heroList.GetComponent<RectTransform>().rect.width - heroGrid.padding.horizontal - heroGrid.spacing.x * 2f) / 3f;
+            float expectedHeroWidth = (heroList.GetComponent<RectTransform>().rect.width - heroGrid.padding.horizontal - heroGrid.spacing.x) / 2f;
             Require(expectedHeroWidth > 0f && Mathf.Abs(heroGrid.cellSize.x - expectedHeroWidth) < 1f &&
-                    Mathf.Abs(heroGrid.cellSize.y - heroList.GetComponent<RectTransform>().rect.height) < 1f,
+                    Mathf.Abs(heroGrid.cellSize.y - adaptiveHeroGrid.RowHeight) < 1f,
                 "Hero card dimensions follow the live list bounds at the current aspect ratio");
 
             var heroItems = characters.GetComponentsInChildren<CharacterItem>().OrderBy(item => item.CharacterID).ToArray();

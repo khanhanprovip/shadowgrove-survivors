@@ -140,6 +140,7 @@ namespace DATN.Trial
                 case "oath-ui":yield return CheckOathUi();break;
                 case "hover-feedback":yield return CheckHoverFeedback();break;
                 case "scroll-input":yield return CheckHoverFeedback(true);break;
+                case "roster-expansion":yield return CheckRosterExpansion();break;
                 case "campaign-bosses":yield return CheckCampaignBosses();break;
                 case "boss-rush":yield return CheckBossRush();break;
                 case "level-heal":yield return CheckLevelHeal();break;

@@ -21,11 +21,11 @@ namespace DATN.UI
             ForestUI.Label(go.transform,"Forest_LobbyCopy","Người đồng hành đã chọn. Vùng đất mới đang chờ.","Your companion is ready. A new land awaits.",23,.065f,.735f,.935f,.785f,color:ForestUI.Muted);
 
             ForestUI.Picture(go.transform,"Forest_LobbySeal","Panel",.065f,.15f,.37f,.715f);
-            var portrait=ForestUI.Picture(go.transform,"Forest_LobbyHero",null,.10f,.37f,.335f,.69f,true);portrait.sprite=ForestUI.HeroArt(hero.CharacterName);
+            var portrait=ForestUI.Picture(go.transform,"Forest_LobbyHero",null,.10f,.37f,.335f,.69f,true);portrait.sprite=HeroRosterPresentation.Portrait(hero);
             ForestUI.Label(go.transform,"Forest_LobbyName",hero.CharacterName,hero.CharacterName,38,.085f,.305f,.35f,.37f,TextAlignmentOptions.Center,ForestUI.Gold,true);
             var divider=ForestUI.Picture(go.transform,"Forest_LobbyDivider",null,.09f,.295f,.345f,.297f);divider.color=ForestUI.Gold;
-            ForestUI.Label(go.transform,"Forest_LobbyHeroPassive",HeroLocalization.SelectionPassiveCopy(hero.CharacterName,true),HeroLocalization.SelectionPassiveCopy(hero.CharacterName,false),20,.085f,.215f,.35f,.285f,TextAlignmentOptions.Center,ForestUI.Ink);
-            ForestUI.Label(go.transform,"Forest_LobbyHeroSignature",HeroLocalization.SelectionSignatureCopy(hero.CharacterName,true),HeroLocalization.SelectionSignatureCopy(hero.CharacterName,false),19,.085f,.16f,.35f,.215f,TextAlignmentOptions.Center,ForestUI.Muted);
+            ForestUI.Label(go.transform,"Forest_LobbyHeroPassive",HeroRosterPresentation.Passive(hero,true),HeroRosterPresentation.Passive(hero,false),20,.085f,.215f,.35f,.285f,TextAlignmentOptions.Center,ForestUI.Ink);
+            ForestUI.Label(go.transform,"Forest_LobbyHeroSignature",HeroRosterPresentation.Signature(hero,true),HeroRosterPresentation.Signature(hero,false),19,.085f,.16f,.35f,.215f,TextAlignmentOptions.Center,ForestUI.Muted);
 
             ForestUI.Picture(go.transform,"Forest_LobbyBriefing","Panel",.40f,.30f,.935f,.715f);
             var mode=level.GameMode!=null?level.GameMode.ModeId:DATN.Modes.GameModeId.Survival;
