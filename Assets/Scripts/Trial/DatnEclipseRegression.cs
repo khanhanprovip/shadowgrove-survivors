@@ -37,7 +37,7 @@ namespace DATN.Trial
             Require(characters.GetComponentsInChildren<CharacterItem>().Length==3 && characters.GetComponentsInChildren<CharacterItem>().All(item=>item.transform.Find("CharacterImage")?.GetComponent<Image>()?.sprite!=null),"Approved Oath roster renders all three real hero portraits");
             Click(ButtonIn(characters,"ButtonBack"));
             yield return WaitForMenu();
-            yield return EnterRound(0,"Rowan",true);
+            yield return EnterRound(1,"Rowan",true);
             _round.PlayerStat.ModifyValue("HP",100000,true);_round.PlayerStat.ModifyValue("HP",100000);
             var banner=FindFirstObjectByType<BossArrivalBanner>();
             Require(banner!=null,"Boss arrival banner exists in game");

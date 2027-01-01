@@ -829,7 +829,7 @@ namespace DATN.Trial
             for(int i=0;i<4;i++)PermanentBalance.Apply(owned,stats);
             Require(stats.GetValue("Might")==12&&stats.GetValue("HPMax")==16&&stats.GetValue("Armor")==-10&&owned.Might==3&&owned.GoldCount==4321,
                 "Existing purchased levels receive new bonuses exactly once with currency untouched");
-            yield return EnterRound(0,"Rowan");
+            yield return EnterRound(1,"Rowan");
             Require(_round.PlayerStat.GetValue("Might")==112&&_round.PlayerStat.GetMaxValue("HP")==116&&_round.PlayerStat.GetValue("Armor")==90,
                 $"Purchased bonuses apply after run reset even without opening power menu: Might={_round.PlayerStat.GetValue("Might")}, HPMax={_round.PlayerStat.GetMaxValue("HP")}, Armor={_round.PlayerStat.GetValue("Armor")}, owned={owned.Might}/{owned.HPMax}/{owned.Armor}");
             var manager=FindFirstObjectByType<SkillManager>();var skill=manager.OwnedSkills.First();
@@ -874,7 +874,7 @@ namespace DATN.Trial
         {
             foreach(string hero in Heroes)
             {
-                yield return EnterRound(0,hero);_round.Pause();
+                yield return EnterRound(1,hero);_round.Pause();
                 CheckContactShadows(hero);
                 var manager=FindFirstObjectByType<SkillManager>();
                 foreach(string key in new[]{"BothSideSkill","RandomSkill","BouncingSkill","ChainSkill","CircularMotionSkill","Armor","Might","HPMax","Cooldown","Magnet","Growth"})manager.UpgradeSkill(key);

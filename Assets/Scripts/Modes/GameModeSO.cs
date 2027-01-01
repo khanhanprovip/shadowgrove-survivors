@@ -8,6 +8,7 @@ namespace DATN.Modes
         KillTarget = 1, // Ha du so quai
         Endless = 2,    // Vo tan, kho tang dan
         BossRush = 3,
+        Tutorial = 4, // Append: preserve serialized values of existing modes.
     }
 
     /// <summary>
@@ -43,6 +44,7 @@ namespace DATN.Modes
         {
             switch (ModeId)
             {
+                case GameModeId.Tutorial: return new TutorialMode();
                 case GameModeId.KillTarget: return new KillTargetMode();
                 case GameModeId.Endless: return new EndlessMode();
                 case GameModeId.BossRush: return new BossRushMode();

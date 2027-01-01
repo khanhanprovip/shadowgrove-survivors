@@ -289,6 +289,9 @@ namespace DATN.Localization
 
         public static string GetLevelDescription(string levelAssetName, string fallback)
         {
+            if(levelAssetName=="TrialLevel")return GetCurrentCode()=="vi"
+                ?"Lối Rễ Cổ — Hướng dẫn di chuyển, lướt, chiến đấu, nâng cấp và nhặt vàng. Hoàn thành để mở màn 2; không có boss."
+                :"Elderroot Path — Learn movement, dash, combat, upgrades and gold pickups. Complete the tutorial to unlock stage 2; no boss.";
             if (!LevelDescriptions.TryGetValue(levelAssetName, out var pair)) return fallback;
             bool vi = GetCurrentCode() == "vi";
             string result=vi?pair[1]:pair[0];

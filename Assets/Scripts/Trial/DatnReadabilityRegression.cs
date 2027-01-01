@@ -18,7 +18,7 @@ namespace DATN.Trial
         {
             foreach (string hero in Heroes)
             {
-                yield return EnterRound(0, hero);
+                yield return EnterRound(1, hero);
                 yield return null;
                 CheckRegularHeroProjection(hero);
                 CheckLogicalBounceEnvelope(hero, "regular run");

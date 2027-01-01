@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3e2c480582b4ee8b076c176d3aa782c, type: 3}
   m_Name: TrialLevel
   m_EditorClassIdentifier: Assembly-CSharp::DATN.Modes.GameModeSO
-  ModeId: 0
+  ModeId: 4
   Duration: 300
-  CampaignProgression: 1
+  CampaignProgression: 0
   TargetKills: 30
   DifficultyPerMinute: 0.1
-  FinalBossKind: 1
+  FinalBossKind: -1
   BossRushCount: 0
   BossBreakSeconds: 5
   BossRushStartingChoices: 10

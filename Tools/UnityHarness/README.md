@@ -1,5 +1,9 @@
 # Shadowgrove Unity harness
 
+## Tutorial — 31/12/2026
+
+Stage one is now Tutorial; normal campaigns are stages 2–8. See [Tutorial design and acceptance](TUTORIAL.md). Run `verify --suites tutorial,tutorial-progress-read --timeout 420` to build and test all three heroes, lessons, native input, save/resume and durable stage-two unlock. Historical references to eight ordinary campaign stages below predate this change.
+
 ## UI hover and native scrolling — 30/12/2026
 
 Camp/roster follow-up: [adding character entries](../Art/HERO_ROSTER.md). `roster-expansion` inserts nine temporary configs into the cached selector, checks all twelve cards retain their size, drives wheel/content/handle input, selects entry twelve, checks VI/EN detail/portrait data and removes only its fixtures. The shipped roster stays at three heroes. `hover-feedback` also verifies neutral confirmation buttons, suppresses the inherited square decoration and checks keyboard focus. The compact-card diamond bounds are covered by `panel-layout`.

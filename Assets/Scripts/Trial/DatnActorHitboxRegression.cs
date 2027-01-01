@@ -47,7 +47,7 @@ namespace DATN.Trial
         {
             foreach(string hero in Heroes)
             {
-                yield return EnterRound(0,hero);yield return WaitForSceneReveal();
+                yield return EnterRound(1,hero);yield return WaitForSceneReveal();
                 var player=_round.GlobalConfig.GlobalPlayer;var body=player.GetComponent<SpriteRenderer>();
                 var stage=FindFirstObjectByType<StageManager>();stage.enabled=false;stage.StopAllCoroutines();
                 var animator=player.GetComponent<PlayerAnim>().MyAnimator;animator.enabled=false;

@@ -52,14 +52,15 @@ namespace DATN.Trial
         {
             Require(CampaignProgress.HighestUnlocked==0,"Fresh profile starts with only stage one unlocked");
             Require(!CampaignProgress.IsUnlocked(Levels[1])&&!CampaignProgress.IsUnlocked(Levels[9]),"Stage two and Boss Rush are initially locked");
-            yield return EnterRound(0,"Rowan",true);ExpansionBot();
+            yield return CheckTutorial();
+            yield return EnterRound(1,"Rowan",true);ExpansionBot();
             var configurations=Resources.FindObjectsOfTypeAll<LevelConfigSO>().Where(x=>Levels.Contains(x.name)).ToArray();
             Require(configurations.Length==10,"All ten actual stage configurations are available");
             for(int i=0;i<10;i++)
             {
                 var mode=configurations.Single(x=>x.name==Levels[i]).GameMode;
-                Require(mode.ModeId==(i<8?GameModeId.Survival:i==8?GameModeId.Endless:GameModeId.BossRush),"Stage mode migration: "+Levels[i]);
-                if(i<8)Require(mode.CampaignProgression&&mode.Duration==300&&mode.FinalBossKind==CampaignRules.BossKinds[i],"Campaign stage has five minutes and its own final boss: "+Levels[i]);
+                Require(mode.ModeId==(i==0?GameModeId.Tutorial:i<8?GameModeId.Survival:i==8?GameModeId.Endless:GameModeId.BossRush),"Stage mode migration: "+Levels[i]);
+                if(i>0&&i<8)Require(mode.CampaignProgression&&mode.Duration==300&&mode.FinalBossKind==CampaignRules.BossKinds[i],"Campaign stage has five minutes and its own final boss: "+Levels[i]);
             }
             float deadline=Time.realtimeSinceStartup+350;
             for(int encounter=0;encounter<CampaignRules.BossCount;encounter++)
@@ -71,12 +72,12 @@ namespace DATN.Trial
                 while(boss.Entering&&Time.realtimeSinceStartup<deadline){ExpansionStep(8);yield return null;}
                 Require(Mathf.Abs(_round.SurvivalSeconds-(encounter+1)*300)<.02f,"Survival clock stops exactly at minute "+((encounter+1)*5));
                 Require(boss.MaxHealth==new[]{600,780,1014}[encounter]&&boss.StatRuntime.GetValue("Attack")==new[]{30,39,51}[encounter],"Campaign boss HP and attack grow by thirty percent");
-                Require(boss.GetComponent<BossBrain>().Kind==CampaignRules.BossKinds[0],"The stage repeats its own boss instead of rotating kinds");
+                Require(boss.GetComponent<BossBrain>().Kind==CampaignRules.BossKinds[1],"The stage repeats its own boss instead of rotating kinds");
                 float frozen=_round.SurvivalSeconds, match=_round.MatchSeconds;float observe=Time.time+6;
                 while(Time.time<observe&&Time.realtimeSinceStartup<deadline){ExpansionStep(8);yield return null;}
                 Require(_round.SurvivalSeconds==frozen&&_round.MatchSeconds>match+5,"Boss combat advances match time while excluding it from the five-minute requirement");
-                Require(!CampaignProgress.IsUnlocked(Levels[1]),"A boss milestone alone does not unlock stage two");
-                if(encounter==0)
+                Require(!CampaignProgress.IsUnlocked(Levels[2]),"A boss milestone alone does not unlock stage three");
+                if(encounter==0&&boss.GetComponent<BossSummoner>().CanSummon)
                 {
                     var summoner=boss.GetComponent<BossSummoner>();
                     while(summoner.SpawnedCount<4&&Time.realtimeSinceStartup<deadline){ExpansionStep(8);yield return null;}
@@ -100,8 +101,8 @@ namespace DATN.Trial
                 yield return CaptureFrame("campaign-boss-"+encounter);yield return KillExpansionBoss();
             }
             yield return Wait(()=>Visible("GameWin"),"Final boss victory completes the five-minute stage");
-            Require(_round.SurvivalSeconds==300&&CampaignProgress.HighestUnlocked==1,"Only a completed five-minute campaign unlocks the next stage");
-            CampaignProgress.Reload();Require(CampaignProgress.HighestUnlocked==1,"Unlock progress is durable on disk");
+            Require(_round.SurvivalSeconds==300&&CampaignProgress.HighestUnlocked==2,"Only completing stage two unlocks stage three");
+            CampaignProgress.Reload();Require(CampaignProgress.HighestUnlocked==2,"Unlock progress is durable on disk");
             yield return CaptureFrame("campaign-victory-unlock");
         }
         IEnumerator CheckExpansionEndless()
@@ -130,7 +131,7 @@ namespace DATN.Trial
             {
             foreach(string hero in Heroes)
             {
-                yield return EnterRound(0,hero);
+                yield return EnterRound(1,hero);
                 var player=_round.GlobalConfig.GlobalPlayer;var dash=player.GetComponent<SurvivorDash>();
                 Require(dash!=null,"Real survivor has dash component: "+hero);
                 yield return SurvivorDashQa.Run(dash,message=>Require(!message.Contains("FAIL"),message));
@@ -172,7 +173,7 @@ namespace DATN.Trial
         }
         IEnumerator CheckExpansionProgressRead()
         {
-            Require(CampaignProgress.HighestUnlocked==1,"New process reloads the stage-two unlock from the preceding campaign run");
+            Require(CampaignProgress.HighestUnlocked==2,"New process reloads the stage-three unlock from the preceding campaign run");
             Click(ButtonIn(FindFirstObjectByType<UIMainMenu>(),"ButtonNewGame"));
             yield return Wait(()=>FindFirstObjectByType<CharacterSelectPanel>()!=null,"Character selection opens for persisted locks");
             yield return Wait(()=>CanClick(ButtonIn(FindFirstObjectByType<CharacterSelectPanel>(),"ButtonConfirm")),"Character confirmation acquires its raycast depth");
@@ -180,8 +181,8 @@ namespace DATN.Trial
             yield return Wait(()=>FindFirstObjectByType<LevelSelectPanel>()?.GetComponentsInChildren<LevelItem>().Length==10,"All stage locks are visible after restart");
             yield return new WaitForSecondsRealtime(.4f);
             var items=FindFirstObjectByType<LevelSelectPanel>().GetComponentsInChildren<LevelItem>();
-            Require(items.Single(x=>x.Config.name==Levels[1]).GetComponent<Button>().interactable,"Completed stage one makes stage two selectable after restart");
-            Require(!items.Single(x=>x.Config.name==Levels[2]).GetComponent<Button>().interactable&&!items.Single(x=>x.Config.name==Levels[9]).GetComponent<Button>().interactable,"Later stages remain unselectable after restart");
+            Require(items.Single(x=>x.Config.name==Levels[2]).GetComponent<Button>().interactable,"Completed stage two makes stage three selectable after restart");
+            Require(!items.Single(x=>x.Config.name==Levels[3]).GetComponent<Button>().interactable&&!items.Single(x=>x.Config.name==Levels[9]).GetComponent<Button>().interactable,"Later stages remain unselectable after restart");
             yield return CaptureFrame("progression-locks-after-restart");
         }
         IEnumerator CheckExpansionMigration()
@@ -211,7 +212,7 @@ namespace DATN.Trial
         }
         IEnumerator CheckFiveMinuteCheckpointMigration()
         {
-            yield return EnterRound(0,"Lyra");int expectedGold=_round.GlobalConfig.CurrentGetGold;_round.Pause();
+            yield return EnterRound(1,"Lyra");int expectedGold=_round.GlobalConfig.CurrentGetGold;_round.Pause();
             var old=new RunCheckpointWorld(_round).Capture();old.rulesRevision=1;old.actorColliderRevision=0;old.survivalSeconds=650;old.clock=700;
             old.systems.Single(x=>x.type==typeof(TrialController).FullName).fields.Single(x=>x.name=="_matchSeconds").value="700";
             old.mode.Single(x=>x.name=="_remaining").value="250";
@@ -253,7 +254,7 @@ namespace DATN.Trial
         }
         IEnumerator CheckExpansionUi()
         {
-            yield return EnterRound(0,"Kael");
+            yield return EnterRound(1,"Kael");
             var args=Environment.GetCommandLineArgs();int wi=Array.IndexOf(args,"-screen-width"),hi=Array.IndexOf(args,"-screen-height");
             if(wi>=0&&hi>=0)Require(Screen.width==int.Parse(args[wi+1])&&Screen.height==int.Parse(args[hi+1]),"Rendered UI uses the requested native resolution: "+Screen.width+"x"+Screen.height);
             Require(GameObject.Find("GameplayMinimap")!=null,"Gameplay has a visible topology minimap");
@@ -321,7 +322,7 @@ namespace DATN.Trial
                 var frames=BossVfxShared.SkillSprites(kind,skill);
                 Require(frames.Length==1&&frames[0].rect.size==new Vector2(frames[0].texture.width,frames[0].texture.height),"Boss motif uses the complete illustration: "+kind+"/"+skill);
             }
-            yield return EnterRound(0,"Rowan");ExpansionBot();
+            yield return EnterRound(1,"Rowan");ExpansionBot();
             var director=FindFirstObjectByType<EndlessBossDirector>();director.RequestSurvivalBoss();
             yield return Wait(()=>director.ActiveBoss!=null&&!director.ActiveBoss.Entering,"Boss is present for visual hazard inspection");
             var boss=director.ActiveBoss;boss.GetComponent<BossBrain>().StopFight();BossHazard.ClearAll();

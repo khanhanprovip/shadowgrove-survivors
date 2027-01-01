@@ -266,6 +266,7 @@ namespace DATN.UI
         public static string AttributeName(string key){key=key.Trim();string v=LanguageManager.Get("SkillAttr_"+key);return v=="SkillAttr_"+key?key:v;}
         public static string ModeVi(DATN.Modes.GameModeId mode)=>mode switch
         {
+            DATN.Modes.GameModeId.Tutorial=>"HƯỚNG DẪN",
             DATN.Modes.GameModeId.KillTarget=>"DIỆT QUÁI",
             DATN.Modes.GameModeId.Endless=>"VÔ TẬN",
             DATN.Modes.GameModeId.BossRush=>"LIÊN CHIẾN BOSS",
@@ -273,6 +274,7 @@ namespace DATN.UI
         };
         public static string ModeEn(DATN.Modes.GameModeId mode)=>mode switch
         {
+            DATN.Modes.GameModeId.Tutorial=>"TUTORIAL",
             DATN.Modes.GameModeId.KillTarget=>"KILL TARGET",
             DATN.Modes.GameModeId.Endless=>"ENDLESS",
             DATN.Modes.GameModeId.BossRush=>"BOSS RUSH",

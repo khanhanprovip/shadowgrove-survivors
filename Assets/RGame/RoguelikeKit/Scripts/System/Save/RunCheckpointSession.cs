@@ -21,6 +21,7 @@ namespace RGame.RoguelikeKit
             if(mode==typeof(DATN.Modes.SurvivalMode).FullName)return DATN.Modes.GameModeId.Survival;
             if(mode==typeof(DATN.Modes.KillTargetMode).FullName)return DATN.Modes.GameModeId.KillTarget;
             if(mode==typeof(DATN.Modes.BossRushMode).FullName)return DATN.Modes.GameModeId.BossRush;
+            if(mode==typeof(DATN.Modes.TutorialMode).FullName)return DATN.Modes.GameModeId.Tutorial;
             return fallback;
         }
         public static bool HasSavedRun=>RunCheckpointStore.TryRead(out _);

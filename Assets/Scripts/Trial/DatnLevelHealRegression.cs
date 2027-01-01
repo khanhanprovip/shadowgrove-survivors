@@ -17,7 +17,7 @@ namespace DATN.Trial
         }
         IEnumerator CheckLevelHealForHero(string hero)
         {
-            yield return EnterRound(0,hero);
+            yield return EnterRound(1,hero);
             var manager=FindFirstObjectByType<LevelManager>();
             var stats=_round.PlayerStat;
             var xp=(ExpConfig)typeof(LevelManager).GetField("expConfig",Private).GetValue(manager);

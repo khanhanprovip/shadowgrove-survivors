@@ -11,7 +11,7 @@ namespace DATN.Trial
     {
         IEnumerator CheckLyraGait()
         {
-            yield return EnterRound(0,"Lyra");yield return WaitForSceneReveal();
+            yield return EnterRound(1,"Lyra");yield return WaitForSceneReveal();
             var player=_round.GlobalConfig.GlobalPlayer;var anim=player.GetComponentInChildren<PlayerAnim>();
             var renderer=anim.MyAnimator.GetComponent<SpriteRenderer>();
             player.GetComponent<StarterWeaponProfile>().Range=0; // Isolate gait from auto-attack poses in this QA profile.

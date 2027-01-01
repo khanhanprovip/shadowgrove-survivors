@@ -20,6 +20,8 @@ namespace RGame.RoguelikeKit
         private TrialController round;
         public int PendingChoices => pendingChoices;
         public bool HasOpenChoice => choiceOpen;
+        public int CompletedChoices { get; private set; }
+        public int ExperienceToNextLevel=>Mathf.Max(1,expConfig.GetExperienceForLevel(_stat.GetValue("Level"))-_stat.GetValue("Exp"));
         internal void RestoreRunStats(System.Action restore)
         {
             processingExp=true;
@@ -101,6 +103,6 @@ namespace RGame.RoguelikeKit
             ShadowgroveAudio.Play(SoundCue.LevelUp);
             _levelUpgradeChannel.RaiseEvent();
         }
-        private void OnChoiceCompleted() { choiceOpen = false; TryPresent(); }
+        private void OnChoiceCompleted() { CompletedChoices++;choiceOpen = false; TryPresent(); }
     }
 }

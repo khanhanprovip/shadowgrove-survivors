@@ -102,13 +102,15 @@ namespace DATN.Trial
             _selection = Resources.FindObjectsOfTypeAll<LevelAndCharacterSO>().Single(
                 asset => asset.name == "LevelAndCharacterSO");
 
-            if(suite!="expansion-campaign"&&suite!="expansion-endless"&&suite!="expansion-progress-read"&&suite!="pause-lock-layout"&&suite!="hover-feedback"&&suite!="scroll-input")
+            if(suite!="tutorial"&&suite!="tutorial-progress-read"&&suite!="expansion-campaign"&&suite!="expansion-endless"&&suite!="expansion-progress-read"&&suite!="pause-lock-layout"&&suite!="hover-feedback"&&suite!="scroll-input")
             {
                 Require(!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DATN_TEST_PROFILE_DIR")),"Stage inspection uses an isolated QA profile");
                 Require(CampaignProgress.UnlockThrough(9),"QA fixture unlocks stages for unrelated stage/UI inspection");
             }
             switch (suite)
             {
+                case "tutorial":yield return CheckTutorial();break;
+                case "tutorial-progress-read":Require(CampaignProgress.HighestUnlocked==1,"Tutorial unlock persists in a new native process");break;
                 case "actor-hitboxes":yield return CheckActorHitboxes();break;
                 case "creature-hitboxes":yield return CheckCreatureHitboxes();break;
                 case "creatures":yield return CheckCreatures();break;
@@ -182,7 +184,7 @@ namespace DATN.Trial
                     yield return CheckObjective(GameModeId.Survival);
                     break;
                 case "survival-boundary":
-                    yield return EnterRound(0, "Rowan");
+                    yield return EnterRound(1, "Rowan");
                     _round.Pause();
                     var boundaryFlags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
                     var mode = typeof(TrialController).GetField("mMode", boundaryFlags).GetValue(_round);
@@ -342,7 +344,7 @@ namespace DATN.Trial
                 Require(_upgradeCount-choicesBefore==_selection.SelectLevelSO.GameMode.BossRushStartingChoices,
                     "Boss Rush resolves exactly ten initial upgrade choices before the first boss");
             }
-            yield return Wait(() => FindFirstObjectByType<BaseEnemy>() != null, "First enemy spawns");
+            if(!_round.IsTutorial)yield return Wait(() => FindFirstObjectByType<BaseEnemy>() != null, "First enemy spawns");
             yield return new WaitForSecondsRealtime(1.1f);
             Record("PASS", $"{Levels[index]} | {hero} | tiles={tiles} | {_selection.SelectLevelSO.GameMode.ModeId}");
         }
@@ -578,7 +580,7 @@ namespace DATN.Trial
         {
             foreach (string hero in Heroes)
             {
-                yield return EnterRound(0, hero);
+                yield return EnterRound(1, hero);
                 yield return Wait(() =>
                 {
                     if (Time.timeScale <= 0f) PickUpgradeOrTreasure();
@@ -642,7 +644,7 @@ namespace DATN.Trial
         {
             foreach (string hero in Heroes)
             {
-                yield return EnterRound(0, hero);
+                yield return EnterRound(1, hero);
                 _round.Pause();
                 var animation = _round.GlobalConfig.GlobalPlayer.GetComponentInChildren<PlayerAnim>();
                 var animator = animation.MyAnimator;
@@ -854,7 +856,7 @@ namespace DATN.Trial
                 yield return null;
                 Require(FindFirstObjectByType<SettingPanel>() == null, "Settings Close returns to menu");
             }
-            yield return EnterRound(0, "Rowan");
+            yield return EnterRound(1, "Rowan");
             var renderer = _round.GlobalConfig.GlobalPlayer.GetComponent<SpriteRenderer>();
             Require(renderer != null && Mathf.Approximately(renderer.sprite.pixelsPerUnit, 60), "Hero sprite enlarged with 60 PPU, without scaling the movement root");
             var hud = FindFirstObjectByType<MainPanel>();
@@ -890,7 +892,7 @@ namespace DATN.Trial
 
         private IEnumerator CheckSkillCards()
         {
-            yield return EnterRound(0, "Rowan");
+            yield return EnterRound(1, "Rowan");
             _round.Pause();
             var manager = FindFirstObjectByType<SkillManager>();
             var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -1084,7 +1086,7 @@ namespace DATN.Trial
 
             Click(ButtonIn(panel, "Button Close"));
             yield return Wait(() => FindFirstObjectByType<SettingPanel>() == null, "Settings closes");
-            yield return EnterRound(0, "Rowan");
+            yield return EnterRound(1, "Rowan");
             Require(music.isPlaying && music.clip.name == "BattleLoop" &&
                     FindObjectsByType<ShadowgroveAudio>(FindObjectsSortMode.None).Length == 1,
                 "Battle music switches on the same audio player");
@@ -1263,7 +1265,7 @@ namespace DATN.Trial
             var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
             foreach (string hero in Heroes)
             {
-                yield return EnterRound(0, hero);
+                yield return EnterRound(1, hero);
                 _round.Pause();
                 var player = _round.GlobalConfig.GlobalPlayer;
                 var manager = FindFirstObjectByType<SkillManager>();
@@ -1431,7 +1433,7 @@ namespace DATN.Trial
 
         private IEnumerator CheckJadeArt()
         {
-            yield return EnterRound(0, "Rowan");
+            yield return EnterRound(1, "Rowan");
             _round.Pause();
             yield return null;
             var pools = Resources.FindObjectsOfTypeAll<RGame.Framework.PoolRuntimeSO>()

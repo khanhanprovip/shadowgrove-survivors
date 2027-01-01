@@ -134,6 +134,7 @@ namespace RGame.RoguelikeKit
 
         private void Update()
         {
+            if(FindFirstObjectByType<DATN.Trial.TrialController>()?.IsTutorial==true)return;
             if(_player!=null&&globalConfig.GlobalPlayer!=null&&!bosses.IsEncounterActive&&!bosses.SuppressOrdinarySpawns)runSeconds+=Time.deltaTime;
             bosses.Tick();
             if(bosses.IsEncounterActive||bosses.SuppressOrdinarySpawns)return;
@@ -185,6 +186,7 @@ namespace RGame.RoguelikeKit
 
             while (_elapsed < spawnSet.EndTime && globalConfig.GlobalPlayer != null)
             {
+                if(FindFirstObjectByType<DATN.Trial.TrialController>()?.IsTutorial==true){yield return null;continue;}
                 float t01 = Mathf.InverseLerp(spawnSet.StartTime, spawnSet.EndTime, _elapsed);
                 float intensity = spawnSet.IntensityCurve.Evaluate(t01);
                 float curseMul = statRuntime != null ? statRuntime.GetValue("Curse") * 0.01f : 1f;
@@ -206,6 +208,24 @@ namespace RGame.RoguelikeKit
         private void RandomSpawnEnemy(SpawnSet set)
         {
             SpawnEnemy(set, GetSpawnPosition());
+        }
+
+        // One real ordinary actor, on the existing pool/context/physics path.
+        // Guided practice replaces the wave scheduler; it never adds a second wave.
+        internal BaseEnemy SpawnTutorialEnemy(Vector3 position)
+        {
+            if(_player==null||_spawnSets==null||_aliveCount>=maxActiveEnemies)return null;
+            foreach(var set in _spawnSets)
+            {
+                var entry=set.Entries.Find(x=>Allowed(x)&&poolRuntime.GetPrefab(x.PoolKey)?.GetComponent<EnemyRank>()?.Tier!=EnemyTier.Elite);
+                if(entry==null)continue;
+                if(!DATN.World.StageLayout.TrySpawn(position,_player.position,out position))return null;
+                var obj=poolRuntime.Request(entry.PoolKey);if(obj==null)return null;
+                obj.transform.position=position;var actor=obj.GetComponent<BaseEnemy>();
+                actor.ConfigureContext(globalConfig,poolRuntime);actor.ConfigureOrdinarySpawn(0,1);
+                AttachRunEnemy(actor);_aliveCount++;SpawnedThisRun++;return actor;
+            }
+            return null;
         }
 
         private void CircleSpawnEnemy(SpawnSet set, int count)

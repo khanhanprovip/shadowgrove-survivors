@@ -60,6 +60,7 @@ namespace DATN.Trial
         private float progressRetry;
         public float SurvivalSeconds=>(float)_survivalSeconds;
         public bool IsCampaign=>mModeConfig!=null&&mModeConfig.CampaignProgression;
+        public bool IsTutorial=>mMode is TutorialMode;
         internal void RestoreSurvivalClock(float seconds){_survivalSeconds=Mathf.Max(0,seconds);}
 
 
@@ -159,6 +160,11 @@ namespace DATN.Trial
             {
                 mModeConfig=Instantiate(mModeConfig);mModeConfig.hideFlags=HideFlags.DontSave;
                 CampaignRules.Apply(mModeConfig,System.Array.IndexOf(DATN.UI.ForestUI.LevelKeys,mLevelAndCharacterSO.SelectLevelSO.name));
+                // An in-progress pre-tutorial stage-one save keeps its old world,
+                // boss and completion rule. New starts/restarts use the tutorial.
+                if(mModeConfig.ModeId==GameModeId.Tutorial&&RunCheckpointSession.HasPending&&
+                    RunCheckpointSession.PendingModeId(GameModeId.Tutorial)==GameModeId.Survival)
+                {mModeConfig.ModeId=GameModeId.Survival;mModeConfig.CampaignProgression=true;mModeConfig.FinalBossKind=CampaignRules.BossKinds[0];}
             }
             if (mModeConfig == null)
                 return new SurvivalMode();
@@ -200,6 +206,7 @@ namespace DATN.Trial
                 PlayerStat = mPlayerStat,
             });
             mMode.Begin();
+            if(IsTutorial&&GetComponent<DATN.UI.TutorialGuideView>()==null)gameObject.AddComponent<DATN.UI.TutorialGuideView>();
             _matchSeconds = 0f;_survivalSeconds=0;endlessUnlockGranted=false;
             mRunning = true;
             mEnded = false;
@@ -479,7 +486,7 @@ namespace DATN.Trial
         {
             if (mEnded) return;
             ClearDashArtifacts();
-            if(won&&IsCampaign)CampaignProgress.Complete(mLevelAndCharacterSO.SelectLevelSO.name);
+            if(won&&(IsCampaign||IsTutorial))CampaignProgress.Complete(mLevelAndCharacterSO.SelectLevelSO.name);
             mEnded = true;
             mRunning = false;
             mPaused = false;

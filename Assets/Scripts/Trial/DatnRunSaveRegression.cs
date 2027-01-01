@@ -89,7 +89,7 @@ namespace DATN.Trial
             RunCheckpoint last=null;
             for(int i=0;i<Heroes.Length;i++)
             {
-                yield return EnterRound(new[]{0,1,8}[i],Heroes[i]);
+                yield return EnterRound(new[]{1,2,8}[i],Heroes[i]);
                 _round.PlayerStat.ModifyValue("HP",10000,true);_round.PlayerStat.ModifyValue("HP",10000);
                 var prop=FindFirstObjectByType<DropBox>();Require(prop!=null,"A placed chest exists before collection");
                 var hero=_round.GlobalConfig.GlobalPlayer;hero.transform.position=prop.transform.position;hero.GetComponent<Rigidbody2D>().position=hero.transform.position;Physics2D.SyncTransforms();

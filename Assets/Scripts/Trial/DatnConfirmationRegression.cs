@@ -13,6 +13,8 @@ namespace DATN.Trial
     {
         private IEnumerator CheckConfirmations()
         {
+            // Generic pause/save confirmation also applies to the new Tutorial.
+            // Keep this fixture on the first stage its snapshot assertion names.
             yield return EnterRound(0, "Rowan");
             _round.Pause();
             yield return null;
@@ -99,7 +101,7 @@ namespace DATN.Trial
             Require(saved.hero == "Rowan" && saved.stage == "TrialLevel" && saved.clock >= clockBefore,
                 "Confirmed checkpoint contains the paused survivor, stage and run clock");
 
-            yield return EnterRound(0,"Lyra");
+            yield return EnterRound(1,"Lyra");
             var previousPlayer=_round.GlobalConfig.GlobalPlayer;
             _round.Pause();yield return null;
             yield return OpenConfirmation("ChoiLaiBtn","Pause Restart awaits explicit confirmation");

@@ -21,7 +21,7 @@ namespace DATN.Trial
         {
             foreach(string hero in Heroes)
             {
-                yield return EnterRound(0,hero);yield return WaitForSceneReveal();
+                yield return EnterRound(1,hero);yield return WaitForSceneReveal();
                 var player=_round.GlobalConfig.GlobalPlayer;var dash=player.GetComponent<SurvivorDash>();
                 var anim=player.GetComponent<PlayerAnim>();var renderer=player.GetComponent<SpriteRenderer>();
                 player.GetComponent<StarterWeaponProfile>().Range=0;

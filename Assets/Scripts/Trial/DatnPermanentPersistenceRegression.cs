@@ -145,7 +145,7 @@ namespace DATN.Trial
             var powerUpStats = Resources.FindObjectsOfTypeAll<CommonStatRuntimeSO>()
                 .Single(asset => asset.name == "PowerUpStat");
             // Lyra's passive changes her projectile, not the player stat values under test.
-            yield return EnterRound(0, "Lyra");
+            yield return EnterRound(1, "Lyra");
             _round.Pause();
             for (int i = 0; i < expected.keys.Length; i++)
                 Require(powerUpStats.GetValue(expected.keys[i]) == expected.bonuses[i],

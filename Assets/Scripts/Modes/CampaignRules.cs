@@ -13,6 +13,7 @@ namespace DATN.Modes
             config.CampaignProgression=index<8;
             config.ModeId=index<8?GameModeId.Survival:index==8?GameModeId.Endless:GameModeId.BossRush;
             config.Duration=index<8?Duration:config.Duration;config.FinalBossKind=index<8?BossKinds[index]:-1;
+            if(index==0){config.ModeId=GameModeId.Tutorial;config.CampaignProgression=false;config.FinalBossKind=-1;}
             if(index==9){config.BossRushCount=0;config.BossBreakSeconds=5;config.BossRushStartingChoices=10;config.BossRushStartingChoicesGrantLevels=true;}
         }
         public static int BossHealth(int defeated)=>Mathf.RoundToInt(600*Mathf.Pow(1.3f,Mathf.Max(0,defeated)));

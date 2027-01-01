@@ -22,7 +22,7 @@ namespace DATN.Trial
         IEnumerator CheckPauseLockLayout()
         {
             Require(CampaignProgress.UnlockThrough(1)&&CampaignProgress.HighestUnlocked==1,"Isolated fixture opens only the first two stages");
-            yield return EnterRound(0,"Kael");_round.Pause();yield return new WaitForSecondsRealtime(.5f);
+            yield return EnterRound(1,"Kael");_round.Pause();yield return new WaitForSecondsRealtime(.5f);
             foreach(string language in new[]{"vi","en"})
             {
                 yield return SelectLanguage(language);yield return new WaitForSecondsRealtime(.3f);Canvas.ForceUpdateCanvases();

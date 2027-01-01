@@ -25,6 +25,7 @@ SUITES += ['audio-budget', 'ui-interactions', 'deep-modes', 'confirmations']
 SUITES += ['readability', 'eclipse-ui', 'oath-ui']
 SUITES += ['hover-feedback','scroll-input']
 SUITES += ['roster-expansion']
+SUITES += ['tutorial','tutorial-progress-read']
 SUITES += ['panel-layout']
 SUITES += ['expansion-campaign','expansion-endless','expansion-ui','expansion-dash','expansion-progress-read','expansion-migration','boss-readability','expansion-settings-read','pause-lock-layout','lyra-gait']
 SUITES += ['permanent-save-failure']
@@ -262,7 +263,7 @@ def test_player(binary, suites, run, width, height, timeout, native_display=Fals
         case = run / f'{index + 1:02d}-{suite}-{label}'
         case.mkdir()
         # Each case isolated; settings-write/read intentionally share only their own profile.
-        profile = run / (f'{run.name}-expansion-settings' if suite in ('expansion-ui','expansion-settings-read') else f'{run.name}-campaign-progress' if suite in ('expansion-campaign','expansion-progress-read') else f'{run.name}-settings' if suite.startswith('settings-') else f'{run.name}-run-save' if suite.startswith('run-save-') else f'{run.name}-permanent' if suite in ('permanent-write', 'permanent-read') else f'{run.name}-{index}-{suite}')
+        profile = run / (f'{run.name}-tutorial' if suite in ('tutorial','tutorial-progress-read') else f'{run.name}-expansion-settings' if suite in ('expansion-ui','expansion-settings-read') else f'{run.name}-campaign-progress' if suite in ('expansion-campaign','expansion-progress-read') else f'{run.name}-settings' if suite.startswith('settings-') else f'{run.name}-run-save' if suite.startswith('run-save-') else f'{run.name}-permanent' if suite in ('permanent-write', 'permanent-read') else f'{run.name}-{index}-{suite}')
         display_args=[] if native_display else ['-screen-width',str(width),'-screen-height',str(height),'-screen-fullscreen','0']
         proc = invoke([binary, '-datn-autotest', f'-datn-suite={suite}', *display_args, '-force-d3d11',
                        '-logFile', case / 'player.log'], case / 'stdout.log', timeout,

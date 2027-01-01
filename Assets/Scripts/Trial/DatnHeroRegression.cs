@@ -24,7 +24,7 @@ namespace DATN.Trial
 
             foreach (string hero in new[] { "Lyra", "Kael" })
             {
-                yield return EnterRound(0, hero);
+                yield return EnterRound(1, hero);
                 yield return CheckHeroKitRuntime(hero);
                 _round.ExitToMainMenu();
                 yield return WaitForMenu();
@@ -81,8 +81,8 @@ namespace DATN.Trial
             scroll.StopMovement();
             scroll.verticalNormalizedPosition = 1f;
             Canvas.ForceUpdateCanvases();
-            var trial = levelPanel.GetComponentsInChildren<LevelItem>().Single(item => item.Config.name == "TrialLevel");
-            yield return Wait(() => CanClick(trial.GetComponent<Button>()), "Trial Forest receives clicks");
+            var trial = levelPanel.GetComponentsInChildren<LevelItem>().Single(item => item.Config.name == Levels[1]);
+            yield return Wait(() => CanClick(trial.GetComponent<Button>()), "First ordinary combat stage receives clicks");
             Click(trial.GetComponent<Button>());
             Click(ButtonIn(levelPanel, "ButtonConfirm"));
             yield return Wait(() => GameObject.Find("Forest_Lobby") != null, "Hero lobby opens");

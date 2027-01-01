@@ -1,5 +1,7 @@
 # Shadowgrove Survivors
 
+Stage one was replaced by Tutorial on 2026-12-31: see `Tools/UnityHarness/TUTORIAL.md`. Complete movement, dash, ordinary combat, EXP/upgrade, guided chest and pause/resume lessons, then press Finish to win and unlock stage two. There is no time-based win, ordinary wave or boss in Tutorial. Stages 2–8 retain five-minute campaign rules; Endless and Boss Rush remain stages 9 and 10. Preserve existing unlocks, gold, purchased ranks and pre-tutorial saved Survival runs. `tutorial,tutorial-progress-read` are the acceptance suites; old stage-one combat fixtures must use stage two or explicitly target Tutorial.
+
 ## GitHub delivery
 
 - The user's repository is `https://github.com/khanhanprovip/shadowgrove-survivors` (`origin`, branch `main`). The original kit remains `upstream`; retain its license and attribution.

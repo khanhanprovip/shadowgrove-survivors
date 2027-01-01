@@ -66,7 +66,7 @@ namespace RGame.RoguelikeKit
             IsMove = false;
         }
 
-        public void Request()
+        public virtual void Request()
         {
             if (!gameObject.activeInHierarchy) return;
             

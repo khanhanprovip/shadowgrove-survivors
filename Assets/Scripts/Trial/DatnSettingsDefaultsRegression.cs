@@ -76,7 +76,7 @@ namespace DATN.Trial
             Require(owned.GoldCount==gold&&ranks.SequenceEqual(Enum.GetNames(typeof(AttributeType)).Select(owned.GetAttribute)),"Reset preserves all gold and purchased ranks");
             Require(panel.GetComponentsInChildren<Slider>().Any(s=>Mathf.Approximately(s.value,7)),"Master slider immediately refreshes to 70 percent");
             Click(ButtonIn(panel,"Button Close"));yield return null;
-            yield return EnterRound(0,"Lyra");_round.Pause();yield return null;
+            yield return EnterRound(1,"Lyra");_round.Pause();yield return null;
             yield return Wait(()=>FindFirstObjectByType<InGameSettingsOverlay>()!=null&&GameObject.Find("Forest_PauseSettingsButton")!=null,"Pause presentation creates the in-match settings entry");
             Click(ButtonIn(FindFirstObjectByType<InGameSettingsOverlay>(),"Forest_PauseSettingsButton"));yield return new WaitForSecondsRealtime(.3f);
             panel=FindFirstObjectByType<SettingPanel>();

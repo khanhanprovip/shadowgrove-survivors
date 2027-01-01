@@ -62,7 +62,7 @@ namespace DATN.Trial
             Require(newJourney.GetComponent<Image>().sprite==buttonArt && shopButton.GetComponent<Image>().sprite==buttonArt &&
                     settingsButton.GetComponent<Image>().sprite==buttonArt && ButtonIn(menu,"ButtonExit").GetComponent<Image>().sprite==buttonArt,
                 "All menu actions share one neutral surface; hover/focus supplies the emphasis");
-            for(int stage=0;stage<8;stage++)
+            for(int stage=1;stage<8;stage++)
                 Require(LanguageManager.GetLevelObjective(Levels[stage]).Contains("5 phút") &&
                         !LanguageManager.GetLevelObjective(Levels[stage]).Contains("15 phút"),
                     "Vietnamese stage objective describes the current five-minute rule: "+Levels[stage]);
@@ -70,7 +70,7 @@ namespace DATN.Trial
 
             yield return SelectLanguage("en");
             yield return Wait(() => HasText(menu, "NEW JOURNEY"), "English Oath menu copy");
-            for(int stage=0;stage<8;stage++)
+            for(int stage=1;stage<8;stage++)
                 Require(LanguageManager.GetLevelObjective(Levels[stage]).Contains("5 minutes") &&
                         !LanguageManager.GetLevelObjective(Levels[stage]).Contains("15 minutes"),
                     "English stage objective describes the current five-minute rule: "+Levels[stage]);
@@ -204,7 +204,7 @@ namespace DATN.Trial
             yield return WaitForMenu();
 
             yield return SelectLanguage("vi");
-            yield return EnterRound(0, "Rowan");
+            yield return EnterRound(1, "Rowan");
             Require(_round.IsCampaign && _round.RunModeConfig.Duration == 300 && CampaignRules.Duration == 300,
                 "Oath presentation retains the current five-minute campaign rule");
             var timer = GameObject.Find("TrialTimeHud")?.GetComponent<TMP_Text>();
