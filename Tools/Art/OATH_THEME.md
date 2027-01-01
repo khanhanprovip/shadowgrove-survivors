@@ -1,5 +1,7 @@
 # Khế Ước Nhật Thực — UI được duyệt
 
+Tài liệu ghi thiết kế Oath ban đầu; phần roster/nền đã được cập nhật bởi [HERO_ROSTER.md](HERO_ROSTER.md). Hiện trạng chung nằm ở [CURRENT_STATE.md](../../CURRENT_STATE.md).
+
 Người dùng chọn hướng 2 từ `UIConcepts/2026-12-26` để tích hợp vào Unity. Mốc trước tích hợp: `70595e4`.
 
 ## Hệ thống trình bày
@@ -7,22 +9,22 @@ Người dùng chọn hướng 2 từ `UIConcepts/2026-12-26` để tích hợp 
 - uGUI/TMP hiện có, Unity **6000.3.21f1**. Giữ nguyên callback, prefab và luồng chức năng gốc.
 - Màu: than xanh `#111612`, mặt đá `#191F18`, viền `#5D5337`, vàng cổ `#D2B16C`, ngà `#EEE5CF`, chữ phụ `#A3B597`.
 - Be Vietnam Pro Regular/SemiBold dùng font TMP đã có, hỗ trợ tiếng Việt. Giữ atlas khi build.
-- `Resources/SGOath`: nền Sanctuary đã duyệt, Panel/Button/Card/Primary có góc cắt và viền chín lát. `OathThemeAuthoring.cs` import/tạo lại các tài nguyên này qua Unity API. Bản SGJade cũ và toàn bộ mockup vẫn giữ nguyên.
+- `Resources/SGOath`: nền hiện hành Camp, giữ Sanctuary để đối chiếu; Panel/Button/Card/Primary có góc cắt và viền chín lát. `OathThemeAuthoring.cs` import/tạo lại các tài nguyên này qua Unity API. Bản SGJade cũ và toàn bộ mockup vẫn giữ nguyên.
 - `ForestUI` tiếp tục là thành phần dùng chung cho nút, panel, tiền vàng, nhãn song ngữ, scrollbar và thông báo. Không đặt một lớp giao diện độc lập đè lên những nút cũ.
 
 ## Bố cục
 
 - Menu đối xứng, logo giữ tỷ lệ, nhóm hành động ở trung tâm, thương hiệu và ngôn ngữ trên cùng.
-- Chọn nhân vật: ba thẻ ngang hàng, portrait thật, vai trò, vũ khí riêng, nội tại và tầm đánh. `OathHeroGrid` là thành phần duy nhất điều chỉnh kích thước ba thẻ.
+- Chọn nhân vật: roster hai cột có cuộn và khung chi tiết riêng. HeroRosterLayout quản lý viewport/grid/detail; OathHeroGrid giữ kích thước thẻ. Ba nhân vật sản phẩm vẫn là Rowan/Lyra/Kael.
 - Cửa hàng: 14 nâng cấp ở hai cột/bảy hàng, rank đã mua, phần chi tiết và so sánh ở bên phải; ví và giá dùng cùng CurrencyCoin. Giữ cơ chế thiếu vàng/đã tối đa/lỗi lưu.
-- Chọn màn và màn chuẩn bị: nền thánh điện, tên màn đã duyệt, preview và khóa/tiến trình hiện có.
+- Chọn màn và màn chuẩn bị: nền Camp, tên màn đã duyệt, preview và khóa/tiến trình hiện có.
 - HUD: portrait, tên/cấp, HP, ba lượt lướt và EXP nằm trong cụm trái trên; timer giữa trên; minimap bên phải; kỹ năng xếp hàng từ trái sang phải ở dưới giữa.
 - Cài đặt menu/trong trận, pause/kỹ năng/thông số, xác nhận, mở rương, loading, banner boss và kết quả sử dụng cùng palette, font và bề mặt mới. Giữ màu định danh của từng boss, thanh máu và các dữ liệu tổng kết/vàng thật.
 - Bảng chọn kỹ năng có nền che riêng đủ đậm để không thấy chữ pause phía sau. Nhãn lướt không xuống dòng. Nút chính bị vô hiệu hóa vẫn phải đọc được.
 
 ## Kiểm chứng và ranh giới
 
-`oath-ui` là ca kiểm thử bổ sung trong harness: asset/palette/font, menu, ba nhân vật, cửa hàng hai cột, raycast và mục tiêu 5 phút ở VI/EN. Dùng các ca `ui`, `skills`, `panel-layout`, `pause-lock-layout`, `expansion-ui`, `expansion-settings-read`, `confirmations`, `result-navigation`, `eclipse-ui` để hồi quy các luồng liên quan.
+`oath-ui` là ca kiểm thử bổ sung trong harness: asset/palette/font, menu, ba nhân vật, cửa hàng hai cột, raycast và nội dung mục tiêu VI/EN theo chế độ (Tutorial ở màn 1, 5 phút/boss ở màn 2–8). Dùng các ca `ui`, `skills`, `panel-layout`, `pause-lock-layout`, `expansion-ui`, `expansion-settings-read`, `confirmations`, `result-navigation`, `eclipse-ui` để hồi quy các luồng liên quan.
 
 Các ảnh đầu trong Editor được chụp lại bằng Game View **1280×720 cố định**: cửa sổ batch-mode ban đầu có tỷ lệ dọc nên ảnh tự co kéo không hợp lệ cho đánh giá thiết kế. Không sử dụng những ảnh đó làm bằng chứng chất lượng.
 

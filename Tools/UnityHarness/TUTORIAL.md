@@ -1,5 +1,7 @@
 # Stage-one tutorial
 
+Current rules: [CURRENT_STATE.md](../../CURRENT_STATE.md). Versioned acceptance results and limits: [QA_CURRENT.md](QA_CURRENT.md). This design document does not imply every harness suite was rerun after Tutorial.
+
 Approved: stage one (TrialLevel / Elderroot Path) is now a tutorial, replacing its ordinary campaign. It has no scheduled waves, time-based victory or boss. Stages 2–8 remain five-minute campaigns with a final boss, followed by Endless and Boss Rush.
 
 The seven lessons are movement (three world units through movement input), one real dash, defeating one ordinary enemy with normal auto-attacks, collecting EXP and selecting an actual level upgrade, touching the marked 50-gold chest, pause/resume, and pressing Finish Tutorial. Only victory opens stage two. Existing purchased ranks, gold and unlock progress remain untouched.

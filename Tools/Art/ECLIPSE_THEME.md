@@ -1,5 +1,7 @@
 # Eclipse Seal presentation
 
+Historical presentation direction, retained for asset/name provenance. Current UI uses Khế Ước Nhật Thực with the Camp background and expandable two-column roster: see [OATH_THEME.md](OATH_THEME.md), [HERO_ROSTER.md](HERO_ROSTER.md) and [CURRENT_STATE.md](../../CURRENT_STATE.md). The ten approved display names below remain valid. Current boss skills do have matching translucent footprint warnings; the old no-floor-telegraph description does not override current rules.
+
 Approved direction: **Ấn Nhật Thực**, with all ten stage names approved. This presentation preserves internal stage IDs, save identities, purchased upgrades, hero kits, encounter rules and combat stats.
 
 ## Assets and typography
